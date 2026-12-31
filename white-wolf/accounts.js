@@ -1,0 +1,161 @@
+import {tenant69} from './tenant.js';
+import {fresh,validate} from './model.js';
+import {today} from './plan.js';
+
+export function checkpoint69(db,date=today()){
+ const key='ww.academy.v6.daily';
+ const previous=db.getItem('ww.academy.v6');
+ if(!previous||db.getItem(key+'.date')===date)return;
+ validate(JSON.parse(previous));
+ db.setItem(key,previous);
+ db.setItem(key+'.date',date);
+}
+export function api69(config,send=fetch){
+ const request=async(path,body,token)=>{
+  const headers={'Content-Type':'application/json',apikey:config.key};
+  if(token)headers.Authorization='Bearer '+token;
+  const res=await send(config.endpoint+path,{method:'POST',headers,body:JSON.stringify(body),cache:'no-store',redirect:'error',credentials:'omit',signal:AbortSignal.timeout(18000)});
+  if(!res.ok)throw Error(res.status===401?'expired':'request');
+  return res.status===204?null:res.json();
+ };
+ return {
+  login:(email,password,register)=>request(register?'/auth/v1/signup':'/auth/v1/token?grant_type=password',{email,password}),
+  logout:token=>request('/auth/v1/logout?scope=local',{},token),
+  renew:refresh_token=>request('/auth/v1/token?grant_type=refresh_token',{refresh_token}),
+  rpc:(token,operation,args={})=>request('/rest/v1/rpc/academy69',{...args,operation},token)
+ };
+}
+export function account69({current,activate,refresh,offline,esc,btn,download,config=tenant69,api}){
+ const enabled=!offline&&!!config.endpoint&&!!config.key;
+ let session=null,remote=null,stats=null,busy=false,dirty=false,notice='',auto=false,timer,sequence=0,conflict=false;
+ const service=enabled?(api||api69(config)):null;
+ const changed=()=>{
+  if(!session)return;
+  dirty=true;sequence++;notice='';
+  const el=document.querySelector('#accountState69');
+  if(el)el.textContent='Unsynced';
+  schedule();
+ };
+ function schedule(){
+  clearTimeout(timer);
+  if(auto&&dirty&&!busy&&!conflict)timer=setTimeout(()=>action('acctSync'),3000);
+ }
+ async function rpc(op,args){
+  if(session.expires_at*1000<Date.now()+30000){
+   session=await service.renew(session.refresh_token);
+  }
+  return service.rpc(session.access_token,op,args);
+ }
+ function apply(result){
+  if(!Number.isSafeInteger(result.revision)||result.revision<0||!Array.isArray(result.history))throw Error();
+  const state=result.progress===null?fresh():validate(result.progress);
+  remote=result;dirty=false;conflict=false;activate(state);
+ }
+ const status=()=>conflict?'Conflict':busy?'Working…':dirty?'Unsynced':'Saved';
+ function view(){
+  const state=current();
+  const local=`<section class="card"><div class="eyebrow">On this device</div><h2>Local recovery</h2>
+   <p>Before the first local edit each Dubai day, the app tries to keep one copy of your previous saved profile. Browser storage limits apply. Anyone using this browser profile may see it.</p>
+   <div class="actions">${btn('acctDaily','Restore daily copy')+btn('previous60','Restore pre-import copy')+btn('acctForget','Remove daily copy','link')}</div></section>`;
+  const profile=`<section class="card"><div class="eyebrow">${session?'Cloud workspace':'Local workspace'}</div><h2>${esc(state.name||'Learner profile')}</h2>
+   <div class="metrics69">${[[Object.values(state.checks).filter(Boolean).length,'Checked items'],[state.sessions.length,'Sessions'],[Object.keys(state.notes).length,'Journal days']].map(([n,l])=>`<div><b>${n}</b>${l}</div>`).join('')}</div>
+   <label>Display name<input id="name69" maxlength="50" value="${esc(state.name)}"></label>
+   <div class="actions">${btn('acctName','Save name')+btn('backup','Export private JSON')+btn('go:17','Progress & import','link')}</div>
+   <small>Backups include your full profile, notes, research and lab evidence. Keep them private.</small></section>`;
+  const connect=!enabled?`<section class="card"><h2>Local study enabled</h2><p>${offline?'The standalone HTML works offline. Open a configured hosted site for accounts.':'This site has no account provider configured. The source package includes a database migration and deployment guide.'}</p><p>Your work stays in this browser unless exported. No account is required.</p></section>`:
+   `<section class="card"><div class="eyebrow">Hosted workspace</div><h2>Access your account</h2>
+   <label>Email<input id="email69" type="email" autocomplete="username" maxlength="254" required></label>
+   <label>Password<input id="secret69" type="password" autocomplete="current-password" maxlength="256" required></label>
+   <div class="actions">${btn('acctLogin','Sign in','primary')+btn('acctSignup','Create account')}</div>
+   <p>Sign-in opens a separate profile. Your local copy remains on this device. New accounts may require email confirmation. Reloading clears this tab’s sign-in. Use a private browser profile on shared computers.</p></section>`;
+  const signed=session?`<section class="card"><div class="eyebrow">${remote.admin?'Administrator':'Learner'} · Revision ${remote.revision}</div>
+   <h2>${esc(session.user.email)}</h2><strong>${status()}</strong>
+   <p>Sync sends the full learning profile, including notes and imported data. Local browser progress remains separate and returns after sign-out. Reloading ends the session. Export before leaving if a save fails.</p>
+   <div class="actions">${btn('acctSync','Sync now','primary')+btn('acctPull','Load latest')+btn('acctAuto',auto?'Disable automatic sync':'Enable automatic sync')+btn('acctLocal','Copy local progress')+btn('acctLogout','Sign out')}</div>
+   <p>${auto?'Automatic sync is on for this tab.':'Manual sync is active. Save before leaving.'}</p>
+   <details><summary>Privacy and deletion</summary><p>Remove the cloud profile and its recovery history. The login and a revision marker remain. Contact the site operator for account deletion.</p>${btn('acctErase','Erase cloud progress')}</details></section>`:'';
+  const history=session?`<section class="card"><h2>Recovery history</h2>
+   <p>The last five replaced cloud revisions are retained. Restoring loads a draft and pauses automatic sync. Inspect the draft before syncing.</p>
+   ${remote.history.length?remote.history.map(h=>btn('acctRecover:'+h.revision,'Revision '+Number(h.revision)+' · '+esc(String(h.edited).slice(0,16)),'line')).join(''):'<small>No prior cloud versions.</small>'}</section>`:'';
+  const admin=remote?.admin?`<section class="card"><div class="eyebrow">Administrator</div><h2>Academy activity</h2>
+   <p>Aggregate counts only. Recent means a profile saved in the past seven days.</p>
+   ${stats?`<div class="metrics69"><div><b>${Number(stats.profiles)}</b>Profiles</div><div><b>${Number(stats.recent)}</b>Recent saves</div><div><b>${Number(stats.backups)}</b>Recovery copies</div></div>`:''}${btn('acctStats','Refresh counts')}</section>`:'';
+  return `<div class="stack a69"><section class="card"><div class="between"><h2>${esc(config.brand)}</h2><small>${esc(config.domain||'Independent edition')}</small></div>
+   <p role="status" id="message69">${esc(notice||'Choose where you keep your progress.')}</p></section>
+   <div class="coachPair">${profile}${session?signed:connect}</div>${session?history:local}${admin}</div>`;
+ }
+ async function action(act,arg){
+  if(busy)return;
+  busy=true;notice='';const start=sequence;
+  const entry=id=>document.getElementById(id);
+  const warn=()=>!dirty||confirm('Discard the unsynced draft? Export it first if needed.');
+  const progress=entry('message69');if(progress)progress.textContent='Working…';
+  try{
+   if(act==='acctName'){
+    const before=current().name;
+    current().name=entry('name69').value.trim().slice(0,50);
+    if(!refresh(true))current().name=before;
+    else notice=session?'Name updated in draft.':'Name saved locally.';
+   }else if(act==='acctDaily'&&!session){
+    const data=localStorage.getItem('ww.academy.v6.daily');
+    if(!data){notice='No daily copy is available yet.';return}
+    activate(validate(JSON.parse(data)),true);
+   }else if(act==='acctForget'&&!session){
+    if(confirm('Remove this device’s daily recovery copy?')){
+     localStorage.removeItem('ww.academy.v6.daily');localStorage.removeItem('ww.academy.v6.daily.date');notice='Daily copy removed.';
+    }
+   }else if(enabled&&!session&&['acctLogin','acctSignup'].includes(act)){
+    const mail=entry('email69'),pass=entry('secret69');
+    if(!mail.reportValidity()||!pass.reportValidity()){notice="Enter a valid email and password.";return}
+    if(act==='acctSignup'&&pass.value.length<12){notice='Choose at least 12 characters for a new account.';return}
+    const secret=pass.value;pass.value='';
+    const auth=await service.login(mail.value.trim(),secret,act==='acctSignup');
+    if(!auth.access_token){notice='Check your email for confirmation, then sign in.';return}
+    const result=await service.rpc(auth.access_token,'pull');
+    if(!entry('email69')){await service.logout(auth.access_token);return}
+    apply(result);session=auth;notice='Cloud profile loaded. Local progress is still on this device.';
+   }else if(session){
+    if(act==='acctSync'){
+     if(conflict){notice='Export your draft and load the latest version before syncing.';return}
+     if(!dirty){notice='No draft changes. Use Load latest to check another device.';return}
+     const payload=validate(JSON.parse(JSON.stringify(current())));
+     const result=await rpc('push',{expected:remote.revision,payload});
+     if(result.conflict){auto=false;conflict=true;notice='Newer revision on another device. Export this draft before loading the latest version.';return}
+     remote=result;dirty=start!==sequence;notice=dirty?'New edits still pending.':'Synced revision '+remote.revision+'.';
+    }else if(act==='acctPull'){
+     if(!warn())return;
+     const result=await rpc('pull');
+     if(start!==sequence){notice='New edits detected. Load cancelled.';return}
+     apply(result);stats=null;notice='Loaded the latest revision.';
+    }else if(act==='acctAuto'){
+     if(auto||confirm('Automatically send this tab’s full profile, including private notes, after edits?'))auto=!auto;
+    }else if(act==='acctLocal'||act==='acctRecover'){
+     if(!confirm('Replace the current draft? This pauses automatic sync.'))return;
+     auto=false;
+     const data=act==='acctLocal'?JSON.parse(localStorage.getItem('ww.academy.v6')||localStorage.getItem('ww.academy.v1')||'null'):(await rpc('backup',{snapshot:Number(arg)}))?.progress;
+     if(!data||start!==sequence){notice='No copy loaded. Your draft was kept.';return}
+     activate(validate(data));changed();notice='Draft loaded. Review and sync when ready.';
+    }else if(act==='acctStats'&&remote.admin)stats=await rpc('overview');
+    else if(act==='acctErase'){
+     if(prompt('Type ERASE to remove cloud progress and all five recovery slots.')!=='ERASE')return;
+     auto=false;
+     const result=await rpc('erase',{expected:remote.revision});
+     if(result.conflict){conflict=true;notice='Newer revision detected. Load latest first.';return}
+     if(start===sequence)apply(result);else {remote=result;dirty=true}
+     stats=null;notice='Cloud progress removed.';
+    }else if(act==='acctLogout'){
+     if(!warn())return;
+     auto=false;clearTimeout(timer);
+     try{await service.logout(session.access_token)}catch{alert('Remote logout could not be confirmed. This tab will clear its session.')}
+     dirty=false;session=null;remote=null;location.reload();return;
+    }
+   }
+  }catch(err){
+   auto=false;
+   notice=err.message==='expired'?'Session expired. Export unsynced work, then sign in again.':'Request failed. Check credentials, connection, profile size and setup. Export any unsynced edits.';
+  }finally{
+   busy=false;schedule();refresh(false);
+  }
+ }
+ return {view,action,changed,signed:()=>!!session,dirty:()=>dirty,status};
+}

@@ -1,0 +1,90 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "title": "CISA Catalog of Known Exploited Vulnerabilities",
+  "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+  "properties": {
+    "catalogVersion": {
+      "type": "string"
+    },
+    "dateReleased": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "count": {
+      "type": "integer"
+    },
+    "vulnerabilities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/vulnerability"
+      }
+    }
+  },
+  "required": [
+    "catalogVersion",
+    "dateReleased",
+    "count",
+    "vulnerabilities"
+  ],
+  "$defs": {
+    "vulnerability": {
+      "type": "object",
+      "properties": {
+        "cveID": {
+          "type": "string",
+          "pattern": "^CVE-[0-9]{4}-[0-9]{4,19}$"
+        },
+        "vendorProject": {
+          "type": "string"
+        },
+        "product": {
+          "type": "string"
+        },
+        "vulnerabilityName": {
+          "type": "string"
+        },
+        "dateAdded": {
+          "type": "string",
+          "format": "date"
+        },
+        "shortDescription": {
+          "type": "string"
+        },
+        "requiredAction": {
+          "type": "string"
+        },
+        "dueDate": {
+          "type": "string",
+          "format": "date"
+        },
+        "knownRansomwareCampaignUse": {
+          "type": "string"
+        },
+        "forensicTriage": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "cwes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^CWE-([0-9])+$"
+          }
+        }
+      },
+      "required": [
+        "cveID",
+        "vendorProject",
+        "product",
+        "vulnerabilityName",
+        "dateAdded",
+        "shortDescription",
+        "requiredAction",
+        "dueDate"
+      ]
+    }
+  }
+}
