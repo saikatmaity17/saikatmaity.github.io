@@ -1,3 +1,4 @@
+import {pulsePanel71} from './pulse71.js';
 import {home70,ranked70,extra70} from './home70.js';
 import {tenant69} from './tenant.js';
 import {account69,checkpoint69} from './accounts.js';
@@ -97,7 +98,7 @@ const icons=[0,15,6,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,3,11,20,36,5,19,
 const initials=()=>displayName().split(/\s+/).map(n=>n[0]).join('').slice(0,2).toUpperCase();
 const displayName=()=>s.name.trim()||profile.name||'White Wolf';
 const nav=()=>{
- $('aside').innerHTML=`<div class="brand">${wolf}<div>${esc(tenant69.brand)}<small>Academy · 7.0</small></div></div><nav aria-label="Academy">${navOrder.map((group,k)=>`<div class="caption">${['Today','Learn','Practice','Research','Career','Library'][k]}</div>`+group.map(i=>`<button data-do="go:${i}" ${page===i?'aria-current="page"':''}>${I(icons[i])}${labels[i]}</button>`).join('')).join('')}</nav><button class="profile" data-do="settings"><b class="avatar">${esc(initials())}</b><span>${esc(displayName())}<small>${tracks[s.focus]}</small></span>${I(25)}</button>`;
+ $('aside').innerHTML=`<div class="brand">${wolf}<div>${esc(tenant69.brand)}<small>Academy · 7.1</small></div></div><nav aria-label="Academy">${navOrder.map((group,k)=>`<div class="caption">${['Today','Learn','Practice','Research','Career','Library'][k]}</div>`+group.map(i=>`<button data-do="go:${i}" ${page===i?'aria-current="page"':''}>${I(icons[i])}${labels[i]}</button>`).join('')).join('')}</nav><button class="profile" data-do="settings"><b class="avatar">${esc(initials())}</b><span>${esc(displayName())}<small>${tracks[s.focus]}</small></span>${I(25)}</button>`;
  $('header').innerHTML=`${btn('menu',I(40,21),'icon','Toggle navigation')}<span class="divider"></span><strong>${labels[page]}</strong>${accountDesk69.signed()?'<button id="accountState69" class="link" data-do="go:41">'+accountDesk69.status()+'</button>':''}<div class="grow"></div>${btn('search',I(20)+'<span>Search academy...</span><kbd>Ctrl K</kbd>','search','Search academy... Ctrl K')}${btn('go:17',I(24)+'<span>'+minutes(logged(today()))+' today</span>','streak',minutes(logged(today()))+' today · Study time')}<span class="divider"></span>${btn('theme',I(s.light?35:21,21),'icon','Switch colour mode')+btn('updates',I(22,21),'icon '+(checked('updates')?'':'dot'),'Notifications')}`;
  document.body.classList.toggle('light',s.light)
  const dock=$('#dock70');if(dock)dock.innerHTML=[[0,0,'Home'],[1,1,'Learn'],[40,21,'Labs'],[19,19,'Intel'],[17,17,'Progress']].map(([n,k,t])=>`<button data-do="go:${n}" ${page===n?'aria-current="page"':''}>${I(k,19)}${t}</button>`).join('')
@@ -134,10 +135,16 @@ python white_wolf_hf.py --task policy --send</pre>
  <small>The most recent report is shared across these three sections in this browser. Ollama runs remain separate.</small>${score}</details>`
 }
 
+const pulse71=pulsePanel71({esc,btn,go,onChange(){
+ const panel=$('#pulse71');if(panel)panel.innerHTML=pulse71.view(page===19);
+ const slot=$('#headline71'),x=pulse71.latest();
+ if(slot&&x)slot.textContent=x.title+' · '+x.id+' · '+x.date;
+}});
+const block71=()=>$('#academy-data')?'':'<div id="pulse71">'+pulse71.view(page===19)+'</div>';
 function render(){
  if(page===4&&!discovering61||[19,28,31].includes(page))optional60();
  nav();
- const pages=[dashboard,roadmap,daily,tree,library,...tracks.slice(1,7).map((_,i)=>()=>track(i+1)),projects,portfolio,certs,careers,research,interview,analytics,notes,updates,()=>explorer(true),()=>explorer(false),mind,studio,()=>track(7),review,()=>track(0),library,downloads,drillList,learningEngine,benchPage,()=>careerScreen().view(),()=>pairedScreen().view(),()=>studyScreen().view(),()=>hub57().view(),()=>range59().view(),()=>netScreen().view(),()=>desk64().view(),()=>assessDesk().view(),()=>labDesk68().view(),()=>accountDesk69.view()];
+ const pages=[dashboard,roadmap,daily,tree,library,...tracks.slice(1,7).map((_,i)=>()=>track(i+1)),projects,portfolio,certs,careers,research,interview,analytics,notes,updates,()=>explorer(true),()=>explorer(false),mind,studio,()=>track(7),review,()=>track(0),library,downloads,drillList,learningEngine,benchPage,()=>careerScreen().view(),()=>pairedScreen().view(),()=>studyScreen().view(),()=>hub57().view(),()=>range59().view(),()=>netScreen().view(),()=>desk64().view(),()=>assessDesk().view(),()=>labDesk68().view(),()=>accountDesk69.view()+block71()];
  main.innerHTML=(page?`<div class="between intro"><h1>${labels[page]}</h1>${timer()}</div>`:'')+([8,31,33].includes(page)?hfPanel():'')+pages[page]();
  if([4,11,27].includes(page))filter();
  if([1,20,21].includes(page))applyFilters();
@@ -149,7 +156,7 @@ window.addEventListener?.('beforeinstallprompt',ev=>{
  if(page===0&&document.querySelector('.welcome70 .actions')&&!document.querySelector('[data-do="install70"]'))document.querySelector('.welcome70 .actions').insertAdjacentHTML('afterbegin',btn('install70','Install app'))
 });
 function dashboard(){
- return home70({s,C,role,esc,go,btn,I,displayName,doneWeeks,logged,minutes,timer,bulletin,byProj,finished,canInstall:!!install70})
+ return home70({live:pulse71.latest(),s,C,role,esc,go,btn,I,displayName,doneWeeks,logged,minutes,timer,bulletin,byProj,finished,canInstall:!!install70})
 }
 function qParts(q){const [i,k]=q.split('.').map(Number);return [weeks[i],k]}
 function queue(n){
@@ -895,7 +902,7 @@ const opsDesk=()=>operations66({s,bulletin,bundled66,esc,ext,btn,go,save,redraw,
 function updates(){
  brief.watch=s.evidence["intel.watch"]||"";
  const k='update.'+Math.floor(Date.parse(today())/day/7);
- return rows([opsDesk().view(),desk58().view(),briefPanel(),'<details class="card"><summary>Compare a separate KEV file</summary>'+intelligence()+'</details>',watchlist(),card('Weekly review',`<p>Editorial snapshot · 25 December 2026. Refresh manually. New findings require review before inclusion.</p>`+['Check CISA KEV and record one remediation lesson','Review a new learning resource or assessment objective','Compare two UAE job descriptions and note one repeated skill','Revisit agent permissions and model guidance','Choose a priority and a project for the next week'].map((x,i)=>box(k+i,x)).join('')+resourceLink('kev')+resourceLink('current')+refs(['help','du'])+projectRow(focusProject())+go(18,'Record new evidence')), ...C.signals.map(x=>card(esc(x.title),`<p>${esc(x.fact)}</p><b>Suggested practice</b><p>${esc(x.action)}</p><details><summary>Sources</summary>${refs(x.refs)}</details>`,tag(x.kind)))])
+ return rows([block71(),opsDesk().view(),desk58().view(),briefPanel(),'<details class="card"><summary>Compare a separate KEV file</summary>'+intelligence()+'</details>',watchlist(),card('Weekly review',`<p>Editorial snapshot · 25 December 2026. Refresh manually. New findings require review before inclusion.</p>`+['Check CISA KEV and record one remediation lesson','Review a new learning resource or assessment objective','Compare two UAE job descriptions and note one repeated skill','Revisit agent permissions and model guidance','Choose a priority and a project for the next week'].map((x,i)=>box(k+i,x)).join('')+resourceLink('kev')+resourceLink('current')+refs(['help','du'])+projectRow(focusProject())+go(18,'Record new evidence')), ...C.signals.map(x=>card(esc(x.title),`<p>${esc(x.fact)}</p><b>Suggested practice</b><p>${esc(x.action)}</p><details><summary>Sources</summary>${refs(x.refs)}</details>`,tag(x.kind)))])
 }
 let trail=[];
 function popup(type,a='',keep=false,back=false){
@@ -954,6 +961,7 @@ function redraw(){
 document.addEventListener('click',async e=>{
  const el=e.target.closest('[data-do]');if(!el)return;
  const [act,a]=el.dataset.do.split(':');
+ if(act==='refresh71'){await pulse71.update(true);return}
  if(act==='savePath70'){
   const n=$('#homeRole').selectedIndex;
   s.evidence['home70.goal']='yes';s.evidence['m64.time']=$('#homeTime').value;
@@ -1243,5 +1251,5 @@ try{
    }).catch(()=>{issues60.push(name+' unavailable. Using built-in references.');status60()})
   }
  }
- loadGoal();page=routeIndex60(location.hash);signals=briefIndex(bulletin);render();setInterval(tick,1000)
+ loadGoal();page=routeIndex60(location.hash);signals=briefIndex(bulletin);render();setInterval(tick,1000);if(!$('#academy-data')){pulse71.update();setInterval(()=>pulse71.update(),86400000)}
 }catch(error){console.error(error);main.textContent='Could not load the academy. Check the data files and reload over HTTP or HTTPS.'}

@@ -7,6 +7,13 @@ export function checkpoint69(db,date=today()){
  const previous=db.getItem('ww.academy.v6');
  if(!previous||db.getItem(key+'.date')===date)return;
  validate(JSON.parse(previous));
+ // Rotate only validated local snapshots. Cloud drafts stay in memory.
+ for(let i=2;i>0;i--){
+  const old=key+(i===1?'':'.'+(i-1)),dest=key+'.'+i;
+  if(db.getItem(old)&&db.getItem(old+'.date')){
+   try{validate(JSON.parse(db.getItem(old)));db.setItem(dest,db.getItem(old));db.setItem(dest+'.date',db.getItem(old+'.date'))}catch{db.removeItem(dest);db.removeItem(dest+'.date')}
+  }
+ }
  db.setItem(key,previous);
  db.setItem(key+'.date',date);
 }
@@ -22,10 +29,12 @@ export function api69(config,send=fetch){
   login:(email,password,register)=>request(register?'/auth/v1/signup':'/auth/v1/token?grant_type=password',{email,password}),
   logout:token=>request('/auth/v1/logout?scope=local',{},token),
   renew:refresh_token=>request('/auth/v1/token?grant_type=refresh_token',{refresh_token}),
+  tutor:(token,topic)=>request('/functions/v1/wolf-tutor',{topic},token),
   rpc:(token,operation,args={})=>request('/rest/v1/rpc/academy69',{...args,operation},token)
  };
 }
 export function account69({current,activate,refresh,offline,esc,btn,download,config=tenant69,api}){
+ let tip71='';
  const enabled=!offline&&!!config.endpoint&&!!config.key;
  let session=null,remote=null,stats=null,busy=false,dirty=false,notice='',auto=false,timer,sequence=0,conflict=false;
  const service=enabled?(api||api69(config)):null;
@@ -54,9 +63,14 @@ export function account69({current,activate,refresh,offline,esc,btn,download,con
  const status=()=>conflict?'Conflict':busy?'Working…':dirty?'Unsynced':'Saved';
  function view(){
   const state=current();
+  let slots='';
+  try{if(!session)for(const i of [1,2]){
+    const date=localStorage.getItem('ww.academy.v6.daily.'+i+'.date');
+    if(date)slots+=btn('acctOlder:'+i,'Restore '+esc(date));
+  }}catch{}
   const local=`<section class="card"><div class="eyebrow">On this device</div><h2>Local recovery</h2>
-   <p>Before the first local edit each Dubai day, the app tries to keep one copy of your previous saved profile. Browser storage limits apply. Anyone using this browser profile may see it.</p>
-   <div class="actions">${btn('acctDaily','Restore daily copy')+btn('previous60','Restore pre-import copy')+btn('acctForget','Remove daily copy','link')}</div></section>`;
+   <p>Before the first local edit each Dubai day, the app tries to keep up to three daily copies of your previous saved profile. Browser storage limits apply. Anyone using this browser profile may see it.</p>
+   <div class="actions">${slots}${btn('acctDaily','Restore daily copy')+btn('previous60','Restore pre-import copy')+btn('acctForget','Remove daily copies','link')}</div></section>`;
   const profile=`<section class="card"><div class="eyebrow">${session?'Cloud workspace':'Local workspace'}</div><h2>${esc(state.name||'Learner profile')}</h2>
    <div class="metrics69">${[[Object.values(state.checks).filter(Boolean).length,'Checked items'],[state.sessions.length,'Sessions'],[Object.keys(state.notes).length,'Journal days']].map(([n,l])=>`<div><b>${n}</b>${l}</div>`).join('')}</div>
    <label>Display name<input id="name69" maxlength="50" value="${esc(state.name)}"></label>
@@ -77,12 +91,15 @@ export function account69({current,activate,refresh,offline,esc,btn,download,con
   const history=session?`<section class="card"><h2>Recovery history</h2>
    <p>The last five replaced cloud revisions are retained. Restoring loads a draft and pauses automatic sync. Inspect the draft before syncing.</p>
    ${remote.history.length?remote.history.map(h=>btn('acctRecover:'+h.revision,'Revision '+Number(h.revision)+' · '+esc(String(h.edited).slice(0,16)),'line')).join(''):'<small>No prior cloud versions.</small>'}</section>`:'';
+  const tutor=session?`<section class="card"><h2>Hugging Face study tutor</h2><p>Only the topic goes to inference. Provider access and quota are required.</p>
+  <label>Study topic<select id="topic71"><option>Network segmentation</option><option>Agent permissions</option><option>Incident triage</option><option>Cloud identity</option></select></label>
+  ${btn('acctTutor','Generate a recall exercise')}${tip71?'<pre>'+esc(tip71)+'</pre>':''}</section>`:'';
   const admin=remote?.admin?`<section class="card"><div class="eyebrow">Administrator</div><h2>Academy activity</h2>
    <p>Aggregate counts only. Recent means a profile saved in the past seven days.</p>
    ${stats?`<div class="metrics69"><div><b>${Number(stats.profiles)}</b>Profiles</div><div><b>${Number(stats.recent)}</b>Recent saves</div><div><b>${Number(stats.backups)}</b>Recovery copies</div></div>`:''}${btn('acctStats','Refresh counts')}</section>`:'';
   return `<div class="stack a69"><section class="card"><div class="between"><h2>${esc(config.brand)}</h2><small>${esc(config.domain||'Independent edition')}</small></div>
    <p role="status" id="message69">${esc(notice||'Choose where you keep your progress.')}</p></section>
-   <div class="coachPair">${profile}${session?signed:connect}</div>${session?history:local}${admin}</div>`;
+   <div class="coachPair">${profile}${session?signed:connect}</div>${session?history:local}${tutor}${admin}</div>`;
  }
  async function action(act,arg){
   if(busy)return;
@@ -91,7 +108,19 @@ export function account69({current,activate,refresh,offline,esc,btn,download,con
   const warn=()=>!dirty||confirm('Discard the unsynced draft? Export it first if needed.');
   const progress=entry('message69');if(progress)progress.textContent='Working…';
   try{
-   if(act==='acctName'){
+   if(act==='acctTutor'&&session){
+    tip71='';
+    const topic=entry('topic71').value;
+    if(session.expires_at*1000<Date.now()+30000)session=await service.renew(session.refresh_token);
+    try{
+     const result=await service.tutor(session.access_token,topic);
+     if(typeof result?.answer!=='string')throw Error();
+     tip71=result.answer.slice(0,3000);notice='Generated study aid. Verify the explanation against your course materials.';
+    }catch{notice='AI tutor unavailable. Check provider setup, access and daily quota.'}
+   }else if(act==='acctOlder'&&!session&&['1','2'].includes(arg)){
+    const copy=validate(JSON.parse(localStorage.getItem('ww.academy.v6.daily.'+arg)));
+    if(confirm('Replace this local profile with the selected recovery copy?'))activate(copy,true);
+   }else if(act==='acctName'){
     const before=current().name;
     current().name=entry('name69').value.trim().slice(0,50);
     if(!refresh(true))current().name=before;
@@ -101,7 +130,8 @@ export function account69({current,activate,refresh,offline,esc,btn,download,con
     if(!data){notice='No daily copy is available yet.';return}
     activate(validate(JSON.parse(data)),true);
    }else if(act==='acctForget'&&!session){
-    if(confirm('Remove this device’s daily recovery copy?')){
+    if(confirm('Remove all daily recovery copies on this device?')){
+     for(const i of [1,2])for(const tail of ['','.date'])localStorage.removeItem('ww.academy.v6.daily.'+i+tail);
      localStorage.removeItem('ww.academy.v6.daily');localStorage.removeItem('ww.academy.v6.daily.date');notice='Daily copy removed.';
     }
    }else if(enabled&&!session&&['acctLogin','acctSignup'].includes(act)){

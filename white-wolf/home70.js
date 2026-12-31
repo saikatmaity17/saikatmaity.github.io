@@ -34,7 +34,7 @@ export function extra70(){
  ['Weekly research','rs:tab,9','Research','network agentic AI papers'],
  ['Restore progress','go:41','Account','backup recovery cloud sync']];
 }
-export function home70({s,C,role,esc,go,btn,I,displayName,doneWeeks,logged,minutes,timer,bulletin,byProj,finished,canInstall}){
+export function home70({live,s,C,role,esc,go,btn,I,displayName,doneWeeks,logged,minutes,timer,bulletin,byProj,finished,canInstall}){
  const e=s.evidence,profile=C.roles[role],plan=coachPlan(s,profile);
  const selected=e['home70.goal']==='yes';
  const next=plan.due[0]?.w||weeks[plan.next];
@@ -74,7 +74,7 @@ export function home70({s,C,role,esc,go,btn,I,displayName,doneWeeks,logged,minut
  <div class="activity70">${activity.map(([d,n])=>`<div><small>${n}m</small><div><i style="height:${Math.max(3,Math.round(n*100/top))}%"></i></div><small>${d}</small></div>`).join('')}</div>
  ${btn('log','Log time','link')}</section>
  <section class="card"><div class="between"><h2>Intelligence</h2>${go(19,'Review')}</div>
- <p>${latest?esc(latest.title):'Check the current feed status.'}</p><small>${latest?esc(latest.cve)+' · KEV addition '+esc(latest.date):'Snapshot unavailable'}</small>
+ <p id="headline71">${live?esc(live.title+' · '+live.id+' · '+live.date):latest?esc(latest.title+' · '+latest.cve+' · '+latest.date):'Snapshot unavailable'}</p>
  <div class="actions">${go(19,'Open intelligence','btn')}</div></section>
  <section class="card"><h2>Study tools</h2><div class="actions">${go(37,'Network security')+go(8,'Agentic AI')+go(13,'Certifications')+go(41,'Backup & sync')}</div></section></div></div>
  </div>`;
