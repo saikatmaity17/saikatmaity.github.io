@@ -1,5 +1,8 @@
 name: White Wolf daily checks
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/white-wolf.yml']
   workflow_dispatch:
   schedule:
     - cron: '23 3 * * *'
@@ -16,7 +19,9 @@ jobs:
           persist-credentials: false
       - name: Verify approved documents and refresh the public catalogue
         working-directory: white-wolf
-        run: node --experimental-default-type=module collect71.mjs
+        run: |
+          printf '%s' '{"type":"module"}' > package.json
+          node collect71.mjs
       - name: Save only the public feed
         env:
           GH_TOKEN: ${{ github.token }}
