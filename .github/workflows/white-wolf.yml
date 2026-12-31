@@ -22,15 +22,24 @@ jobs:
         run: |
           printf '%s' '{"type":"module"}' > package.json
           node collect71.mjs
-      - name: Save only the public feed
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import {createHash} from 'node:crypto';
+          const hash=x=>createHash('sha256').update(x).digest('hex');
+          const sbom=JSON.parse(fs.readFileSync('sbom.spdx.json'));
+          sbom.files.find(x=>x.fileName==='./data/pulse.json').checksums[0].checksumValue=hash(fs.readFileSync('data/pulse.json'));
+          sbom.documentNamespace='https://example.invalid/whitewolf/'+hash(JSON.stringify(sbom.files));
+          fs.writeFileSync('sbom.spdx.json',JSON.stringify(sbom,null,2));
+          JS
+      - name: Save public feed and matching inventory
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- white-wolf/data/pulse.json
+          git add -- white-wolf/data/pulse.json white-wolf/sbom.spdx.json
           git diff --staged --quiet && exit 0
-          git commit -m 'Update White Wolf daily snapshot' -- white-wolf/data/pulse.json
+          git commit -m 'Update White Wolf daily snapshot' -- white-wolf/data/pulse.json white-wolf/sbom.spdx.json
           gh auth setup-git
           git push origin HEAD:main
