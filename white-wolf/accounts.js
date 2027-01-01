@@ -48,6 +48,9 @@ export function api69(config,send=fetch){
    return settings.external?.email===true?'Email sign-in reachable':'Email sign-in unavailable';
   },
   recover:email=>request('/auth/v1/recover',{email}),
+  enroll:token=>request('/auth/v1/factors',{factor_type:'totp',issuer:'White Wolf Academy'},token),
+  challenge:(token,id)=>request('/auth/v1/factors/'+encodeURIComponent(id)+'/challenge',{},token),
+  confirm:(token,id,challenge_id,code)=>request('/auth/v1/factors/'+encodeURIComponent(id)+'/verify',{challenge_id,code},token),
   identity:token=>request('/auth/v1/user',undefined,token,'GET'),
   verifyCode:(email,token,type)=>request('/auth/v1/verify',{email,token,type}),
   exchange:(auth_code,code_verifier)=>request('/auth/v1/token?grant_type=pkce',{auth_code,code_verifier}),
@@ -76,6 +79,14 @@ export function account69({current,activate,refresh,offline,esc,btn,download,con
    history.replaceState(null,'',url.pathname+'#account');
    notice=code?'Select Continue reset to verify your email link.':'Link unavailable or expired. Request a new link using Forgot password.';
   }
+ }
+ let factor=null,verified=false;
+ function requireCode(auth,purpose){
+  const device=auth.user?.factors?.find(f=>f.status==='verified'&&f.factor_type==='totp');
+  if(!device)return false;
+  factor={auth,purpose,id:device.id};
+  notice='Enter the current six-digit code from your authenticator app.';
+  return true;
  }
  const changed=()=>{
   if(!session)return;
@@ -137,6 +148,10 @@ export function account69({current,activate,refresh,offline,esc,btn,download,con
   const recovery=manual||link||code||resetToken?`<section class="card"><h2>Reset Academy password</h2>
    ${link||manual?'<label>Academy email<input type="email" id="confirmEmail72" autocomplete="email" required value="'+esc(emailHint)+'"></label>'+(manual?'<label>Email code<input id="otp72" inputmode="numeric" autocomplete="one-time-code" maxlength="12"></label>':'')+btn('acctIdentify','Verify email','primary'):code?btn('acctVerify','Continue reset','primary'):'<label>New password (12 or more characters)<input id="new72" type="password" autocomplete="new-password" maxlength="256"></label><label>Confirm password<input id="confirm72" type="password" autocomplete="new-password" maxlength="256"></label>'+btn('acctUpdate','Save password','primary')}
    ${btn('acctCancelReset','Cancel reset')}</section>`:'';
+  const verify=factor?`<section class="card"><h2>${factor.secret?'Pair your authenticator':'Two-step verification'}</h2>
+   ${factor.secret?`<p>In your authenticator app, add a time-based account for ${esc(emailHint)}. Enter this private setup key. Keep a secure backup before verifying. Never share this key.</p><label>Private setup key<input readonly value="${esc(factor.secret)}"></label>`:''}
+   <label>Authenticator code<input id="totp72" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="9" required></label>
+   <div class="actions">${btn('acctConfirm','Verify code','primary')+btn('acctStop','Cancel')}</div></section>`:'';
   const signed=session?`<section class="card"><div class="eyebrow">${remote.admin?'Administrator':'Learner'} · Revision ${remote.revision}</div>
    <h2>${esc(session.user.email)}</h2><strong>${status()}</strong>
    <p>Sync sends the full learning profile, including notes and imported data. Local browser progress remains separate and returns after sign-out. Reloading ends the session. Export before leaving if a save fails.</p>
@@ -150,22 +165,51 @@ export function account69({current,activate,refresh,offline,esc,btn,download,con
   <label>Study topic<select id="topic71"><option>Network segmentation</option><option>Agent permissions</option><option>Incident triage</option><option>Cloud identity</option></select></label>
   ${btn('acctTutor','Generate a recall exercise')}${tip71?'<pre>'+esc(tip71)+'</pre>':''}</section>`:'';
   const admin=remote?.admin?`<section class="card"><div class="eyebrow">Administrator</div><h2>Academy activity</h2>
+   ${verified?'<p>Authenticator verified for this session.</p>':btn('acctPair','Set up authenticator','primary')}
    <p>Aggregate counts only. Recent means a profile saved in the past seven days.</p>
    ${stats?`<div class="metrics69"><div><b>${Number(stats.profiles)}</b>Profiles</div><div><b>${Number(stats.recent)}</b>Recent saves</div><div><b>${Number(stats.backups)}</b>Recovery copies</div></div>`:''}${btn('acctStats','Refresh counts')}</section>`:'';
   return `<div class="stack a69"><section class="card"><div class="between"><h2>${esc(config.brand)}</h2><small>${esc(config.domain||'Independent edition')}</small></div>
    <div class="health72"><div><small>Storage</small><b>${session?'Cloud + draft':'This browser'}</b></div><div><small>Sync</small><b>${session?status():'Local only'}</b></div>
    <div><small>Account</small><b id="access72">${session?(remote.admin?'Administrator':'Learner'):enabled?esc(health):'Offline edition'}</b></div>${enabled?btn('acctHealth72',session?'Check account access':'Check email service'):''}</div>
    <p role="status" id="message69">${esc(notice||(session?'Use Sync now to save draft changes.':enabled?'Signed out. Select Sign in below to open your cloud profile.':'Progress is stored in this browser.'))}</p></section>
-   ${review72(review,esc,btn)}${admin}<div class="coachPair">${session?signed:(recovery||connect)}${profile}</div>${session?history:local}${tutor}</div>`;
+   ${verify}${review72(review,esc,btn)}${factor?"":admin}<div class="coachPair">${factor?'':session?signed:(recovery||connect)}${profile}</div>${session?history:local}${tutor}</div>`;
  }
  async function action(act,arg){
-  if(busy)return;
+  if(busy||factor&&!['acctStop','acctConfirm'].includes(act))return;
   let phase='';busy=true;notice='';const start=sequence;
   const entry=id=>document.getElementById(id);
   const warn=()=>!dirty||confirm('Discard the unsynced draft? Export it first if needed.');
   const progress=entry('message69');if(progress)progress.textContent='Working…';
   try{
-   if(enabled&&!session&&act==='acctForgot'){
+   if(act==='acctPair'&&session&&remote.admin&&!verified){
+    phase='pair';
+    if(dirty||review){notice='Sync or finish reviewing your draft before pairing.';return}
+    const info=await service.enroll(session.access_token);
+    if(!info.id||!info.totp?.secret)throw Error();
+    factor={auth:session,purpose:'pair',id:info.id,secret:info.totp.secret};
+    notice='Add the key privately, then enter the current code. Keep this tab open.';
+   }else if(act==='acctStop'&&factor){
+    if(!session)service.logout(factor.auth.access_token).catch(()=>{});
+    factor=null;notice='Verification cancelled.';
+   }else if(act==='acctConfirm'&&factor){
+    phase='factor';
+    const digits=entry('totp72').value.replace(/\s/g,'');
+    if(!/^[0-9]{6}$/.test(digits)){notice='Enter six digits.';return}
+    const {auth,id,purpose}=factor;
+    const ch=await service.challenge(auth.access_token,id);
+    const next=await service.confirm(auth.access_token,id,ch.id,digits);
+    if(!next.access_token||!next.refresh_token)throw Error();
+    next.user=next.user||auth.user;
+    next.expires_at=next.expires_at||Date.now()/1000+next.expires_in;
+    factor=null;
+    if(purpose==='reset'){
+     resetToken=next.access_token;notice='Authenticator verified. Choose a new password.';return;
+    }
+    phase='profile';
+    if(purpose==='login')apply(await service.rpc(next.access_token,'pull'));
+    session=next;verified=true;notice='Authenticator verified.';
+    if(remote.admin)await activity();
+   }else if(enabled&&!session&&act==='acctForgot'){
     const mail=entry('email69');
     if(!mail.reportValidity()){notice='Enter your Academy email first.';return}
     emailHint=mail.value.trim();
@@ -189,7 +233,10 @@ export function account69({current,activate,refresh,offline,esc,btn,download,con
      identity=result.user;link=result.access_token;
     }
     if(!link||identity?.email?.toLowerCase()!==emailHint){notice='The email does not match this recovery request.';return}
-    resetToken=link;link='';manual=false;
+    const auth={access_token:link,user:identity};
+    link='';manual=false;
+    if(requireCode(auth,'reset'))return;
+    resetToken=auth.access_token;
     notice='Email verified. Enter a different password and select Save password.';
    }else if(enabled&&!session&&act==='acctVerify'&&code){
     phase='verify';
@@ -197,7 +244,7 @@ export function account69({current,activate,refresh,offline,esc,btn,download,con
     if(!verifier){code='';notice='This older link was tied to another browser. Use Forgot password? for a new mobile link.';return}
     const auth=await service.exchange(code,verifier);
     if(!auth?.access_token||!auth.user?.email)throw Error();
-    code='';resetToken=auth.access_token;emailHint=auth.user.email;
+    code='';emailHint=auth.user.email;if(requireCode(auth,'reset'))return;resetToken=auth.access_token;
     if(localStorage.getItem(slot)===verifier)localStorage.removeItem(slot);
     notice='Choose a new Academy password for '+emailHint+'.';
    }else if(enabled&&!session&&act==='acctUpdate'&&resetToken){
@@ -284,6 +331,7 @@ export function account69({current,activate,refresh,offline,esc,btn,download,con
     emailHint=mail.value.trim();phase=act==='acctSignup'?'signup':'login';
     const auth=await service.login(emailHint,secret,act==='acctSignup');
     if(!auth.access_token){notice='Check your email for confirmation. Already registered? Use Sign in or Forgot password.';return}
+    if(requireCode(auth,'login'))return;
     phase='profile';
     let result;
     try{result=await service.rpc(auth.access_token,'pull')}
@@ -337,6 +385,8 @@ export function account69({current,activate,refresh,offline,esc,btn,download,con
    else if(err.code==='email_not_confirmed')notice='Confirm your email before signing in.';
    else if(phase==='login'&&err.code==='invalid_credentials')notice='Email or Academy password not recognised. Check the email or choose Forgot password?';
    else if(phase==='login')notice=err.status?'Sign-in rejected (HTTP '+err.status+'). Check the email or use Forgot password.':'Could not reach the sign-in service. Check your connection.';
+   else if(phase==='factor')notice='Verification failed. Use a fresh code and check automatic time on your phone. If expired, cancel and sign in again.';
+   else if(phase==='pair')notice='Could not start setup. Sign in again and check that authenticator enrollment is enabled.';
    else if(phase==='signup')notice='Registration failed. If already registered, use Sign in or Forgot password.';
    else if(phase==='profile')notice='Sign-in succeeded but the cloud profile could not load. Try again later. Local progress is unchanged.';
    else if(phase==='reset')notice='Reset request failed. Check browser storage and your connection, then try again.';
@@ -354,7 +404,7 @@ export function account69({current,activate,refresh,offline,esc,btn,download,con
     if(message)message.textContent=notice;
    }else{
     refresh(false);
-    if(!session||act==='acctLogin')entry('message69')?.scrollIntoView({block:'center'});
+    if(!session||factor||act==='acctLogin')entry('message69')?.scrollIntoView({block:'center'});
    }
   }
  }
