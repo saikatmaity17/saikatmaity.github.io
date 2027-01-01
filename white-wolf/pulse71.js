@@ -87,7 +87,7 @@ export function pulsePanel71({esc,btn,go,onChange}){
    const h=p?.heads[i];
    return `<a href="https://github.com/${s.repo}/${h&&h!==s.commit?'compare/'+s.commit+'...'+h:'tree/'+s.commit}" target="_blank" rel="noopener noreferrer"><span>${s.repo} ↗</span><small>${s.license} · ${!h?'Unchecked':h===s.commit?'Current':'Review changes'}</small></a>`;
   }).join('');
-  return `<section class="card pulse71"><div class="between"><div><div class="eyebrow">White Wolf · 7.3.2</div><h2>${full?'Platform health':'Service status'}</h2></div>${loading?'Checking…':btn('refresh71',solo?'Verify pack':'Check now')}</div>
+  return `<section class="card pulse71"><div class="between"><div><div class="eyebrow">White Wolf · 7.4</div><h2>${full?'Platform health':'Service status'}</h2></div>${loading?'Checking…':btn('refresh71',solo?'Verify pack':'Check now')}</div>
   <div class="health732" aria-live="polite"><div><small>Daily feed</small><strong>${label}</strong></div><div><small>Device storage</small><strong>${device()}</strong></div><div><small>Reading pack</small><strong>${pack?count+' hashes verified':loading?'Checking…':'Unverified'}</strong></div><div><small>Repository checks</small><strong>${p?.heads.filter(Boolean).length||0} / ${approved62.sources.length}</strong></div></div>
   <div class="actions">${go(37,'Network study')}${go(4,'Community review')}${go(41,'Account and tutor')}</div>
   <p role="status">${solo?'Live checks are disabled in the standalone edition. ':error?'Refresh failed. Showing saved information. ':''}${solo?'':p?'CISA release '+p.release+' · Checked '+p.checked+' UTC':'No current feed available.'}</p>

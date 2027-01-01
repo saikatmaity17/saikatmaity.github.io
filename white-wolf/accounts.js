@@ -59,6 +59,7 @@ export function api69(config,send=fetch){
   logout:token=>request('/auth/v1/logout?scope=local',{},token),
   renew:refresh_token=>request('/auth/v1/token?grant_type=refresh_token',{refresh_token}),
   tutor:(token,topic)=>request('/functions/v1/wolf-tutor',{topic},token),
+  campus:(token,op)=>request('/rest/v1/rpc/campus74',{op},token),
   rpc:(token,operation,args={})=>request('/rest/v1/rpc/academy69',{...args,operation},token)
  };
 }
@@ -509,5 +510,9 @@ export function account69({current,activate,refresh,offline,esc,btn,download,con
    }
   }
  }
- return {view,action,changed,signed:()=>!!session,dirty:()=>dirty,status};
+ async function campus(op){
+  if(!session||busy||factor||!online()||session.expires_at*1000<Date.now()+30000)throw Error('Sign in again before using Campus.');
+  return service.campus(session.access_token,op);
+ }
+ return {view,action,changed,campus,signed:()=>!!session,dirty:()=>dirty,status};
 }

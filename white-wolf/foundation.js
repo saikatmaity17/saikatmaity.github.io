@@ -3,14 +3,14 @@ export const routes60 = [
  'today','curriculum','quests','skills','resources','defence','assessment','automation','agents','review-code',
  'cloud','projects','portfolio','certifications','dubai','research','interviews','progress','notes','intelligence',
  'knowledge','cases','mindset','capstone','teams','revision','foundations','videos','offline','drills',
- 'learning','studio','career','lab','study','center','practice','network','mentor','assessments','laboratory','account'
+ 'learning','studio','career','lab','study','center','practice','network','mentor','assessments','laboratory','account','campus'
 ]
 
 export function routeIndex60(hash       )        {
  return Math.max(0,routes60.findIndex(name=>hash==='#'+name))
 }
 export const groups60 = [
- [0,41,39,38,34,2,25,17,18],
+ [0,41,42,39,38,34,2,25,17,18],
  [1,26,37,5,6,24,7,8,9,10,3,30],
  [40,36,21,22,29,33,31,35],
  [15,20,19],

@@ -1,3 +1,4 @@
+import {campus74} from './campus.js';
 import {pulsePanel71,community732} from './pulse71.js';
 import {home70,ranked70,extra70} from './home70.js';
 import {tenant69} from './tenant.js';
@@ -36,7 +37,7 @@ import {parseFeed} from './feed.js';
 import {profile} from './profile.js';
 import {icon as I,wolf} from './icons.js';
 const $=s=>document.querySelector(s), main=$('main'),dlg=$('dialog');
-const labels=['Dashboard','Curriculum','Daily quests','Skill tree','Resource library',...tracks.slice(1,7),'Project library','GitHub portfolio','Certifications','Dubai careers','Research centre','Interview practice','Progress analytics','Study notes','Intelligence','Knowledge web','Cyber labs','Hacker mindset','Capstone studio','Red & Purple Team','Revision queue','Foundations','Video library','Offline library','Enterprise drills','Learning engine','AI studio','Career accelerator','AI security lab','Study planner','Agent center','Practice lab','Network security','Personal mentor','Assessments','Interactive labs','Account'];
+const labels=['Dashboard','Curriculum','Daily quests','Skill tree','Resource library',...tracks.slice(1,7),'Project library','GitHub portfolio','Certifications','Dubai careers','Research centre','Interview practice','Progress analytics','Study notes','Intelligence','Knowledge web','Cyber labs','Hacker mindset','Capstone studio','Red & Purple Team','Revision queue','Foundations','Video library','Offline library','Enterprise drills','Learning engine','AI studio','Career accelerator','AI security lab','Study planner','Agent center','Practice lab','Network security','Personal mentor','Assessments','Interactive labs','Account','Campus'];
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
 // Email confirmation may return credentials in the fragment. This app uses explicit sign-in.
 if(/^#(?:access_token|refresh_token|error_description|error)=/.test(location.hash)){
@@ -94,11 +95,11 @@ function projectRow(p){
 const where=i=>tracks[i];
 const trackPage=i=>i===7?24:i===0?26:i+4;
 const navOrder=groups60;
-const icons=[0,15,6,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,3,11,20,36,5,19,32,26,15,12,3,8,14,11,2,8,11,3,6,17,21,14];
+const icons=[0,15,6,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,3,11,20,36,5,19,32,26,15,12,3,8,14,11,2,8,11,3,6,17,21,14,15];
 const initials=()=>displayName().split(/\s+/).map(n=>n[0]).join('').slice(0,2).toUpperCase();
 const displayName=()=>s.name.trim()||profile.name||'White Wolf';
 const nav=()=>{
- $('aside').innerHTML=`<div class="brand">${wolf}<div>${esc(tenant69.brand)}<small>Academy · 7.3.2</small></div></div><nav aria-label="Academy">${navOrder.map((group,k)=>`<div class="caption">${['Today','Learn','Practice','Research','Career','Library'][k]}</div>`+group.map(i=>`<button data-do="go:${i}" ${page===i?'aria-current="page"':''}>${I(icons[i])}${labels[i]}</button>`).join('')).join('')}</nav><button class="profile" data-do="settings"><b class="avatar">${esc(initials())}</b><span>${esc(displayName())}<small>${tracks[s.focus]}</small></span>${I(25)}</button>`;
+ $('aside').innerHTML=`<div class="brand">${wolf}<div>${esc(tenant69.brand)}<small>Academy · 7.4</small></div></div><nav aria-label="Academy">${navOrder.map((group,k)=>`<div class="caption">${['Today','Learn','Practice','Research','Career','Library'][k]}</div>`+group.map(i=>`<button data-do="go:${i}" ${page===i?'aria-current="page"':''}>${I(icons[i])}${labels[i]}</button>`).join('')).join('')}</nav><button class="profile" data-do="settings"><b class="avatar">${esc(initials())}</b><span>${esc(displayName())}<small>${tracks[s.focus]}</small></span>${I(25)}</button>`;
  $('header').innerHTML=`${btn('menu',I(40,21),'icon','Toggle navigation')}<span class="divider"></span><strong>${labels[page]}</strong>${'<button id="accountState69" class="link" data-do="go:41">'+(globalThis.navigator?.onLine===false?'Offline · ':'')+(accountDesk69.signed()?accountDesk69.status():'Local')+'</button>'}<div class="grow"></div>${btn('search',I(20)+'<span>Search academy...</span><kbd>Ctrl K</kbd>','search','Search academy... Ctrl K')}${btn('go:17',I(24)+'<span>'+minutes(logged(today()))+' today</span>','streak',minutes(logged(today()))+' today · Study time')}<span class="divider"></span>${btn('theme',I(s.light?35:21,21),'icon','Switch colour mode')+btn('updates',I(22,21),'icon '+(checked('updates')?'':'dot'),'Notifications')}`;
  document.body.classList.toggle('light',s.light)
  const dock=$('#dock70');if(dock)dock.innerHTML=[[0,0,'Home'],[1,1,'Learn'],[40,21,'Labs'],[34,19,'Plan'],[41,17,'Account']].map(([n,k,t])=>`<button data-do="go:${n}" ${page===n?'aria-current="page"':''}>${I(k,19)}${t}</button>`).join('')
@@ -141,10 +142,11 @@ const pulse71=pulsePanel71({esc,btn,go,onChange(){
  if(slot&&x)slot.textContent=x.title+' · '+x.id+' · '+x.date;
 }});
 const block71=()=>'<div id="pulse71">'+pulse71.view(page===19)+'</div>';
+const school74=campus74({esc,btn,go,download,refresh:()=>{if(page===42)redraw()},remote:(op)=>accountDesk69.campus(op)});
 function render(){
  if(page===4&&!discovering61||[19,28,31].includes(page))optional60();
  nav();
- const pages=[dashboard,roadmap,daily,tree,library,...tracks.slice(1,7).map((_,i)=>()=>track(i+1)),projects,portfolio,certs,careers,research,interview,analytics,notes,updates,()=>explorer(true),()=>explorer(false),mind,studio,()=>track(7),review,()=>track(0),library,downloads,drillList,learningEngine,benchPage,()=>careerScreen().view(),()=>pairedScreen().view(),()=>studyScreen().view(),()=>hub57().view(),()=>range59().view(),()=>netScreen().view(),()=>desk64().view(),()=>assessDesk().view(),()=>labDesk68().view(),()=>accountDesk69.view()+card('Weekly planning','<p>Build a study week and share a reusable plan without sharing learner records.</p>'+btn('board73','Open week board','primary'))+block71()];
+ const pages=[dashboard,roadmap,daily,tree,library,...tracks.slice(1,7).map((_,i)=>()=>track(i+1)),projects,portfolio,certs,careers,research,interview,analytics,notes,updates,()=>explorer(true),()=>explorer(false),mind,studio,()=>track(7),review,()=>track(0),library,downloads,drillList,learningEngine,benchPage,()=>careerScreen().view(),()=>pairedScreen().view(),()=>studyScreen().view(),()=>hub57().view(),()=>range59().view(),()=>netScreen().view(),()=>desk64().view(),()=>assessDesk().view(),()=>labDesk68().view(),()=>accountDesk69.view()+card('Weekly planning','<p>Build a study week and share a reusable plan without sharing learner records.</p>'+btn('board73','Open week board','primary'))+block71(),()=>school74.view()];
  main.innerHTML=(page?`<div class="between intro"><h1>${labels[page]}</h1>${timer()}</div>`:'')+([8,31,33].includes(page)?hfPanel():'')+pages[page]();
  if([4,11,27].includes(page))filter();
  if([1,20,21].includes(page))applyFilters();
@@ -156,7 +158,7 @@ window.addEventListener?.('beforeinstallprompt',ev=>{
  if(page===0&&document.querySelector('.welcome70 .actions')&&!document.querySelector('[data-do="install70"]'))document.querySelector('.welcome70 .actions').insertAdjacentHTML('afterbegin',btn('install70','Install app'))
 });
 function dashboard(){
- return home70({live:pulse71.latest(),s,C,role,esc,go,btn,I,displayName,doneWeeks,logged,minutes,timer,bulletin,byProj,finished,canInstall:!!install70})+card('Academy tools','<div class="actions">'+btn('net:tab,3','Network pathway')+go(4,'Community review')+go(19,'Platform health')+'</div>')
+ return home70({live:pulse71.latest(),s,C,role,esc,go,btn,I,displayName,doneWeeks,logged,minutes,timer,bulletin,byProj,finished,canInstall:!!install70})+card('Academy tools','<div class="actions">'+go(42,'University campus')+btn('net:tab,3','Network pathway')+go(4,'Community review')+go(19,'Platform health')+'</div>')
 }
 function qParts(q){const [i,k]=q.split('.').map(Number);return [weeks[i],k]}
 function queue(n){
@@ -962,6 +964,7 @@ function redraw(){
 document.addEventListener('click',async e=>{
  const el=e.target.closest('[data-do]');if(!el)return;
  const [act,a]=el.dataset.do.split(':');
+ if(act==='campus'){await school74.action(a);return}
  if(act==='guide732'){
   const box=$('#guide732');box.hidden=false;box.open=true;
   const pre=box.querySelector('pre');pre.textContent=pulse71.guide();pre.focus();return
