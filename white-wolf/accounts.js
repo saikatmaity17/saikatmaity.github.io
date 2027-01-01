@@ -18,6 +18,17 @@ export function checkpoint69(db,date=today()){
  db.setItem(key,previous);
  db.setItem(key+'.date',date);
 }
+// Capture and remove the recovery fragment before the main router runs.
+// Never persist link credentials or use a recovery link as an Academy sign-in.
+let mobileReset='',badLink=false;
+if(typeof location!=='undefined'&&location.protocol==='https:'&&tenant69.endpoint){
+ const fragment=new URLSearchParams(location.hash.slice(1));
+ if(fragment.get('type')==='recovery'||fragment.has('error')){
+  history.replaceState(null,'',location.pathname+'#account');
+  if(!fragment.has('error')&&fragment.get('type')==='recovery')mobileReset=fragment.get('access_token')||'';
+  badLink=!mobileReset;
+ }
+}
 export function api69(config,send=fetch){
  const request=async(path,body,token,method='POST')=>{
   const headers={'Content-Type':'application/json',apikey:config.key};
@@ -36,7 +47,9 @@ export function api69(config,send=fetch){
    const settings=await response.json();
    return settings.external?.email===true?'Email sign-in reachable':'Email sign-in unavailable';
   },
-  recover:(email,challenge)=>request('/auth/v1/recover',{email,code_challenge:challenge,code_challenge_method:'s256'}),
+  recover:email=>request('/auth/v1/recover',{email}),
+  identity:token=>request('/auth/v1/user',undefined,token,'GET'),
+  verifyCode:(email,token,type)=>request('/auth/v1/verify',{email,token,type}),
   exchange:(auth_code,code_verifier)=>request('/auth/v1/token?grant_type=pkce',{auth_code,code_verifier}),
   password:(token,password)=>request('/auth/v1/user',{password},token,'PUT'),
   login:(email,password,register)=>request(register?'/auth/v1/signup':'/auth/v1/token?grant_type=password',{email,password}),
@@ -52,7 +65,10 @@ export function account69({current,activate,refresh,offline,esc,btn,download,con
  let session=null,remote=null,stats=null,busy=false,dirty=false,notice='',auto=false,timer,sequence=0,conflict=false;
  const service=enabled?(api||api69(config)):null;
  const slot='ww.reset.'+config.endpoint;
- let code='',resetToken='',emailHint='';
+ let code='',resetToken='',emailHint='',link=mobileReset,manual=false;
+ mobileReset='';
+ if(link)notice='Confirm your Academy email to continue. The password has not changed yet.';
+ if(badLink)notice='Link expired or unavailable. Use Forgot password? to request a fresh email.';
  if(enabled&&typeof location!=='undefined'){
   const url=new URL(location.href);
   code=url.searchParams.get('code')||'';
@@ -116,10 +132,10 @@ export function account69({current,activate,refresh,offline,esc,btn,download,con
    `<section class="card"><div class="eyebrow">Hosted workspace</div><h2>Sign in to White Wolf</h2><p>Use your Academy email and password. Administrators see Academy activity after signing in.</p>
    <label>Email<input id="email69" value="${esc(emailHint)}" type="email" autocomplete="username" maxlength="254" required></label>
    <label>Password<input id="secret69" type="password" autocomplete="current-password" maxlength="256" required></label>
-   <div class="actions">${btn('acctLogin','Sign in','primary')+btn('acctSignup','Create account')+btn('acctForgot','Forgot password?')}</div>
+   <div class="actions">${btn('acctLogin','Sign in','primary')+btn('acctSignup','Create account')+btn('acctForgot','Forgot password?')+(config.recoveryCodes?btn('acctManual','Enter reset code','link'):'')}</div>
    <p>Sign-in opens a separate profile. Your local copy remains on this device. New accounts may require email confirmation. Reloading clears this tab’s sign-in. Use a private browser profile on shared computers.</p></section>`;
-  const recovery=code||resetToken?`<section class="card"><h2>Reset Academy password</h2>
-   ${code?btn('acctVerify','Continue reset','primary'):'<label>New password (12 or more characters)<input id="new72" type="password" autocomplete="new-password" maxlength="256"></label><label>Confirm password<input id="confirm72" type="password" autocomplete="new-password" maxlength="256"></label>'+btn('acctUpdate','Save password','primary')}
+  const recovery=manual||link||code||resetToken?`<section class="card"><h2>Reset Academy password</h2>
+   ${link||manual?'<label>Academy email<input type="email" id="confirmEmail72" autocomplete="email" required value="'+esc(emailHint)+'"></label>'+(manual?'<label>Email code<input id="otp72" inputmode="numeric" autocomplete="one-time-code" maxlength="12"></label>':'')+btn('acctIdentify','Verify email','primary'):code?btn('acctVerify','Continue reset','primary'):'<label>New password (12 or more characters)<input id="new72" type="password" autocomplete="new-password" maxlength="256"></label><label>Confirm password<input id="confirm72" type="password" autocomplete="new-password" maxlength="256"></label>'+btn('acctUpdate','Save password','primary')}
    ${btn('acctCancelReset','Cancel reset')}</section>`:'';
   const signed=session?`<section class="card"><div class="eyebrow">${remote.admin?'Administrator':'Learner'} · Revision ${remote.revision}</div>
    <h2>${esc(session.user.email)}</h2><strong>${status()}</strong>
@@ -154,23 +170,31 @@ export function account69({current,activate,refresh,offline,esc,btn,download,con
     if(!mail.reportValidity()){notice='Enter your Academy email first.';return}
     emailHint=mail.value.trim();
     phase='reset';
-    const encode=bytes=>btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replaceAll('=','');
-    const verifier=encode(crypto.getRandomValues(new Uint8Array(32)));
-    const challenge=encode(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier))));
-    const previous=localStorage.getItem(slot);
-    localStorage.setItem(slot,verifier);
-    try{await service.recover(emailHint,challenge)}
-    catch(e){
-     if(localStorage.getItem(slot)===verifier){
-      if(previous)localStorage.setItem(slot,previous);else localStorage.removeItem(slot);
-     }
-     throw e;
+    await service.recover(emailHint);
+    manual=!!config.recoveryCodes;notice=manual?'Enter the reset code from your newest email.':'Check your inbox and spam folder. Open the newest reset link on your phone or computer. Confirm your email, then select Save password.';
+   }else if(enabled&&!session&&act==='acctManual'){
+    emailHint=entry('email69').value.trim();manual=true;
+    notice='Only use this if the reset email contains a numeric code. If it has a link, open the link instead.';
+   }else if(enabled&&!session&&act==='acctIdentify'&&(link||manual)){
+    phase='identify';
+    const field=entry('confirmEmail72');
+    if(!field.reportValidity()){notice='Enter your Academy email.';return}
+    emailHint=field.value.trim().toLowerCase();
+    let identity;
+    if(link)identity=await service.identity(link);
+    else{
+     const token=entry('otp72').value.trim();
+     if(!/^[0-9]{6,10}$/.test(token)){notice='Enter the numeric code from your reset email.';return}
+     const result=await service.verifyCode(emailHint,token,'recovery');
+     identity=result.user;link=result.access_token;
     }
-    notice='If registered, check your inbox and spam folder. Open the newest link in this same browser and choose Continue reset.';
+    if(!link||identity?.email?.toLowerCase()!==emailHint){notice='The email does not match this recovery request.';return}
+    resetToken=link;link='';manual=false;
+    notice='Email verified. Enter a different password and select Save password.';
    }else if(enabled&&!session&&act==='acctVerify'&&code){
     phase='verify';
     const verifier=localStorage.getItem(slot);
-    if(!verifier){code='';notice='Request a new link with Forgot password and open it in the same browser.';return}
+    if(!verifier){code='';notice='This older link was tied to another browser. Use Forgot password? for a new mobile link.';return}
     const auth=await service.exchange(code,verifier);
     if(!auth?.access_token||!auth.user?.email)throw Error();
     code='';resetToken=auth.access_token;emailHint=auth.user.email;
@@ -180,13 +204,14 @@ export function account69({current,activate,refresh,offline,esc,btn,download,con
     phase='password';
     const value=entry('new72').value;
     if(value.length<12||value!==entry('confirm72').value){notice='Enter the same new password twice, using at least 12 characters.';return}
-    await service.password(resetToken,value);
+    const updated=await service.password(resetToken,value);
+    if(!updated?.email||updated.email.toLowerCase()!==emailHint.toLowerCase())throw Error();
     const done=resetToken;resetToken='';
     service.logout(done).catch(()=>{});
     notice='Password updated. Sign in with your new Academy password.';
    }else if(!session&&act==='acctCancelReset'){
     if(resetToken)service.logout(resetToken).catch(()=>{});
-    code=resetToken='';notice='Reset cancelled.';
+    manual=false;link=code=resetToken='';notice='Reset cancelled.';
    }else if(act==='acctHealth72'&&enabled){
     if(session){
      const access=await rpc('pull');
@@ -315,7 +340,9 @@ export function account69({current,activate,refresh,offline,esc,btn,download,con
    else if(phase==='signup')notice='Registration failed. If already registered, use Sign in or Forgot password.';
    else if(phase==='profile')notice='Sign-in succeeded but the cloud profile could not load. Try again later. Local progress is unchanged.';
    else if(phase==='reset')notice='Reset request failed. Check browser storage and your connection, then try again.';
-   else if(phase==='verify'){code='';notice='Could not verify the link. Request a fresh link using Forgot password and open it in the same browser.'}
+   else if(phase==='identify')notice=err.status?'Code or link invalid or expired. Cancel and request a new email.':'Unable to reach the email verification service. Try again.';
+   else if(phase==='password'&&err.code==='same_password')notice='Choose a password different from your current password.';
+   else if(phase==='verify'){code='';notice='Could not verify the link. Use Forgot password? to request a new mobile link.'}
    else if(phase==='password')notice='Password update failed. Try a different password or cancel and request a fresh link.';
    else notice=err.message==='expired'?'Session expired. Export unsynced work, then sign in again.':'Cloud request failed. Export unsynced changes before leaving, then retry.';
   }finally{
@@ -325,7 +352,10 @@ export function account69({current,activate,refresh,offline,esc,btn,download,con
     const badge=entry('access72'),message=entry('message69');
     if(badge)badge.textContent=health;
     if(message)message.textContent=notice;
-   }else refresh(false);
+   }else{
+    refresh(false);
+    if(!session||act==='acctLogin')entry('message69')?.scrollIntoView({block:'center'});
+   }
   }
  }
  return {view,action,changed,signed:()=>!!session,dirty:()=>dirty,status};
