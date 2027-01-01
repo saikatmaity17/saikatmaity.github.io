@@ -84,7 +84,7 @@ export function reset56(){weekOffset73=0;edit73=-1;panel56=offset56=0;focus56=nu
 export function planner56({s,profile,role,rolePicker,esc,btn,go,bar,tag,card,box,evidence,byProj,projectRow,projectKeys,count,byCase,save,redraw,download,toast,main}){
  const date=today(),study=study56(s,profile,role,date);
  const {plan,score,gaps,queue,activity,cycle}=study;
- const tabs=['Today','Recall','Skill map','Practical','Projects','Weekly report','Week board · 7.3'];
+ const tabs=['Today','Recall','Skill map','Practical','Projects','Weekly report','Week board · 7.3.1'];
  const op=(k,label,cls='btn')=>btn('study:'+k,label,cls);
  const tab=(i,label=tabs[i],cls='link')=>op('tab,'+i,label,cls);
  const split=(a,b)=>'<div class="coachPair">'+a+b+'</div>';
@@ -172,7 +172,7 @@ export function planner56({s,profile,role,rolePicker,esc,btn,go,bar,tag,card,box
    <div class="metrics69"><div><b>${done.length} / ${filled.length}</b>Sessions done</div><div><b>${mins}</b>Planned minutes</div><div><b>${7-filled.length}</b>Free days</div></div>
    ${bar(done.length,filled.length)}
    <p>Choose a starting plan or add one session per day. Completion is self-reported and does not change lesson scores or logged study time.</p>
-   <div class="actions">${presets73.map(([name],i)=>op('preset73,'+i,name)).join('')}</div>`,tag('v7.3'));
+   <div class="actions">${presets73.map(([name],i)=>op('preset73,'+i,name)).join('')}</div>`,tag('v7.3.1'));
   const grid=rows73.map((r,i)=>{
    const d=shift56(monday,i),label=days73[i]+' · '+d.slice(5);
    if(edit73===i){
