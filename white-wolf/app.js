@@ -1,4 +1,4 @@
-import {pulsePanel71} from './pulse71.js';
+import {pulsePanel71,community732} from './pulse71.js';
 import {home70,ranked70,extra70} from './home70.js';
 import {tenant69} from './tenant.js';
 import {account69,checkpoint69} from './accounts.js';
@@ -98,7 +98,7 @@ const icons=[0,15,6,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,3,11,20,36,5,19,
 const initials=()=>displayName().split(/\s+/).map(n=>n[0]).join('').slice(0,2).toUpperCase();
 const displayName=()=>s.name.trim()||profile.name||'White Wolf';
 const nav=()=>{
- $('aside').innerHTML=`<div class="brand">${wolf}<div>${esc(tenant69.brand)}<small>Academy · 7.3.1</small></div></div><nav aria-label="Academy">${navOrder.map((group,k)=>`<div class="caption">${['Today','Learn','Practice','Research','Career','Library'][k]}</div>`+group.map(i=>`<button data-do="go:${i}" ${page===i?'aria-current="page"':''}>${I(icons[i])}${labels[i]}</button>`).join('')).join('')}</nav><button class="profile" data-do="settings"><b class="avatar">${esc(initials())}</b><span>${esc(displayName())}<small>${tracks[s.focus]}</small></span>${I(25)}</button>`;
+ $('aside').innerHTML=`<div class="brand">${wolf}<div>${esc(tenant69.brand)}<small>Academy · 7.3.2</small></div></div><nav aria-label="Academy">${navOrder.map((group,k)=>`<div class="caption">${['Today','Learn','Practice','Research','Career','Library'][k]}</div>`+group.map(i=>`<button data-do="go:${i}" ${page===i?'aria-current="page"':''}>${I(icons[i])}${labels[i]}</button>`).join('')).join('')}</nav><button class="profile" data-do="settings"><b class="avatar">${esc(initials())}</b><span>${esc(displayName())}<small>${tracks[s.focus]}</small></span>${I(25)}</button>`;
  $('header').innerHTML=`${btn('menu',I(40,21),'icon','Toggle navigation')}<span class="divider"></span><strong>${labels[page]}</strong>${'<button id="accountState69" class="link" data-do="go:41">'+(globalThis.navigator?.onLine===false?'Offline · ':'')+(accountDesk69.signed()?accountDesk69.status():'Local')+'</button>'}<div class="grow"></div>${btn('search',I(20)+'<span>Search academy...</span><kbd>Ctrl K</kbd>','search','Search academy... Ctrl K')}${btn('go:17',I(24)+'<span>'+minutes(logged(today()))+' today</span>','streak',minutes(logged(today()))+' today · Study time')}<span class="divider"></span>${btn('theme',I(s.light?35:21,21),'icon','Switch colour mode')+btn('updates',I(22,21),'icon '+(checked('updates')?'':'dot'),'Notifications')}`;
  document.body.classList.toggle('light',s.light)
  const dock=$('#dock70');if(dock)dock.innerHTML=[[0,0,'Home'],[1,1,'Learn'],[40,21,'Labs'],[34,19,'Plan'],[41,17,'Account']].map(([n,k,t])=>`<button data-do="go:${n}" ${page===n?'aria-current="page"':''}>${I(k,19)}${t}</button>`).join('')
@@ -140,7 +140,7 @@ const pulse71=pulsePanel71({esc,btn,go,onChange(){
  const slot=$('#headline71'),x=pulse71.latest();
  if(slot&&x)slot.textContent=x.title+' · '+x.id+' · '+x.date;
 }});
-const block71=()=>$('#academy-data')?'':'<div id="pulse71">'+pulse71.view(page===19)+'</div>';
+const block71=()=>'<div id="pulse71">'+pulse71.view(page===19)+'</div>';
 function render(){
  if(page===4&&!discovering61||[19,28,31].includes(page))optional60();
  nav();
@@ -156,7 +156,7 @@ window.addEventListener?.('beforeinstallprompt',ev=>{
  if(page===0&&document.querySelector('.welcome70 .actions')&&!document.querySelector('[data-do="install70"]'))document.querySelector('.welcome70 .actions').insertAdjacentHTML('afterbegin',btn('install70','Install app'))
 });
 function dashboard(){
- return home70({live:pulse71.latest(),s,C,role,esc,go,btn,I,displayName,doneWeeks,logged,minutes,timer,bulletin,byProj,finished,canInstall:!!install70})
+ return home70({live:pulse71.latest(),s,C,role,esc,go,btn,I,displayName,doneWeeks,logged,minutes,timer,bulletin,byProj,finished,canInstall:!!install70})+card('Academy tools','<div class="actions">'+btn('net:tab,3','Network pathway')+go(4,'Community review')+go(19,'Platform health')+'</div>')
 }
 function qParts(q){const [i,k]=q.split('.').map(Number);return [weeks[i],k]}
 function queue(n){
@@ -532,8 +532,9 @@ const desk62=()=>shelf62({s,esc,tag,btn,ext,download,save,refresh:()=>{
  if(lastAction62==='import')document.querySelector('#shelfFile').closest('details').open=true;
 }});
 const desk61=()=>discovery61({s,R,focus:tracks[s.focus],now:today(),esc,tag,btn,ext,save,download});
+const reviews732=()=>community732({s,btn,esc,save,redraw,download});
 function library(){
- const tabs=page===4?'<div class="actions">'+btn('switch61:discover','Discovery',discovering61===true?'btn selected':'btn')+btn('switch61:github','GitHub packs',discovering61==='github'?'btn selected':'btn')+btn('switch61:catalogue','Study catalogue',discovering61?'btn':'btn selected')+'</div>':'';
+ const tabs=page===4?reviews732().view()+'<div class="actions">'+btn('switch61:discover','Discovery',discovering61===true?'btn selected':'btn')+btn('switch61:github','GitHub packs',discovering61==='github'?'btn selected':'btn')+btn('switch61:catalogue','Study catalogue',discovering61?'btn':'btn selected')+'</div>':'';
  if(page===4&&discovering61==='github')return tabs+desk62().view();
  if(page===4&&discovering61)return tabs+desk61().view();
 
@@ -621,7 +622,7 @@ function project(p){
 }
 function portfolio(){
  const active=P.filter(p=>checked('pin.'+p.id)||count(projectKeys(p))>0||checked('save.'+p.id));
- return rows([card('Featured repositories','<p>Aim for three strong examples. Show one decision, one failure and one tested correction in each. Keep assessed coursework private unless publication is permitted.</p>'+(active.length?active:[P[0],focusProject()]).map(projectRow).join(''),go(11,'Browse projects')),card('Release checklist',['Reproduce setup on a clean machine','Remove identifiers, credentials and restricted material from history','Include tests, limitations and redacted evidence','Check licensing, ownership and permissions','Rehearse a five-minute walkthrough'].map((l,i)=>box('release'+i,l)).join('')+resourceLink('git'))])
+ return rows([card('Network case study','<p>Build a reproducible report using only synthetic results.</p>'+btn('net:tab,3','Open portfolio pathway')),card('Featured repositories','<p>Aim for three strong examples. Show one decision, one failure and one tested correction in each. Keep assessed coursework private unless publication is permitted.</p>'+(active.length?active:[P[0],focusProject()]).map(projectRow).join(''),go(11,'Browse projects')),card('Release checklist',['Reproduce setup on a clean machine','Remove identifiers, credentials and restricted material from history','Include tests, limitations and redacted evidence','Check licensing, ownership and permissions','Rehearse a five-minute walkthrough'].map((l,i)=>box('release'+i,l)).join('')+resourceLink('git'))])
 }
 const accountDesk69=account69({
  current:()=>s,offline:!!$('#academy-data'),esc,btn,download,
@@ -961,6 +962,11 @@ function redraw(){
 document.addEventListener('click',async e=>{
  const el=e.target.closest('[data-do]');if(!el)return;
  const [act,a]=el.dataset.do.split(':');
+ if(act==='guide732'){
+  const box=$('#guide732');box.hidden=false;box.open=true;
+  const pre=box.querySelector('pre');pre.textContent=pulse71.guide();pre.focus();return
+ }
+ if(act==='review732'){reviews732().action(a);return}
  if(act==='refresh71'){await pulse71.update(true);return}
  if(act==='savePath70'){
   const n=$('#homeRole').selectedIndex;
@@ -1252,5 +1258,5 @@ try{
    }).catch(()=>{issues60.push(name+' unavailable. Using built-in references.');status60()})
   }
  }
- loadGoal();page=routeIndex60(location.hash);signals=briefIndex(bulletin);render();setInterval(tick,1000);if(!$('#academy-data')){pulse71.update();setInterval(()=>pulse71.update(),86400000)}
+ loadGoal();page=routeIndex60(location.hash);signals=briefIndex(bulletin);render();setInterval(tick,1000);pulse71.update();if(!$('#academy-data')){setInterval(()=>pulse71.update(),86400000)}
 }catch(error){console.error(error);main.textContent='Could not load the academy. Check the data files and reload over HTTP or HTTPS.'}

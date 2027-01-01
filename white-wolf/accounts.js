@@ -63,6 +63,13 @@ export function api69(config,send=fetch){
  };
 }
 export function account69({current,activate,refresh,offline,esc,btn,download,config=tenant69,api}){
+ const exercises732={
+  'Network segmentation':'A lab service allows every client in the lab zone. What happens if a visitor joins?\nCheck your answer · A zone alone cannot prove membership. Compare permitted visitors and denied members after adding a role check.',
+  'Agent permissions':'A summary assistant needs to read a report. Which permissions are essential?\nCheck your answer · Scope read access to that report. Require separate approval for writes or sharing.',
+  'Incident triage':'A login alert arrives during travel. What would help decide its priority?\nCheck your answer · Compare device history, authentication events and user confirmation. Record uncertainty.',
+  'Cloud identity':'A temporary reviewer needs a single document. How would you limit access?\nCheck your answer · Grant a time-limited read role on that document and verify expiry.'
+ };
+ let chosen732='Network segmentation';
  let tip71='',review=null,base=null,health='Not checked';
  const enabled=!offline&&!!config.endpoint&&!!config.key;
  let session=null,remote=null,stats=null,busy=false,dirty=false,notice='',auto=false,timer,sequence=0,conflict=false;
@@ -216,9 +223,9 @@ export function account69({current,activate,refresh,offline,esc,btn,download,con
   const history=session?`<section class="card"><h2>Recovery history</h2>
    <p>The last five replaced cloud revisions are retained. Restoring loads a draft and pauses automatic sync. Inspect the draft before syncing.</p>
    ${remote.history.length?remote.history.map(h=>btn('acctRecover:'+h.revision,'Revision '+Number(h.revision)+' · '+esc(String(h.edited).slice(0,16)),'line')).join(''):'<small>No prior cloud versions.</small>'}</section>`:'';
-  const tutor=session?`<section class="card"><h2>Hugging Face study tutor</h2><small>Requires operator activation and a permitted account. A deployed endpoint alone does not enable inference.</small><p>Only the topic goes to inference. Provider access and quota are required.</p>
-  <label>Study topic<select id="topic71"><option>Network segmentation</option><option>Agent permissions</option><option>Incident triage</option><option>Cloud identity</option></select></label>
-  ${btn('acctTutor','Generate a recall exercise')}${tip71?'<pre>'+esc(tip71)+'</pre>':''}</section>`:'';
+  const tutor=`<section class="card"><h2>Study tutor</h2><p>Practice locally with a prepared exercise. Signed-in learners can also request a Hugging Face exercise if enabled. Only the selected topic is submitted for inference.</p>
+  <label>Study topic<select id="topic71">${Object.keys(exercises732).map(k=>'<option '+(k===chosen732?'selected':'')+'>'+k+'</option>').join('')}</select></label>
+  <div class="actions">${btn('acctPractice','Practice offline')}${session?btn('acctTutor','Generate a recall exercise'):''}</div>${tip71?'<p role="status" style="white-space:pre-wrap">'+esc(tip71)+'</p>':''}</section>`;
   const admin=remote?.admin?`<section class="card"><div class="eyebrow">Administrator</div><h2>Academy activity</h2>
    ${verified?'<p>Authenticator verified for this session.</p>':btn('acctPair','Set up authenticator','primary')}
    <p>Aggregate counts only. Recent means a profile saved in the past seven days.</p>
@@ -236,7 +243,10 @@ export function account69({current,activate,refresh,offline,esc,btn,download,con
   const warn=()=>!dirty||confirm('Discard the unsynced draft? Export it first if needed.');
   const progress=entry('message69');if(progress)progress.textContent='Working…';
   try{
-   if(act==='acctPair'&&session&&remote.admin&&!verified){
+   if(act==='acctPractice'){
+    chosen732=entry('topic71').value;
+    tip71='Local exercise · '+chosen732+'\n'+exercises732[chosen732];
+   }else if(act==='acctPair'&&session&&remote.admin&&!verified){
     phase='pair';
     if(dirty||review){notice='Sync or finish reviewing your draft before pairing.';return}
     const info=await service.enroll(session.access_token);
@@ -354,13 +364,14 @@ export function account69({current,activate,refresh,offline,esc,btn,download,con
     activate(combined);changed();notice='Combined draft ready. Select Sync now to save it.';
    }else if(act==='acctTutor'&&session){
     tip71='';
-    const topic=entry('topic71').value;
-    if(session.expires_at*1000<Date.now()+30000)session=await service.renew(session.refresh_token);
+    const topic=chosen732=entry('topic71').value;
     try{
+     if(!online())throw Error();
+    if(session.expires_at*1000<Date.now()+30000)session=await service.renew(session.refresh_token);
      const result=await service.tutor(session.access_token,topic);
-     if(typeof result?.answer!=='string')throw Error();
+     if(typeof result?.answer!=='string'||!result.answer.trim())throw Error();
      tip71=result.answer.slice(0,3000);notice='Generated study aid. Verify the explanation against your course materials.';
-    }catch{notice='AI tutor unavailable. Check provider setup, access and daily quota.'}
+    }catch{notice='AI tutor unavailable. Showing a local exercise.';tip71='Local exercise · '+topic+'\n'+exercises732[topic]}
    }else if(act==='acctOlder'&&!session&&['1','2'].includes(arg)){
     const copy=validate(JSON.parse(localStorage.getItem('ww.academy.v6.daily.'+arg)));
     if(confirm('Replace this local profile with the selected recovery copy?'))activate(copy,true);

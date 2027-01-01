@@ -2,12 +2,12 @@
   "spdxVersion": "SPDX-2.3",
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
-  "name": "White Wolf Community 7.3.1",
-  "documentNamespace": "https://example.invalid/whitewolf/6a9440e927a56a49a09f8b7b8d373f562083f12ebde34e68bfd5b6ac77155be0",
+  "name": "White Wolf Community 7.3.2",
+  "documentNamespace": "https://example.invalid/whitewolf/546a8a771ec16c97c021380344ede64074216cf08527102a896dda00e6db91f9",
   "creationInfo": {
     "created": "2027-01-01T00:00:00Z",
     "creators": [
-      "Tool: WhiteWolf-Inventory-7.3.1"
+      "Tool: WhiteWolf-Inventory-7.3.2"
     ]
   },
   "files": [
@@ -29,7 +29,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "1b6b496c9b5258a379f11b0352548926287ad08a68d3b9f805a62d0b1d8197b9"
+          "checksumValue": "4725a84071f8a03c17a936702e382af8e8132dade2b96c389f03f3940ba9bee4"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -53,7 +53,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "0173f10bddd78d8a2f95f675b91f3df9cb60d1c0e7d28ffcfb387815992bbd0d"
+          "checksumValue": "6e6d9ab9f02b5a9c0dc5ce6b2553fcbfd505cc777e2da36aebdcccaee06c96c6"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -113,7 +113,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "6b524cb6f62b5a542bf94023e8775cafab4937a9982e2413e828335e35c263d8"
+          "checksumValue": "e116cbbf86081fe2a0e3b4d8a146718d39338699eabf5a52384816675747a004"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -341,7 +341,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "7f7e6a9b9bf605c7ca7f001dcf064fc38ff551fd8c4f775a8f974a0eb19a1f02"
+          "checksumValue": "454b87e9a8361d66575c708484d66860ced59d726b35b41427fc444f071298d0"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -377,7 +377,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "bcfbd55fc13bacfb218b688b6d1379d3223b60efafbec5c6545583b404f050a5"
+          "checksumValue": "8206e2ff102d60607e5a466950b7bf417b508e4e6af4ed7061e8aa2ef3a590d9"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -497,7 +497,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "1593ab8da55d27742d53890214d16fac47b0f0653476dde72f19aaf9123a5371"
+          "checksumValue": "60e0bdf099ae7b4e194b28cf86a02a7e7d2583abadc970ca36deecf1749cfe59"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -653,7 +653,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "0c7d2d807ad1dd4f458792f635ef8d97c480e53a854c15efb5593df23b86996d"
+          "checksumValue": "61592655800aaa400c52b1d64f0d7f4d3630acfffec64d3618db33a6231b5ae7"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -737,7 +737,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "4c429c691ae052dab9307dd0f5ed770584738334ffa0a6aafa088bc63afcc0c5"
+          "checksumValue": "d3a1c757a178203cfd8aae572101bdd62c6cd6fc2e4fc6041dadcf2aa2c96188"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -965,7 +965,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "c13c3dfe4bb152666c3e71a54612599dc5b394b62ab74fb39add2aceeb662727"
+          "checksumValue": "c4dc4bead23c7a24563576f2a33f0d84973bba469ff47f0c64d4a05d351608b3"
         }
       ],
       "licenseConcluded": "NOASSERTION",

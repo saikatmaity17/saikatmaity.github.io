@@ -101,13 +101,51 @@ export function networkDesk({s,R,papers,esc,card,btn,tag,bar,ext,evidence,go,sav
   }).join('')+action('compare','Compare two papers'))}
   ${card('Research notebook',evidence('msc.gap.'+netPath,'Novelty check','Closest paper, overlap, open question and feasibility')+go(15,'Research centre'))}</div></div>`
  }
+ function pathway(){
+  const done=[s.evidence['net.answer.4']==='0',!!s.evidence['net.lab.2']?.trim(),s.evidence['net.check732']==='1',!!s.evidence['msc.gap.3']?.trim()];
+  const steps=['Read the OWASP segmentation guide and pass the firewall recall check.','Use 50% role loss and record the result in the lab notebook.','Answer the trade-off question below.','Record a novelty check in the first MSc project.'];
+  const target=['unit,4','pilot','question','path,3'];
+  const result=s.evidence['net.check732'];
+  return card('From policy to portfolio',`<p>How does missing role information change access decisions? Follow one synthetic case from a firewall rule to a research question.</p>
+  ${bar(done.filter(Boolean).length,4)}
+  ${steps.map((v,i)=>action(target[i],(done[i]?'✓ ':i+1+'. ')+v,'line')).join('')}
+  <div class="actions">${ext('https://github.com/OWASP/CheatSheetSeries/blob/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Network_Segmentation_Cheat_Sheet.md','OWASP guide ↗')}${btn('guide732','Read verified copy')}</div><details id="guide732" hidden><summary>Network segmentation · OWASP · CC BY-SA 4.0</summary><pre class="reading" style="white-space:pre-wrap;overflow-wrap:anywhere" tabindex="0"></pre></details>`,tag(done.filter(Boolean).length+' / 4'))+
+  card('Assessment · missing roles',`<p id="question732" tabindex="-1">A strict policy denies requests with unknown roles. Half the windows lose role evidence. Which metric shows the availability cost?</p>
+  ${['Number of rules configured','Legitimate requests denied out of all legitimate requests','All prohibited requests denied'].map((v,i)=>action('check,'+i,v,result===String(i)?'line netActive':'line')).join('')}
+  <p role="status">${result==='1'?'Correct. Six of twelve legitimate requests fail. The denominator matters.':result?'Try again. Consider the users who should have access.':''}</p>`)+
+  card('Portfolio evidence',`<p>Export a Markdown report with the synthetic counts, method, source and limitations. Private notes, names and research drafts stay out of the report.</p>${action('report','Export case study','primary')} ${go(12,'Portfolio')}`)
+ }
  function view(){
   return `<div class="stack netDesk"><div class="netHero"><div><small>NETWORK SECURITY &nbsp; / &nbsp; MSc CYBER SECURITY</small><h2>Who should reach this service?</h2><p>Follow a request from a device to its destination. Test what changes when identity evidence disappears.</p></div><b>${count} / 9<small>checks passed</small></b></div>
-  <div class="wwTabs">${['Lessons','Policy lab','MSc projects'].map((t,i)=>action('tab,'+i,t,netPanel===i?'primary':'btn').replace('data-do=',`aria-pressed="${netPanel===i}" data-do=`)).join('')}</div>
-  ${[learn,lab,researchNet][netPanel]()}</div>`
+  <div class="wwTabs">${['Lessons','Policy lab','MSc projects','Portfolio pathway'].map((t,i)=>action('tab,'+i,t,netPanel===i?'primary':'btn').replace('data-do=',`aria-pressed="${netPanel===i}" data-do=`)).join('')}</div>
+  ${[learn,lab,researchNet,pathway][netPanel]()}</div>`
  }
  function command(a){
   const [cmd,num]=a.split(',');
+  if(cmd==='question')return document.getElementById('question732')?.focus();
+  if(cmd==='pilot'){s.evidence['net.loss']='2';save();netPanel=1}
+  if(cmd==='check'){s.evidence['net.check732']=num;save()}
+  if(cmd==='report'){
+   if(s.evidence['net.answer.4']!=='0'||!s.evidence['net.lab.2']?.trim()||s.evidence['net.check732']!=='1'||!s.evidence['msc.gap.3']?.trim())return alert('Complete the four steps first. Reopen this tab to update progress.');
+   const {baseline:a,strict:b}=simulateNet(2);
+   return download('network-policy-study.md',`# Role evidence and service availability
+
+How does missing role information affect access decisions?
+
+## Method
+
+Use White Wolf Network security → Policy lab. Set role loss to 50%. Repeat 48 synthetic combinations across four windows, hiding roles in the first two. Compare zone and service checks with an additional member requirement.
+
+| Policy | Prohibited allowed | Legitimate denied |
+| --- | --- | --- |
+| Zone and service | ${a.unsafe}/${a.prohibited} | ${a.blocked}/${a.allowed} |
+| Require role | ${b.unsafe}/${b.prohibited} | ${b.blocked}/${b.allowed} |
+
+The role check prevents visitor access but denies legitimate users when evidence is missing. Repeated synthetic cases cannot establish real-world rates. A follow-up could compare manual review time against the cost of false denials.
+
+Background reading by the OWASP Cheat Sheet Series Team · [Network segmentation](https://github.com/OWASP/CheatSheetSeries/blob/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Network_Segmentation_Cheat_Sheet.md)
+`,'text/markdown');
+  }
   if(cmd==='kit')return download('Network-pilot-'+loss*25+'pct.zip',kitNet(loss,papers),'application/zip');
   if(cmd==='use'||cmd==='compare'){command53((cmd==='use'?'use,':'refs,')+netPath);return}
   if(cmd==='tab')netPanel=+num;
@@ -115,7 +153,7 @@ export function networkDesk({s,R,papers,esc,card,btn,tag,bar,ext,evidence,go,sav
   if(cmd==='path'){netPanel=2;netPath=+num}
   if(cmd==='answer'){s.evidence['net.answer.'+netUnit]=num;save()}
   redraw();
-  if(cmd!=='answer')document.querySelector('.netDesk .wwTabs')?.scrollIntoView({block:'start'})
+  if(!['answer','check'].includes(cmd))document.querySelector('.netDesk .wwTabs')?.scrollIntoView({block:'start'})
  }
  function change(t){
   const axis=+t.dataset.net,v=+t.value;

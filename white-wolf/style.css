@@ -705,3 +705,13 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
  main{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 }
 @media(max-width:560px){header .streak,header [data-do="updates"]{display:none}header strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}#accountState69{max-width:88px;font-size:12px}}
+
+.health732{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr));gap:10px;margin:16px 0}
+.health732>div,.review732 article{padding:16px;border:1px solid #8395ae4d;background:#8295ab0b;border-radius:14px;min-width:0}
+.health732 strong,.review732 label{display:block;margin-top:8px}
+.review732{margin:0 0 18px;overflow-wrap:anywhere}
+.review732 summary{cursor:pointer;font-weight:700;padding:6px 0}
+.review732 textarea,.review732 select{display:block;width:100%;margin:8px 0 12px}
+.review732 input[type=checkbox]{width:auto}
+.review732 article{margin-top:12px}
+.netDesk .line{white-space:normal;text-align:left;overflow-wrap:anywhere}
