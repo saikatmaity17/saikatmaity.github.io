@@ -78,12 +78,13 @@ export function summary56(week,profile,study){
  '','Study evidence is self-recorded. No hiring outcome is predicted.'].join('\n')
 }
 
+let weekOffset73=0,edit73=-1;
 let panel56=0,offset56=0,focus56=null,shown56=false;
-export function reset56(){panel56=offset56=0;focus56=null;shown56=false}
+export function reset56(){weekOffset73=0;edit73=-1;panel56=offset56=0;focus56=null;shown56=false}
 export function planner56({s,profile,role,rolePicker,esc,btn,go,bar,tag,card,box,evidence,byProj,projectRow,projectKeys,count,byCase,save,redraw,download,toast,main}){
  const date=today(),study=study56(s,profile,role,date);
  const {plan,score,gaps,queue,activity,cycle}=study;
- const tabs=['Today','Recall','Skill map','Practical','Projects','Weekly report'];
+ const tabs=['Today','Recall','Skill map','Practical','Projects','Weekly report','Week board · 7.3'];
  const op=(k,label,cls='btn')=>btn('study:'+k,label,cls);
  const tab=(i,label=tabs[i],cls='link')=>op('tab,'+i,label,cls);
  const split=(a,b)=>'<div class="coachPair">'+a+b+'</div>';
@@ -145,11 +146,96 @@ export function planner56({s,profile,role,rolePicker,esc,btn,go,bar,tag,card,box
    <h3>Missed during the week</h3>${week.misses.map(i=>op('card,'+i,esc(weeks[i].title),'line')).join('')||'<small>None recorded</small>'}
    <p>Report includes a separate current career snapshot and next session. Private notes are excluded.</p>`,op('export','Download report','primary'))+metrics()
  }
+ const monday=shift56(week54(date),7*weekOffset73),key73='week73.'+monday;
+ const days73=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+ const goals73=['Learn','Practise','Review','Research','Build'];
+ const presets73=[
+  ['Network security',[2,40,3,8,18,21,55]],
+  ['Agentic AI',[53,26,28,29,30,31,57]],
+  ['Secure software & hardware',[41,32,33,34,35,50,36]],
+  ['SOC analyst',[6,7,8,10,11,12,37]],
+  ['MSc research',[36,51,55,56,57,58,25]]
+ ];
+ function parse73(raw){
+  if(typeof raw!=='string'||raw.length>1000)throw Error();
+  const a=JSON.parse(raw);
+  if(!Array.isArray(a)||a.length!==7||!a.every(r=>r===null||Array.isArray(r)&&r.length===4&&r.every(Number.isInteger)&&r[0]>=0&&r[0]<weeks.length&&r[1]>=15&&r[1]<=360&&r[2]>=0&&r[2]<5&&[0,1].includes(r[3])))throw Error();
+  return a;
+ }
+ let rows73;
+ try{rows73=parse73(s.evidence[key73])}catch{rows73=Array(7).fill(null)}
+ const template73=()=> 'WW73-'+JSON.stringify(rows73.map(r=>r&&[...r.slice(0,3),0]));
+ function board73(){
+  const filled=rows73.filter(Boolean),done=filled.filter(r=>r[3]),mins=filled.reduce((n,r)=>n+r[1],0);
+  const heading=card('Plan your week',`<div class="actions">${op('back73','← Previous')+op('now73','This week')+op('next73','Next →')}</div>
+   <h3>${monday} – ${shift56(monday,6)} · Dubai</h3>
+   <div class="metrics69"><div><b>${done.length} / ${filled.length}</b>Sessions done</div><div><b>${mins}</b>Planned minutes</div><div><b>${7-filled.length}</b>Free days</div></div>
+   ${bar(done.length,filled.length)}
+   <p>Choose a starting plan or add one session per day. Completion is self-reported and does not change lesson scores or logged study time.</p>
+   <div class="actions">${presets73.map(([name],i)=>op('preset73,'+i,name)).join('')}</div>`,tag('v7.3'));
+  const grid=rows73.map((r,i)=>{
+   const d=shift56(monday,i),label=days73[i]+' · '+d.slice(5);
+   if(edit73===i){
+    const sel=(id,label,items,val)=>'<label>'+label+'<select id="'+id+'">'+items.map((x,j)=>'<option value="'+j+'" '+(j===val?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select></label>';
+    return card(label,sel('lesson73','Lesson',weeks.map(w=>w.title),r?.[0]??study.next)+sel('goal73','Focus',goals73,r?.[2]??0)+
+     '<label>Minutes (15–360)<input id="minutes73" type="number" min="15" max="360" required value="'+(r?.[1]??study.budget)+'"></label><div class="actions">'+op('save73,'+i,'Save session','primary')+op('cancel73','Cancel')+(r?op('remove73,'+i,'Remove','link'):'')+'</div>');
+   }
+   return card(label,r?`<h3>${esc(weeks[r[0]].title)}</h3><small>${goals73[r[2]]} · ${r[1]} min</small><div class="actions">${btn('week:'+r[0],'Lesson')+btn('quiz:'+r[0],'Quiz')+op('done73,'+i,r[3]?'Undo completion':'Mark done',r[3]?'link':'primary')+op('edit73,'+i,'Edit','link')}</div>`:op('edit73,'+i,'+ Add session'),tag(r?.[3]?'✓ Done':d===date?'Today':r?d<date?'Missed':'Planned':'Free'));
+  });
+  const sharing=card('Share a study week',`<p>Share the plan code with another learner. It contains only lesson numbers, minutes and focus areas. Paste a code to apply it to the selected week.</p>
+  <label>Plan code<textarea id="share73" readonly>${template73()}</textarea></label>
+  <div class="actions">${op('copy73','Copy code')+op('export73','Download plan')}</div>
+  <label>Incoming plan<textarea id="import73" maxlength="1010" placeholder="WW73-…"></textarea></label>${op('import73','Review plan')}`);
+  return heading+'<div class="coachPair">'+grid.join('')+sharing+'</div>';
+ }
+ function handle73(action,i){
+  const rows=rows73.slice();
+  let write=false;
+  if(action==='copy73'){
+   const field=main.querySelector('#share73');field.select();
+   if(navigator.clipboard)navigator.clipboard.writeText(field.value).then(()=>toast('Plan code copied'),()=>toast('Copy the selected code manually'));
+   else toast('Copy the selected code manually');return;
+  }
+  if(action==='export73'){
+   const lines=rows.map((r,i)=>shift56(monday,i)+' · '+(r?goals73[r[2]]+' · '+weeks[r[0]].title+' · '+r[1]+' min':'Free day'));
+   download('white-wolf-'+monday+'.txt',['White Wolf Academy · Dubai',...lines,'','Plan code',template73()].join('\n'),'text/plain');return;
+  }
+  if(action==='edit73')edit73=i;
+  else if(action==='cancel73')edit73=-1;
+  else if(action==='back73'||action==='next73'||action==='now73'){
+   weekOffset73=action==='now73'?0:Math.max(-52,Math.min(52,weekOffset73+(action==='next73'?1:-1)));edit73=-1;
+  }else if(action==='preset73'||action==='import73'){
+   let incoming;
+   try{
+    if(action==='preset73')incoming=presets73[i][1].map((id,j)=>[id,Math.min(360,study.budget),[0,0,1,1,2,3,4][j],0]);
+    else{
+     const text=main.querySelector('#import73').value.trim();
+     if(!text.startsWith('WW73-'))throw Error();
+     incoming=parse73(text.slice(5)).map(r=>r&&[...r.slice(0,3),0]);
+    }
+    if(!incoming.some(Boolean))throw Error();
+   }catch{toast('Invalid or empty plan. Your week is unchanged.');return}
+   if(!confirm('Replace the week of '+monday+' and its completion marks?\n\n'+incoming.map((r,j)=>days73[j]+' · '+(r?weeks[r[0]].title+' · '+r[1]+' min':'Free')).join('\n')))return;
+   rows.splice(0,7,...incoming);write=true;
+  }else if(action==='save73'){
+   const minutes=main.querySelector('#minutes73');if(!minutes.reportValidity())return;
+   rows[i]=[+main.querySelector('#lesson73').value,+minutes.value,+main.querySelector('#goal73').value,0];write=true;
+  }else if(action==='remove73'&&confirm('Remove this session?')){rows[i]=null;write=true}
+  else if(action==='done73'&&rows[i]){rows[i]=[...rows[i].slice(0,3),1-rows[i][3]];write=true}
+  if(write){
+   const before=s.evidence[key73],raw=JSON.stringify(rows);parse73(raw);s.evidence[key73]=raw;
+   if(!save()){if(before===undefined)delete s.evidence[key73];else s.evidence[key73]=before;toast('Could not save. Your week is unchanged.');return}
+   edit73=-1;
+  }
+  redraw();
+  if(edit73>=0)main.querySelector('#lesson73')?.focus();
+ }
  function view(){
-  return `<div class="stack rs53 sd56"><div class="between"><small>Self-paced learning · Dubai</small>${rolePicker()}</div><div class="cxNav">${tabs.map((t,i)=>`<button data-do="study:tab,${i}" aria-pressed="${i===panel56}">${t}</button>`).join('')}</div>${[daily,recall,map,practical,projects,report][panel56]()}</div>`
+  return `<div class="stack rs53 sd56"><div class="between"><small>Self-paced learning · Dubai</small>${rolePicker()}</div><div class="cxNav">${tabs.map((t,i)=>`<button data-do="study:tab,${i}" aria-pressed="${i===panel56}">${t}</button>`).join('')}</div>${[daily,recall,map,practical,projects,report,board73][panel56]()}</div>`
  }
  function command(arg){
   const [op,v]=arg.split(',');
+  if(op.endsWith('73'))return handle73(op,+v);
   if(op==='export'){download('study-'+week.start+'.md',summary56(week,profile,study),'text/markdown');return}
   if(op==='tab'){panel56=+v;focus56=null;shown56=false}
   if(op==='time')s.evidence['study.minutes']=v;
