@@ -62,6 +62,17 @@ export function account69({current,activate,refresh,offline,esc,btn,download,con
   }
   return service.rpc(session.access_token,op,args);
  }
+ async function activity(){
+  stats=null;
+  try{
+   const counts=await rpc('overview');
+   if(!['profiles','recent','backups'].every(k=>Number.isSafeInteger(counts?.[k])))throw Error();
+   stats=counts;
+   notice='Administrator access confirmed. Academy activity is up to date.';
+  }catch{
+   notice='Could not load Academy activity. Try Refresh counts or check account access.';
+  }
+ }
  function apply(result){
   if(!Number.isSafeInteger(result.revision)||result.revision<0||!Array.isArray(result.history))throw Error();
   const state=result.progress===null?fresh():validate(result.progress);
@@ -86,7 +97,7 @@ export function account69({current,activate,refresh,offline,esc,btn,download,con
    <div class="actions">${btn('acctName','Save name')+btn('backup','Export private JSON')+btn('go:17','Progress & import','link')}</div>
    <small>Backups include your full profile, notes, research and lab evidence. Keep them private.</small></section>`;
   const connect=!enabled?`<section class="card"><h2>Local study enabled</h2><p>${offline?'The standalone HTML works offline. Open a configured hosted site for accounts.':'This site has no account provider configured. The source package includes a database migration and deployment guide.'}</p><p>Your work stays in this browser unless exported. No account is required.</p></section>`:
-   `<section class="card"><div class="eyebrow">Hosted workspace</div><h2>Access your account</h2>
+   `<section class="card"><div class="eyebrow">Hosted workspace</div><h2>Sign in to White Wolf</h2><p>Use your Academy email and password. Administrators see Academy activity after signing in.</p>
    <label>Email<input id="email69" type="email" autocomplete="username" maxlength="254" required></label>
    <label>Password<input id="secret69" type="password" autocomplete="current-password" maxlength="256" required></label>
    <div class="actions">${btn('acctLogin','Sign in','primary')+btn('acctSignup','Create account')}</div>
@@ -108,9 +119,9 @@ export function account69({current,activate,refresh,offline,esc,btn,download,con
    ${stats?`<div class="metrics69"><div><b>${Number(stats.profiles)}</b>Profiles</div><div><b>${Number(stats.recent)}</b>Recent saves</div><div><b>${Number(stats.backups)}</b>Recovery copies</div></div>`:''}${btn('acctStats','Refresh counts')}</section>`:'';
   return `<div class="stack a69"><section class="card"><div class="between"><h2>${esc(config.brand)}</h2><small>${esc(config.domain||'Independent edition')}</small></div>
    <div class="health72"><div><small>Storage</small><b>${session?'Cloud + draft':'This browser'}</b></div><div><small>Sync</small><b>${session?status():'Local only'}</b></div>
-   <div><small>Authentication</small><b>${enabled?esc(health):'Offline edition'}</b></div>${enabled?btn('acctHealth72','Test connection'):''}</div>
-   <p role="status" id="message69">${esc(notice||'Choose where you keep your progress.')}</p></section>
-   ${review72(review,esc,btn)}<div class="coachPair">${profile}${session?signed:connect}</div>${session?history:local}${tutor}${admin}</div>`;
+   <div><small>Account</small><b id="access72">${session?(remote.admin?'Administrator':'Learner'):enabled?esc(health):'Offline edition'}</b></div>${enabled?btn('acctHealth72',session?'Check account access':'Check email service'):''}</div>
+   <p role="status" id="message69">${esc(notice||(session?'Use Sync now to save draft changes.':enabled?'Signed out. Select Sign in below to open your cloud profile.':'Progress is stored in this browser.'))}</p></section>
+   ${review72(review,esc,btn)}${admin}<div class="coachPair">${session?signed:connect}${profile}</div>${session?history:local}${tutor}</div>`;
  }
  async function action(act,arg){
   if(busy)return;
@@ -120,7 +131,19 @@ export function account69({current,activate,refresh,offline,esc,btn,download,con
   const progress=entry('message69');if(progress)progress.textContent='Working…';
   try{
    if(act==='acctHealth72'&&enabled){
-    try{health=await service.health();notice='Authentication checked. This does not test a cloud save.'}
+    if(session){
+     const access=await rpc('pull');
+     if(typeof access?.admin!=='boolean')throw Error();
+     // Only update permissions. Keep the draft and its original revision for conflict detection.
+     remote.admin=access.admin;stats=null;
+     if(remote.admin)await activity();
+     else notice='Signed in as a learner. Administrator access is not assigned to this account.';
+     return;
+    }
+    try{
+     health=await service.health();
+     notice=health==='Email sign-in reachable'?'Email service is available. You are signed out. Select Sign in below to open your account.':'Email sign-in is disabled. Contact the site operator.';
+    }
     catch{health='Unreachable';notice='Check the connection and try again. Your progress has not changed.'}
    }else if(act==='acctCompare72'&&session){
     auto=false;review=null;
@@ -180,7 +203,9 @@ export function account69({current,activate,refresh,offline,esc,btn,download,con
     if(!auth.access_token){notice='Check your email for confirmation, then sign in.';return}
     const result=await service.rpc(auth.access_token,'pull');
     if(entry('email69')!==mail){await service.logout(auth.access_token);return}
-    apply(result);session=auth;notice='Cloud profile loaded. Local progress is still on this device.';
+    apply(result);session=auth;health='Not checked';
+    notice='Cloud profile loaded. Signed in as a learner. Local progress is still on this device.';
+    if(remote.admin)await activity();
    }else if(session){
     if(review&&['acctAuto','acctSync','acctErase','acctRecover','acctLocal'].includes(act)){
      notice='Apply or cancel the open comparison first.';return
@@ -205,7 +230,7 @@ export function account69({current,activate,refresh,offline,esc,btn,download,con
      const data=act==='acctLocal'?JSON.parse(localStorage.getItem('ww.academy.v6')||localStorage.getItem('ww.academy.v1')||'null'):(await rpc('backup',{snapshot:Number(arg)}))?.progress;
      if(!data||start!==sequence){notice='No copy loaded. Your draft was kept.';return}
      activate(validate(data));changed();notice='Draft loaded. Review and sync when ready.';
-    }else if(act==='acctStats'&&remote.admin)stats=await rpc('overview');
+    }else if(act==='acctStats'&&remote.admin)await activity();
     else if(act==='acctErase'){
      if(prompt('Type ERASE to remove cloud progress and all five recovery slots.')!=='ERASE')return;
      auto=false;
@@ -224,7 +249,13 @@ export function account69({current,activate,refresh,offline,esc,btn,download,con
    auto=false;
    notice=err.message==='expired'?'Session expired. Export unsynced work, then sign in again.':'Request failed. Check credentials, connection, profile size and setup. Export any unsynced edits.';
   }finally{
-   busy=false;schedule();refresh(false);
+   busy=false;schedule();
+   // Preserve typed credentials in their existing fields during a service check.
+   if(act==='acctHealth72'&&!session){
+    const badge=entry('access72'),message=entry('message69');
+    if(badge)badge.textContent=health;
+    if(message)message.textContent=notice;
+   }else refresh(false);
   }
  }
  return {view,action,changed,signed:()=>!!session,dirty:()=>dirty,status};
