@@ -1,3 +1,4 @@
+import {compare72,review72} from './sync72.js';
 import {tenant69} from './tenant.js';
 import {fresh,validate} from './model.js';
 import {today} from './plan.js';
@@ -26,6 +27,12 @@ export function api69(config,send=fetch){
   return res.status===204?null:res.json();
  };
  return {
+  health:async()=>{
+   const response=await send(config.endpoint+'/auth/v1/settings',{headers:{apikey:config.key},cache:'no-store',redirect:'error',credentials:'omit',signal:AbortSignal.timeout(7000)});
+   if(!response.ok)throw Error('Unavailable');
+   const settings=await response.json();
+   return settings.external?.email===true?'Email sign-in reachable':'Email sign-in unavailable';
+  },
   login:(email,password,register)=>request(register?'/auth/v1/signup':'/auth/v1/token?grant_type=password',{email,password}),
   logout:token=>request('/auth/v1/logout?scope=local',{},token),
   renew:refresh_token=>request('/auth/v1/token?grant_type=refresh_token',{refresh_token}),
@@ -34,13 +41,13 @@ export function api69(config,send=fetch){
  };
 }
 export function account69({current,activate,refresh,offline,esc,btn,download,config=tenant69,api}){
- let tip71='';
+ let tip71='',review=null,base=null,health='Not checked';
  const enabled=!offline&&!!config.endpoint&&!!config.key;
  let session=null,remote=null,stats=null,busy=false,dirty=false,notice='',auto=false,timer,sequence=0,conflict=false;
  const service=enabled?(api||api69(config)):null;
  const changed=()=>{
   if(!session)return;
-  dirty=true;sequence++;notice='';
+  dirty=true;sequence++;notice=review?'Draft changed. Compare again.':'';review=null;
   const el=document.querySelector('#accountState69');
   if(el)el.textContent='Unsynced';
   schedule();
@@ -58,9 +65,9 @@ export function account69({current,activate,refresh,offline,esc,btn,download,con
  function apply(result){
   if(!Number.isSafeInteger(result.revision)||result.revision<0||!Array.isArray(result.history))throw Error();
   const state=result.progress===null?fresh():validate(result.progress);
-  remote=result;dirty=false;conflict=false;activate(state);
+  base=JSON.parse(JSON.stringify(state));review=null;remote=result;dirty=false;conflict=false;activate(state);
  }
- const status=()=>conflict?'Conflict':busy?'Working…':dirty?'Unsynced':'Saved';
+ const status=()=>review?'Reviewing':conflict?'Conflict':busy?'Working…':dirty?'Unsynced':'Saved';
  function view(){
   const state=current();
   let slots='';
@@ -68,9 +75,11 @@ export function account69({current,activate,refresh,offline,esc,btn,download,con
     const date=localStorage.getItem('ww.academy.v6.daily.'+i+'.date');
     if(date)slots+=btn('acctOlder:'+i,'Restore '+esc(date));
   }}catch{}
+  let latest='';
+  try{latest=localStorage.getItem('ww.academy.v6.daily.date')||''}catch{}
   const local=`<section class="card"><div class="eyebrow">On this device</div><h2>Local recovery</h2>
    <p>Before the first local edit each Dubai day, the app tries to keep up to three daily copies of your previous saved profile. Browser storage limits apply. Anyone using this browser profile may see it.</p>
-   <div class="actions">${slots}${btn('acctDaily','Restore daily copy')+btn('previous60','Restore pre-import copy')+btn('acctForget','Remove daily copies','link')}</div></section>`;
+   <div class="actions">${latest?btn('acctDaily','Restore '+esc(latest)):''}${slots}${btn('previous60','Restore pre-import copy')+btn('acctForget','Remove daily copies','link')}</div></section>`;
   const profile=`<section class="card"><div class="eyebrow">${session?'Cloud workspace':'Local workspace'}</div><h2>${esc(state.name||'Learner profile')}</h2>
    <div class="metrics69">${[[Object.values(state.checks).filter(Boolean).length,'Checked items'],[state.sessions.length,'Sessions'],[Object.keys(state.notes).length,'Journal days']].map(([n,l])=>`<div><b>${n}</b>${l}</div>`).join('')}</div>
    <label>Display name<input id="name69" maxlength="50" value="${esc(state.name)}"></label>
@@ -85,21 +94,23 @@ export function account69({current,activate,refresh,offline,esc,btn,download,con
   const signed=session?`<section class="card"><div class="eyebrow">${remote.admin?'Administrator':'Learner'} · Revision ${remote.revision}</div>
    <h2>${esc(session.user.email)}</h2><strong>${status()}</strong>
    <p>Sync sends the full learning profile, including notes and imported data. Local browser progress remains separate and returns after sign-out. Reloading ends the session. Export before leaving if a save fails.</p>
-   <div class="actions">${btn('acctSync','Sync now','primary')+btn('acctPull','Load latest')+btn('acctAuto',auto?'Disable automatic sync':'Enable automatic sync')+btn('acctLocal','Copy local progress')+btn('acctLogout','Sign out')}</div>
+   <div class="actions">${btn('acctCompare72','Compare versions',conflict?'primary':'btn')+btn('acctSync','Sync now',conflict?'btn':'primary')+btn('acctPull','Load latest')+btn('acctAuto',auto?'Disable automatic sync':'Enable automatic sync')+btn('acctLocal','Copy local progress')+btn('acctLogout','Sign out')}</div>
    <p>${auto?'Automatic sync is on for this tab.':'Manual sync is active. Save before leaving.'}</p>
    <details><summary>Privacy and deletion</summary><p>Remove the cloud profile and its recovery history. The login and a revision marker remain. Contact the site operator for account deletion.</p>${btn('acctErase','Erase cloud progress')}</details></section>`:'';
   const history=session?`<section class="card"><h2>Recovery history</h2>
    <p>The last five replaced cloud revisions are retained. Restoring loads a draft and pauses automatic sync. Inspect the draft before syncing.</p>
    ${remote.history.length?remote.history.map(h=>btn('acctRecover:'+h.revision,'Revision '+Number(h.revision)+' · '+esc(String(h.edited).slice(0,16)),'line')).join(''):'<small>No prior cloud versions.</small>'}</section>`:'';
-  const tutor=session?`<section class="card"><h2>Hugging Face study tutor</h2><p>Only the topic goes to inference. Provider access and quota are required.</p>
+  const tutor=session?`<section class="card"><h2>Hugging Face study tutor</h2><small>Requires operator activation and a permitted account. A deployed endpoint alone does not enable inference.</small><p>Only the topic goes to inference. Provider access and quota are required.</p>
   <label>Study topic<select id="topic71"><option>Network segmentation</option><option>Agent permissions</option><option>Incident triage</option><option>Cloud identity</option></select></label>
   ${btn('acctTutor','Generate a recall exercise')}${tip71?'<pre>'+esc(tip71)+'</pre>':''}</section>`:'';
   const admin=remote?.admin?`<section class="card"><div class="eyebrow">Administrator</div><h2>Academy activity</h2>
    <p>Aggregate counts only. Recent means a profile saved in the past seven days.</p>
    ${stats?`<div class="metrics69"><div><b>${Number(stats.profiles)}</b>Profiles</div><div><b>${Number(stats.recent)}</b>Recent saves</div><div><b>${Number(stats.backups)}</b>Recovery copies</div></div>`:''}${btn('acctStats','Refresh counts')}</section>`:'';
   return `<div class="stack a69"><section class="card"><div class="between"><h2>${esc(config.brand)}</h2><small>${esc(config.domain||'Independent edition')}</small></div>
+   <div class="health72"><div><small>Storage</small><b>${session?'Cloud + draft':'This browser'}</b></div><div><small>Sync</small><b>${session?status():'Local only'}</b></div>
+   <div><small>Authentication</small><b>${enabled?esc(health):'Offline edition'}</b></div>${enabled?btn('acctHealth72','Test connection'):''}</div>
    <p role="status" id="message69">${esc(notice||'Choose where you keep your progress.')}</p></section>
-   <div class="coachPair">${profile}${session?signed:connect}</div>${session?history:local}${tutor}${admin}</div>`;
+   ${review72(review,esc,btn)}<div class="coachPair">${profile}${session?signed:connect}</div>${session?history:local}${tutor}${admin}</div>`;
  }
  async function action(act,arg){
   if(busy)return;
@@ -108,7 +119,33 @@ export function account69({current,activate,refresh,offline,esc,btn,download,con
   const warn=()=>!dirty||confirm('Discard the unsynced draft? Export it first if needed.');
   const progress=entry('message69');if(progress)progress.textContent='Working…';
   try{
-   if(act==='acctTutor'&&session){
+   if(act==='acctHealth72'&&enabled){
+    try{health=await service.health();notice='Authentication checked. This does not test a cloud save.'}
+    catch{health='Unreachable';notice='Check the connection and try again. Your progress has not changed.'}
+   }else if(act==='acctCompare72'&&session){
+    auto=false;review=null;
+    const result=await rpc('pull');
+    if(start!==sequence){notice='Draft changed during comparison. Compare again.';return}
+    if(result.progress===null&&result.revision>0){
+     conflict=true;notice='Cloud data was erased. Export this tab, then load the latest revision.';return
+    }
+    if(!Number.isSafeInteger(result.revision)||result.revision<remote.revision||!Array.isArray(result.history))throw Error();
+    const saved=result.progress===null?fresh():validate(result.progress);
+    review={revision:result.revision,plan:compare72(base,current(),saved),result,saved,start};
+    notice='Comparison ready. Nothing has been changed.';
+   }else if(act==='acctCancel72'){
+    review=null;notice='Draft kept. Automatic sync is paused.';
+   }else if(act==='acctExport72'&&session&&review){
+    download('white-wolf-revision-'+review.revision+'.json',JSON.stringify(review.saved));
+   }else if(act==='acctApply72'&&session&&review){
+    if(review.start!==sequence){review=null;notice='Compare again before applying.';return}
+    const choices=review.plan.conflicts.map((_,i)=>document.querySelector('input[name="pick72-'+i+'"]:checked')?.value);
+    if(choices.some(x=>!x)){notice='Choose a version for every conflict.';return}
+    const combined=review.plan.resolve(choices);
+    if(!confirm('Replace this tab’s draft with the reviewed changes? No cloud data will be written yet.'))return;
+    remote=review.result;base=review.saved;review=null;conflict=false;auto=false;
+    activate(combined);changed();notice='Combined draft ready. Select Sync now to save it.';
+   }else if(act==='acctTutor'&&session){
     tip71='';
     const topic=entry('topic71').value;
     if(session.expires_at*1000<Date.now()+30000)session=await service.renew(session.refresh_token);
@@ -142,16 +179,19 @@ export function account69({current,activate,refresh,offline,esc,btn,download,con
     const auth=await service.login(mail.value.trim(),secret,act==='acctSignup');
     if(!auth.access_token){notice='Check your email for confirmation, then sign in.';return}
     const result=await service.rpc(auth.access_token,'pull');
-    if(!entry('email69')){await service.logout(auth.access_token);return}
+    if(entry('email69')!==mail){await service.logout(auth.access_token);return}
     apply(result);session=auth;notice='Cloud profile loaded. Local progress is still on this device.';
    }else if(session){
+    if(review&&['acctAuto','acctSync','acctErase','acctRecover','acctLocal'].includes(act)){
+     notice='Apply or cancel the open comparison first.';return
+    }
     if(act==='acctSync'){
-     if(conflict){notice='Export your draft and load the latest version before syncing.';return}
+     if(conflict){notice='Compare versions before syncing.';return}
      if(!dirty){notice='No draft changes. Use Load latest to check another device.';return}
      const payload=validate(JSON.parse(JSON.stringify(current())));
      const result=await rpc('push',{expected:remote.revision,payload});
-     if(result.conflict){auto=false;conflict=true;notice='Newer revision on another device. Export this draft before loading the latest version.';return}
-     remote=result;dirty=start!==sequence;notice=dirty?'New edits still pending.':'Synced revision '+remote.revision+'.';
+     if(result.conflict){auto=false;conflict=true;notice='Newer revision on another device. Select Compare versions to review both copies.';return}
+     base=payload;remote=result;dirty=start!==sequence;notice=dirty?'New edits still pending.':'Synced revision '+remote.revision+'.';
     }else if(act==='acctPull'){
      if(!warn())return;
      const result=await rpc('pull');
@@ -170,8 +210,8 @@ export function account69({current,activate,refresh,offline,esc,btn,download,con
      if(prompt('Type ERASE to remove cloud progress and all five recovery slots.')!=='ERASE')return;
      auto=false;
      const result=await rpc('erase',{expected:remote.revision});
-     if(result.conflict){conflict=true;notice='Newer revision detected. Load latest first.';return}
-     if(start===sequence)apply(result);else {remote=result;dirty=true}
+     if(result.conflict){conflict=true;notice='Newer revision detected. Compare versions first.';return}
+     if(start===sequence)apply(result);else {remote=result;base=fresh();dirty=true}
      stats=null;notice='Cloud progress removed.';
     }else if(act==='acctLogout'){
      if(!warn())return;

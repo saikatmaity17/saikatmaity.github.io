@@ -2,22 +2,34 @@
   "spdxVersion": "SPDX-2.3",
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
-  "name": "White Wolf Community 7.1",
-  "documentNamespace": "https://example.invalid/whitewolf/138b874d7652d046ea3509835cfe45facdd4110cf945ca73a3c1b4559bc20032",
+  "name": "White Wolf Community 7.2",
+  "documentNamespace": "https://example.invalid/whitewolf/c3bd54e7b5311018ebb350dd43af53c02cc62779091901c315dc59723bd1566d",
   "creationInfo": {
-    "created": "2026-12-31T00:00:00Z",
+    "created": "2027-01-01T00:00:00Z",
     "creators": [
-      "Tool: WhiteWolf-Inventory-7.1"
+      "Tool: WhiteWolf-Inventory-7.2"
     ]
   },
   "files": [
     {
-      "fileName": "./pulse71.js",
+      "fileName": "./sync72.js",
       "SPDXID": "SPDXRef-File-0",
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "d7ee6e32b9b096809456ef9c3f8ce630a864024b885936d20f5d8e014db24e95"
+          "checksumValue": "5d5adb59ebf548f8a9005eb098b843c58c5494ebdb17fd9689ba3ed7a639fd35"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./pulse71.js",
+      "SPDXID": "SPDXRef-File-1",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "c3a0caeb71411dd5cce196818085a059220e54de7b7e001cb88e8a9d8a3f0a14"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -25,7 +37,7 @@
     },
     {
       "fileName": "./collect71.mjs",
-      "SPDXID": "SPDXRef-File-1",
+      "SPDXID": "SPDXRef-File-2",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -37,7 +49,7 @@
     },
     {
       "fileName": "./data/pulse.json",
-      "SPDXID": "SPDXRef-File-2",
+      "SPDXID": "SPDXRef-File-3",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -49,7 +61,7 @@
     },
     {
       "fileName": "./LICENSE.txt",
-      "SPDXID": "SPDXRef-File-3",
+      "SPDXID": "SPDXRef-File-4",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -61,7 +73,7 @@
     },
     {
       "fileName": "./home70.js",
-      "SPDXID": "SPDXRef-File-4",
+      "SPDXID": "SPDXRef-File-5",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -73,7 +85,7 @@
     },
     {
       "fileName": "./icon-192.png",
-      "SPDXID": "SPDXRef-File-5",
+      "SPDXID": "SPDXRef-File-6",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -85,7 +97,7 @@
     },
     {
       "fileName": "./icon-512.png",
-      "SPDXID": "SPDXRef-File-6",
+      "SPDXID": "SPDXRef-File-7",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -97,11 +109,11 @@
     },
     {
       "fileName": "./accounts.js",
-      "SPDXID": "SPDXRef-File-7",
+      "SPDXID": "SPDXRef-File-8",
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "6f1e673a31edbcc55bd529fd9dcf6bd84fa265f823bd902e3f79f49607d4443f"
+          "checksumValue": "7de59a8bf583e06dbe44c76c277ce87c048689afbb9e887c1fc627b51791793d"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -109,7 +121,7 @@
     },
     {
       "fileName": "./tenant.js",
-      "SPDXID": "SPDXRef-File-8",
+      "SPDXID": "SPDXRef-File-9",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -121,7 +133,7 @@
     },
     {
       "fileName": "./engine68.js",
-      "SPDXID": "SPDXRef-File-9",
+      "SPDXID": "SPDXRef-File-10",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -133,7 +145,7 @@
     },
     {
       "fileName": "./engine-source68.js",
-      "SPDXID": "SPDXRef-File-10",
+      "SPDXID": "SPDXRef-File-11",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -145,7 +157,7 @@
     },
     {
       "fileName": "./laboratory.js",
-      "SPDXID": "SPDXRef-File-11",
+      "SPDXID": "SPDXRef-File-12",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -157,7 +169,7 @@
     },
     {
       "fileName": "./assessment.js",
-      "SPDXID": "SPDXRef-File-12",
+      "SPDXID": "SPDXRef-File-13",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -169,7 +181,7 @@
     },
     {
       "fileName": "./operations.js",
-      "SPDXID": "SPDXRef-File-13",
+      "SPDXID": "SPDXRef-File-14",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -181,7 +193,7 @@
     },
     {
       "fileName": "./snapshot66.js",
-      "SPDXID": "SPDXRef-File-14",
+      "SPDXID": "SPDXRef-File-15",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -193,7 +205,7 @@
     },
     {
       "fileName": "./weekly65.js",
-      "SPDXID": "SPDXRef-File-15",
+      "SPDXID": "SPDXRef-File-16",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -205,7 +217,7 @@
     },
     {
       "fileName": "./research65.js",
-      "SPDXID": "SPDXRef-File-16",
+      "SPDXID": "SPDXRef-File-17",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -217,7 +229,7 @@
     },
     {
       "fileName": "./mentor.js",
-      "SPDXID": "SPDXRef-File-17",
+      "SPDXID": "SPDXRef-File-18",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -229,7 +241,7 @@
     },
     {
       "fileName": "./mentor-runner.js",
-      "SPDXID": "SPDXRef-File-18",
+      "SPDXID": "SPDXRef-File-19",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -241,7 +253,7 @@
     },
     {
       "fileName": "./certifications.js",
-      "SPDXID": "SPDXRef-File-19",
+      "SPDXID": "SPDXRef-File-20",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -253,7 +265,7 @@
     },
     {
       "fileName": "./data/reading-pack.json",
-      "SPDXID": "SPDXRef-File-20",
+      "SPDXID": "SPDXRef-File-21",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -265,7 +277,7 @@
     },
     {
       "fileName": "./shelf.js",
-      "SPDXID": "SPDXRef-File-21",
+      "SPDXID": "SPDXRef-File-22",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -277,7 +289,7 @@
     },
     {
       "fileName": "./approved.js",
-      "SPDXID": "SPDXRef-File-22",
+      "SPDXID": "SPDXRef-File-23",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -289,7 +301,7 @@
     },
     {
       "fileName": "./_headers",
-      "SPDXID": "SPDXRef-File-23",
+      "SPDXID": "SPDXRef-File-24",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -301,7 +313,7 @@
     },
     {
       "fileName": "./NOTICE.txt",
-      "SPDXID": "SPDXRef-File-24",
+      "SPDXID": "SPDXRef-File-25",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -313,7 +325,7 @@
     },
     {
       "fileName": "./data/registry.json",
-      "SPDXID": "SPDXRef-File-25",
+      "SPDXID": "SPDXRef-File-26",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -325,11 +337,11 @@
     },
     {
       "fileName": "./White-Wolf-Offline.html",
-      "SPDXID": "SPDXRef-File-26",
+      "SPDXID": "SPDXRef-File-27",
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "cfd60da5ffd4a758e469bcb52c6f7ec049a95a5d3c7483d60296d74e5f84558e"
+          "checksumValue": "c9f9d4856af276ee6bb318bbc7568f02cc7ebcc66516992720e052253123c16a"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -337,7 +349,7 @@
     },
     {
       "fileName": "./data/archive.json",
-      "SPDXID": "SPDXRef-File-27",
+      "SPDXID": "SPDXRef-File-28",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -349,7 +361,7 @@
     },
     {
       "fileName": "./index.html",
-      "SPDXID": "SPDXRef-File-28",
+      "SPDXID": "SPDXRef-File-29",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -361,11 +373,11 @@
     },
     {
       "fileName": "./style.css",
-      "SPDXID": "SPDXRef-File-29",
+      "SPDXID": "SPDXRef-File-30",
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "2665b0b120f7e2fa971c9586a9c88253e90a20183a371293333df37c3a14e899"
+          "checksumValue": "6e2c5c490b6b8e20ab69659a719d905ff5010c91c3432207ad4a09203d99a773"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -373,7 +385,7 @@
     },
     {
       "fileName": "./summit.webp",
-      "SPDXID": "SPDXRef-File-30",
+      "SPDXID": "SPDXRef-File-31",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -385,7 +397,7 @@
     },
     {
       "fileName": "./Apache.txt",
-      "SPDXID": "SPDXRef-File-31",
+      "SPDXID": "SPDXRef-File-32",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -397,7 +409,7 @@
     },
     {
       "fileName": "./FontLicense.txt",
-      "SPDXID": "SPDXRef-File-32",
+      "SPDXID": "SPDXRef-File-33",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -409,7 +421,7 @@
     },
     {
       "fileName": "./OpenSans-Semibold.ttf",
-      "SPDXID": "SPDXRef-File-33",
+      "SPDXID": "SPDXRef-File-34",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -421,7 +433,7 @@
     },
     {
       "fileName": "./OpenSans-Regular.ttf",
-      "SPDXID": "SPDXRef-File-34",
+      "SPDXID": "SPDXRef-File-35",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -433,7 +445,7 @@
     },
     {
       "fileName": "./OpenSans-Bold.ttf",
-      "SPDXID": "SPDXRef-File-35",
+      "SPDXID": "SPDXRef-File-36",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -445,7 +457,7 @@
     },
     {
       "fileName": "./directory.js",
-      "SPDXID": "SPDXRef-File-36",
+      "SPDXID": "SPDXRef-File-37",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -457,7 +469,7 @@
     },
     {
       "fileName": "./discovery.js",
-      "SPDXID": "SPDXRef-File-37",
+      "SPDXID": "SPDXRef-File-38",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -469,7 +481,7 @@
     },
     {
       "fileName": "./foundation.js",
-      "SPDXID": "SPDXRef-File-38",
+      "SPDXID": "SPDXRef-File-39",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -481,11 +493,11 @@
     },
     {
       "fileName": "./app.js",
-      "SPDXID": "SPDXRef-File-39",
+      "SPDXID": "SPDXRef-File-40",
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "8cc0f2df87565b58b17bfa4d9e97f8f360964b70ddbb87d11a4825720185ab04"
+          "checksumValue": "18b0969dec8ec6ce87a1c81fb07ddaa54564c4ef8327dc6f7d75da3b1f87ecb3"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -493,7 +505,7 @@
     },
     {
       "fileName": "./intel.js",
-      "SPDXID": "SPDXRef-File-40",
+      "SPDXID": "SPDXRef-File-41",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -505,7 +517,7 @@
     },
     {
       "fileName": "./coach.js",
-      "SPDXID": "SPDXRef-File-41",
+      "SPDXID": "SPDXRef-File-42",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -517,7 +529,7 @@
     },
     {
       "fileName": "./kit.js",
-      "SPDXID": "SPDXRef-File-42",
+      "SPDXID": "SPDXRef-File-43",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -529,7 +541,7 @@
     },
     {
       "fileName": "./workbench.js",
-      "SPDXID": "SPDXRef-File-43",
+      "SPDXID": "SPDXRef-File-44",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -541,7 +553,7 @@
     },
     {
       "fileName": "./scholar.js",
-      "SPDXID": "SPDXRef-File-44",
+      "SPDXID": "SPDXRef-File-45",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -553,7 +565,7 @@
     },
     {
       "fileName": "./career.js",
-      "SPDXID": "SPDXRef-File-45",
+      "SPDXID": "SPDXRef-File-46",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -565,7 +577,7 @@
     },
     {
       "fileName": "./career-ui.js",
-      "SPDXID": "SPDXRef-File-46",
+      "SPDXID": "SPDXRef-File-47",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -577,7 +589,7 @@
     },
     {
       "fileName": "./paired-kit.js",
-      "SPDXID": "SPDXRef-File-47",
+      "SPDXID": "SPDXRef-File-48",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -589,7 +601,7 @@
     },
     {
       "fileName": "./paired.js",
-      "SPDXID": "SPDXRef-File-48",
+      "SPDXID": "SPDXRef-File-49",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -601,7 +613,7 @@
     },
     {
       "fileName": "./paired-ui.js",
-      "SPDXID": "SPDXRef-File-49",
+      "SPDXID": "SPDXRef-File-50",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -613,7 +625,7 @@
     },
     {
       "fileName": "./hf-kit.js",
-      "SPDXID": "SPDXRef-File-50",
+      "SPDXID": "SPDXRef-File-51",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -625,7 +637,7 @@
     },
     {
       "fileName": "./hf.js",
-      "SPDXID": "SPDXRef-File-51",
+      "SPDXID": "SPDXRef-File-52",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -637,7 +649,7 @@
     },
     {
       "fileName": "./planner.js",
-      "SPDXID": "SPDXRef-File-52",
+      "SPDXID": "SPDXRef-File-53",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -649,7 +661,7 @@
     },
     {
       "fileName": "./runner57.js",
-      "SPDXID": "SPDXRef-File-53",
+      "SPDXID": "SPDXRef-File-54",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -661,7 +673,7 @@
     },
     {
       "fileName": "./center.js",
-      "SPDXID": "SPDXRef-File-54",
+      "SPDXID": "SPDXRef-File-55",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -673,7 +685,7 @@
     },
     {
       "fileName": "./digest.js",
-      "SPDXID": "SPDXRef-File-55",
+      "SPDXID": "SPDXRef-File-56",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -685,7 +697,7 @@
     },
     {
       "fileName": "./rules59.js",
-      "SPDXID": "SPDXRef-File-56",
+      "SPDXID": "SPDXRef-File-57",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -697,7 +709,7 @@
     },
     {
       "fileName": "./practice.js",
-      "SPDXID": "SPDXRef-File-57",
+      "SPDXID": "SPDXRef-File-58",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -709,7 +721,7 @@
     },
     {
       "fileName": "./netlab.js",
-      "SPDXID": "SPDXRef-File-58",
+      "SPDXID": "SPDXRef-File-59",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -721,7 +733,7 @@
     },
     {
       "fileName": "./network.js",
-      "SPDXID": "SPDXRef-File-59",
+      "SPDXID": "SPDXRef-File-60",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -733,7 +745,7 @@
     },
     {
       "fileName": "./catalog.js",
-      "SPDXID": "SPDXRef-File-60",
+      "SPDXID": "SPDXRef-File-61",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -745,7 +757,7 @@
     },
     {
       "fileName": "./agents.js",
-      "SPDXID": "SPDXRef-File-61",
+      "SPDXID": "SPDXRef-File-62",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -757,7 +769,7 @@
     },
     {
       "fileName": "./enterprise.js",
-      "SPDXID": "SPDXRef-File-62",
+      "SPDXID": "SPDXRef-File-63",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -769,7 +781,7 @@
     },
     {
       "fileName": "./curriculum.js",
-      "SPDXID": "SPDXRef-File-63",
+      "SPDXID": "SPDXRef-File-64",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -781,7 +793,7 @@
     },
     {
       "fileName": "./feed.js",
-      "SPDXID": "SPDXRef-File-64",
+      "SPDXID": "SPDXRef-File-65",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -793,7 +805,7 @@
     },
     {
       "fileName": "./graph.js",
-      "SPDXID": "SPDXRef-File-65",
+      "SPDXID": "SPDXRef-File-66",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -805,7 +817,7 @@
     },
     {
       "fileName": "./icons.js",
-      "SPDXID": "SPDXRef-File-66",
+      "SPDXID": "SPDXRef-File-67",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -817,7 +829,7 @@
     },
     {
       "fileName": "./model.js",
-      "SPDXID": "SPDXRef-File-67",
+      "SPDXID": "SPDXRef-File-68",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -829,7 +841,7 @@
     },
     {
       "fileName": "./plan.js",
-      "SPDXID": "SPDXRef-File-68",
+      "SPDXID": "SPDXRef-File-69",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -841,7 +853,7 @@
     },
     {
       "fileName": "./data/cases.json",
-      "SPDXID": "SPDXRef-File-69",
+      "SPDXID": "SPDXRef-File-70",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -853,7 +865,7 @@
     },
     {
       "fileName": "./data/papers.json",
-      "SPDXID": "SPDXRef-File-70",
+      "SPDXID": "SPDXRef-File-71",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -865,7 +877,7 @@
     },
     {
       "fileName": "./data/intel.json",
-      "SPDXID": "SPDXRef-File-71",
+      "SPDXID": "SPDXRef-File-72",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -877,7 +889,7 @@
     },
     {
       "fileName": "./data/career.json",
-      "SPDXID": "SPDXRef-File-72",
+      "SPDXID": "SPDXRef-File-73",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -889,7 +901,7 @@
     },
     {
       "fileName": "./data/kev-schema.json",
-      "SPDXID": "SPDXRef-File-73",
+      "SPDXID": "SPDXRef-File-74",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -901,7 +913,7 @@
     },
     {
       "fileName": "./data/projects.json",
-      "SPDXID": "SPDXRef-File-74",
+      "SPDXID": "SPDXRef-File-75",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -913,7 +925,7 @@
     },
     {
       "fileName": "./data/resources.json",
-      "SPDXID": "SPDXRef-File-75",
+      "SPDXID": "SPDXRef-File-76",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -925,7 +937,7 @@
     },
     {
       "fileName": "./manifest.webmanifest",
-      "SPDXID": "SPDXRef-File-76",
+      "SPDXID": "SPDXRef-File-77",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -937,7 +949,7 @@
     },
     {
       "fileName": "./register.js",
-      "SPDXID": "SPDXRef-File-77",
+      "SPDXID": "SPDXRef-File-78",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -949,11 +961,11 @@
     },
     {
       "fileName": "./sw.js",
-      "SPDXID": "SPDXRef-File-78",
+      "SPDXID": "SPDXRef-File-79",
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "58798a30be29b19df171ae4a749f963f1364d4283e8adfd87717106c19a42354"
+          "checksumValue": "ba0c34747c6dc10db0fc844a435a61b39d1db938cff8a45ce929e76c905cb0ff"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -961,7 +973,7 @@
     },
     {
       "fileName": "./profile.js",
-      "SPDXID": "SPDXRef-File-79",
+      "SPDXID": "SPDXRef-File-80",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -973,7 +985,7 @@
     },
     {
       "fileName": "./.nojekyll",
-      "SPDXID": "SPDXRef-File-80",
+      "SPDXID": "SPDXRef-File-81",
       "checksums": [
         {
           "algorithm": "SHA256",
@@ -1065,6 +1077,7 @@
     "SPDXRef-File-77",
     "SPDXRef-File-78",
     "SPDXRef-File-79",
-    "SPDXRef-File-80"
+    "SPDXRef-File-80",
+    "SPDXRef-File-81"
   ]
 }
