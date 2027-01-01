@@ -98,7 +98,7 @@ const icons=[0,15,6,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,3,11,20,36,5,19,
 const initials=()=>displayName().split(/\s+/).map(n=>n[0]).join('').slice(0,2).toUpperCase();
 const displayName=()=>s.name.trim()||profile.name||'White Wolf';
 const nav=()=>{
- $('aside').innerHTML=`<div class="brand">${wolf}<div>${esc(tenant69.brand)}<small>Academy · 7.2</small></div></div><nav aria-label="Academy">${navOrder.map((group,k)=>`<div class="caption">${['Today','Learn','Practice','Research','Career','Library'][k]}</div>`+group.map(i=>`<button data-do="go:${i}" ${page===i?'aria-current="page"':''}>${I(icons[i])}${labels[i]}</button>`).join('')).join('')}</nav><button class="profile" data-do="settings"><b class="avatar">${esc(initials())}</b><span>${esc(displayName())}<small>${tracks[s.focus]}</small></span>${I(25)}</button>`;
+ $('aside').innerHTML=`<div class="brand">${wolf}<div>${esc(tenant69.brand)}<small>Academy · 7.3</small></div></div><nav aria-label="Academy">${navOrder.map((group,k)=>`<div class="caption">${['Today','Learn','Practice','Research','Career','Library'][k]}</div>`+group.map(i=>`<button data-do="go:${i}" ${page===i?'aria-current="page"':''}>${I(icons[i])}${labels[i]}</button>`).join('')).join('')}</nav><button class="profile" data-do="settings"><b class="avatar">${esc(initials())}</b><span>${esc(displayName())}<small>${tracks[s.focus]}</small></span>${I(25)}</button>`;
  $('header').innerHTML=`${btn('menu',I(40,21),'icon','Toggle navigation')}<span class="divider"></span><strong>${labels[page]}</strong>${accountDesk69.signed()?'<button id="accountState69" class="link" data-do="go:41">'+accountDesk69.status()+'</button>':''}<div class="grow"></div>${btn('search',I(20)+'<span>Search academy...</span><kbd>Ctrl K</kbd>','search','Search academy... Ctrl K')}${btn('go:17',I(24)+'<span>'+minutes(logged(today()))+' today</span>','streak',minutes(logged(today()))+' today · Study time')}<span class="divider"></span>${btn('theme',I(s.light?35:21,21),'icon','Switch colour mode')+btn('updates',I(22,21),'icon '+(checked('updates')?'':'dot'),'Notifications')}`;
  document.body.classList.toggle('light',s.light)
  const dock=$('#dock70');if(dock)dock.innerHTML=[[0,0,'Home'],[1,1,'Learn'],[40,21,'Labs'],[19,19,'Intel'],[17,17,'Progress']].map(([n,k,t])=>`<button data-do="go:${n}" ${page===n?'aria-current="page"':''}>${I(k,19)}${t}</button>`).join('')
@@ -144,7 +144,7 @@ const block71=()=>$('#academy-data')?'':'<div id="pulse71">'+pulse71.view(page==
 function render(){
  if(page===4&&!discovering61||[19,28,31].includes(page))optional60();
  nav();
- const pages=[dashboard,roadmap,daily,tree,library,...tracks.slice(1,7).map((_,i)=>()=>track(i+1)),projects,portfolio,certs,careers,research,interview,analytics,notes,updates,()=>explorer(true),()=>explorer(false),mind,studio,()=>track(7),review,()=>track(0),library,downloads,drillList,learningEngine,benchPage,()=>careerScreen().view(),()=>pairedScreen().view(),()=>studyScreen().view(),()=>hub57().view(),()=>range59().view(),()=>netScreen().view(),()=>desk64().view(),()=>assessDesk().view(),()=>labDesk68().view(),()=>accountDesk69.view()+block71()];
+ const pages=[dashboard,roadmap,daily,tree,library,...tracks.slice(1,7).map((_,i)=>()=>track(i+1)),projects,portfolio,certs,careers,research,interview,analytics,notes,updates,()=>explorer(true),()=>explorer(false),mind,studio,()=>track(7),review,()=>track(0),library,downloads,drillList,learningEngine,benchPage,()=>careerScreen().view(),()=>pairedScreen().view(),()=>studyScreen().view(),()=>hub57().view(),()=>range59().view(),()=>netScreen().view(),()=>desk64().view(),()=>assessDesk().view(),()=>labDesk68().view(),()=>accountDesk69.view()+card('Weekly planning','<p>Build a study week and share a reusable plan without sharing learner records.</p>'+btn('board73','Open week board','primary'))+block71()];
  main.innerHTML=(page?`<div class="between intro"><h1>${labels[page]}</h1>${timer()}</div>`:'')+([8,31,33].includes(page)?hfPanel():'')+pages[page]();
  if([4,11,27].includes(page))filter();
  if([1,20,21].includes(page))applyFilters();
@@ -995,6 +995,7 @@ document.addEventListener('click',async e=>{
  case 'net':if(page!==37)navigate(37);netScreen().command(a);break;
  case 'range':range59().command(a);break;
  case 'center':hub57().command(a);break;
+ case 'board73':navigate(34);studyScreen().command('tab,6');break;
  case 'study':studyScreen().command(a);break;
  case 'lab55':pairedScreen().command(a);break;
  case 'cx':careerScreen().command(a);break;
