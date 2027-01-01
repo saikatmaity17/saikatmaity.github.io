@@ -3,7 +3,7 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "White Wolf Community 7.2",
-  "documentNamespace": "https://example.invalid/whitewolf/7180f897b6d69465f7abfd37761827c4ea8424194849459a8447bc4c4765ab7d",
+  "documentNamespace": "https://example.invalid/whitewolf/fcdcda44568ac6fcfc09d0c4ba0ff3f236059ede9fe44f6c79f5969e2b24acdb",
   "creationInfo": {
     "created": "2027-01-01T00:00:00Z",
     "creators": [
@@ -53,7 +53,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "0173f10bddd78d8a2f95f675b91f3df9cb60d1c0e7d28ffcfb387815992bbd0d"
+          "checksumValue": "6e6d9ab9f02b5a9c0dc5ce6b2553fcbfd505cc777e2da36aebdcccaee06c96c6"
         }
       ],
       "licenseConcluded": "NOASSERTION",
