@@ -67,7 +67,7 @@ export function pulsePanel71({esc,btn,go,onChange}){
    const h=p?.heads[i];
    return `<a href="https://github.com/${s.repo}/${h&&h!==s.commit?'compare/'+s.commit+'...'+h:'tree/'+s.commit}" target="_blank" rel="noopener noreferrer"><span>${s.repo} ↗</span><small>${s.license} · ${!h?'Unchecked':h===s.commit?'Current':'Review changes'}</small></a>`;
   }).join('');
-  return `<section class="card pulse71"><div class="between"><div><div class="eyebrow">White Wolf · 7.2</div><h2>${full?'Security updates':'Service status'}</h2></div>${loading?'Checking…':btn('refresh71','Check now')}</div>
+  return `<section class="card pulse71"><div class="between"><div><div class="eyebrow">White Wolf · 7.3</div><h2>${full?'Security updates':'Service status'}</h2></div>${loading?'Checking…':btn('refresh71','Check now')}</div>
   <p role="status">${error?'Refresh failed. Showing saved information. ':''}${p?'CISA release '+p.release+' · Checked '+p.checked+' UTC':'No current feed available.'}</p>
   <div class="grid71"><div><h3>Known exploited vulnerabilities</h3><div class="links71">${alerts}</div>${full?'':go(19,'See all alerts')}</div>
   <div><h3>GitHub reading pack</h3><p>${pack?'12 files verified against approved hashes.':'Local file verification pending or unavailable.'}</p><div class="links71">${repos}</div>${go(4,'Browse study resources')}</div></div>
