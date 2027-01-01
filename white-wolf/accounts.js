@@ -19,11 +19,14 @@ export function checkpoint69(db,date=today()){
  db.setItem(key+'.date',date);
 }
 export function api69(config,send=fetch){
- const request=async(path,body,token)=>{
+ const request=async(path,body,token,method='POST')=>{
   const headers={'Content-Type':'application/json',apikey:config.key};
   if(token)headers.Authorization='Bearer '+token;
-  const res=await send(config.endpoint+path,{method:'POST',headers,body:JSON.stringify(body),cache:'no-store',redirect:'error',credentials:'omit',signal:AbortSignal.timeout(18000)});
-  if(!res.ok)throw Error(res.status===401?'expired':'request');
+  const res=await send(config.endpoint+path,{method,headers,body:JSON.stringify(body),cache:'no-store',redirect:'error',credentials:'omit',signal:AbortSignal.timeout(18000)});
+  if(!res.ok){
+   const data=await res.json().catch(()=>null);
+   throw Object.assign(Error(res.status===401?'expired':'request'),{status:res.status,code:data?.error_code||data?.code});
+  }
   return res.status===204?null:res.json();
  };
  return {
@@ -33,6 +36,9 @@ export function api69(config,send=fetch){
    const settings=await response.json();
    return settings.external?.email===true?'Email sign-in reachable':'Email sign-in unavailable';
   },
+  recover:(email,challenge)=>request('/auth/v1/recover',{email,code_challenge:challenge,code_challenge_method:'s256'}),
+  exchange:(auth_code,code_verifier)=>request('/auth/v1/token?grant_type=pkce',{auth_code,code_verifier}),
+  password:(token,password)=>request('/auth/v1/user',{password},token,'PUT'),
   login:(email,password,register)=>request(register?'/auth/v1/signup':'/auth/v1/token?grant_type=password',{email,password}),
   logout:token=>request('/auth/v1/logout?scope=local',{},token),
   renew:refresh_token=>request('/auth/v1/token?grant_type=refresh_token',{refresh_token}),
@@ -45,6 +51,16 @@ export function account69({current,activate,refresh,offline,esc,btn,download,con
  const enabled=!offline&&!!config.endpoint&&!!config.key;
  let session=null,remote=null,stats=null,busy=false,dirty=false,notice='',auto=false,timer,sequence=0,conflict=false;
  const service=enabled?(api||api69(config)):null;
+ const slot='ww.reset.'+config.endpoint;
+ let code='',resetToken='',emailHint='';
+ if(enabled&&typeof location!=='undefined'){
+  const url=new URL(location.href);
+  code=url.searchParams.get('code')||'';
+  if(code||url.searchParams.has('error')||location.hash.startsWith('#error=')){
+   history.replaceState(null,'',url.pathname+'#account');
+   notice=code?'Select Continue reset to verify your email link.':'Link unavailable or expired. Request a new link using Forgot password.';
+  }
+ }
  const changed=()=>{
   if(!session)return;
   dirty=true;sequence++;notice=review?'Draft changed. Compare again.':'';review=null;
@@ -98,10 +114,13 @@ export function account69({current,activate,refresh,offline,esc,btn,download,con
    <small>Backups include your full profile, notes, research and lab evidence. Keep them private.</small></section>`;
   const connect=!enabled?`<section class="card"><h2>Local study enabled</h2><p>${offline?'The standalone HTML works offline. Open a configured hosted site for accounts.':'This site has no account provider configured. The source package includes a database migration and deployment guide.'}</p><p>Your work stays in this browser unless exported. No account is required.</p></section>`:
    `<section class="card"><div class="eyebrow">Hosted workspace</div><h2>Sign in to White Wolf</h2><p>Use your Academy email and password. Administrators see Academy activity after signing in.</p>
-   <label>Email<input id="email69" type="email" autocomplete="username" maxlength="254" required></label>
+   <label>Email<input id="email69" value="${esc(emailHint)}" type="email" autocomplete="username" maxlength="254" required></label>
    <label>Password<input id="secret69" type="password" autocomplete="current-password" maxlength="256" required></label>
-   <div class="actions">${btn('acctLogin','Sign in','primary')+btn('acctSignup','Create account')}</div>
+   <div class="actions">${btn('acctLogin','Sign in','primary')+btn('acctSignup','Create account')+btn('acctForgot','Forgot password?')}</div>
    <p>Sign-in opens a separate profile. Your local copy remains on this device. New accounts may require email confirmation. Reloading clears this tab’s sign-in. Use a private browser profile on shared computers.</p></section>`;
+  const recovery=code||resetToken?`<section class="card"><h2>Reset Academy password</h2>
+   ${code?btn('acctVerify','Continue reset','primary'):'<label>New password (12 or more characters)<input id="new72" type="password" autocomplete="new-password" maxlength="256"></label><label>Confirm password<input id="confirm72" type="password" autocomplete="new-password" maxlength="256"></label>'+btn('acctUpdate','Save password','primary')}
+   ${btn('acctCancelReset','Cancel reset')}</section>`:'';
   const signed=session?`<section class="card"><div class="eyebrow">${remote.admin?'Administrator':'Learner'} · Revision ${remote.revision}</div>
    <h2>${esc(session.user.email)}</h2><strong>${status()}</strong>
    <p>Sync sends the full learning profile, including notes and imported data. Local browser progress remains separate and returns after sign-out. Reloading ends the session. Export before leaving if a save fails.</p>
@@ -121,16 +140,54 @@ export function account69({current,activate,refresh,offline,esc,btn,download,con
    <div class="health72"><div><small>Storage</small><b>${session?'Cloud + draft':'This browser'}</b></div><div><small>Sync</small><b>${session?status():'Local only'}</b></div>
    <div><small>Account</small><b id="access72">${session?(remote.admin?'Administrator':'Learner'):enabled?esc(health):'Offline edition'}</b></div>${enabled?btn('acctHealth72',session?'Check account access':'Check email service'):''}</div>
    <p role="status" id="message69">${esc(notice||(session?'Use Sync now to save draft changes.':enabled?'Signed out. Select Sign in below to open your cloud profile.':'Progress is stored in this browser.'))}</p></section>
-   ${review72(review,esc,btn)}${admin}<div class="coachPair">${session?signed:connect}${profile}</div>${session?history:local}${tutor}</div>`;
+   ${review72(review,esc,btn)}${admin}<div class="coachPair">${session?signed:(recovery||connect)}${profile}</div>${session?history:local}${tutor}</div>`;
  }
  async function action(act,arg){
   if(busy)return;
-  busy=true;notice='';const start=sequence;
+  let phase='';busy=true;notice='';const start=sequence;
   const entry=id=>document.getElementById(id);
   const warn=()=>!dirty||confirm('Discard the unsynced draft? Export it first if needed.');
   const progress=entry('message69');if(progress)progress.textContent='Working…';
   try{
-   if(act==='acctHealth72'&&enabled){
+   if(enabled&&!session&&act==='acctForgot'){
+    const mail=entry('email69');
+    if(!mail.reportValidity()){notice='Enter your Academy email first.';return}
+    emailHint=mail.value.trim();
+    phase='reset';
+    const encode=bytes=>btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replaceAll('=','');
+    const verifier=encode(crypto.getRandomValues(new Uint8Array(32)));
+    const challenge=encode(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier))));
+    const previous=localStorage.getItem(slot);
+    localStorage.setItem(slot,verifier);
+    try{await service.recover(emailHint,challenge)}
+    catch(e){
+     if(localStorage.getItem(slot)===verifier){
+      if(previous)localStorage.setItem(slot,previous);else localStorage.removeItem(slot);
+     }
+     throw e;
+    }
+    notice='If registered, check your inbox and spam folder. Open the newest link in this same browser and choose Continue reset.';
+   }else if(enabled&&!session&&act==='acctVerify'&&code){
+    phase='verify';
+    const verifier=localStorage.getItem(slot);
+    if(!verifier){code='';notice='Request a new link with Forgot password and open it in the same browser.';return}
+    const auth=await service.exchange(code,verifier);
+    if(!auth?.access_token||!auth.user?.email)throw Error();
+    code='';resetToken=auth.access_token;emailHint=auth.user.email;
+    if(localStorage.getItem(slot)===verifier)localStorage.removeItem(slot);
+    notice='Choose a new Academy password for '+emailHint+'.';
+   }else if(enabled&&!session&&act==='acctUpdate'&&resetToken){
+    phase='password';
+    const value=entry('new72').value;
+    if(value.length<12||value!==entry('confirm72').value){notice='Enter the same new password twice, using at least 12 characters.';return}
+    await service.password(resetToken,value);
+    const done=resetToken;resetToken='';
+    service.logout(done).catch(()=>{});
+    notice='Password updated. Sign in with your new Academy password.';
+   }else if(!session&&act==='acctCancelReset'){
+    if(resetToken)service.logout(resetToken).catch(()=>{});
+    code=resetToken='';notice='Reset cancelled.';
+   }else if(act==='acctHealth72'&&enabled){
     if(session){
      const access=await rpc('pull');
      if(typeof access?.admin!=='boolean')throw Error();
@@ -199,9 +256,13 @@ export function account69({current,activate,refresh,offline,esc,btn,download,con
     if(!mail.reportValidity()||!pass.reportValidity()){notice="Enter a valid email and password.";return}
     if(act==='acctSignup'&&pass.value.length<12){notice='Choose at least 12 characters for a new account.';return}
     const secret=pass.value;pass.value='';
-    const auth=await service.login(mail.value.trim(),secret,act==='acctSignup');
-    if(!auth.access_token){notice='Check your email for confirmation, then sign in.';return}
-    const result=await service.rpc(auth.access_token,'pull');
+    emailHint=mail.value.trim();phase=act==='acctSignup'?'signup':'login';
+    const auth=await service.login(emailHint,secret,act==='acctSignup');
+    if(!auth.access_token){notice='Check your email for confirmation. Already registered? Use Sign in or Forgot password.';return}
+    phase='profile';
+    let result;
+    try{result=await service.rpc(auth.access_token,'pull')}
+    catch(e){service.logout(auth.access_token).catch(()=>{});throw e}
     if(entry('email69')!==mail){await service.logout(auth.access_token);return}
     apply(result);session=auth;health='Not checked';
     notice='Cloud profile loaded. Signed in as a learner. Local progress is still on this device.';
@@ -247,7 +308,16 @@ export function account69({current,activate,refresh,offline,esc,btn,download,con
    }
   }catch(err){
    auto=false;
-   notice=err.message==='expired'?'Session expired. Export unsynced work, then sign in again.':'Request failed. Check credentials, connection, profile size and setup. Export any unsynced edits.';
+   if(err.status===429)notice='Too many requests. Wait before trying again. Check your inbox for an existing link.';
+   else if(err.code==='email_not_confirmed')notice='Confirm your email before signing in.';
+   else if(phase==='login'&&err.code==='invalid_credentials')notice='Email or Academy password not recognised. Check the email or choose Forgot password?';
+   else if(phase==='login')notice=err.status?'Sign-in rejected (HTTP '+err.status+'). Check the email or use Forgot password.':'Could not reach the sign-in service. Check your connection.';
+   else if(phase==='signup')notice='Registration failed. If already registered, use Sign in or Forgot password.';
+   else if(phase==='profile')notice='Sign-in succeeded but the cloud profile could not load. Try again later. Local progress is unchanged.';
+   else if(phase==='reset')notice='Reset request failed. Check browser storage and your connection, then try again.';
+   else if(phase==='verify'){code='';notice='Could not verify the link. Request a fresh link using Forgot password and open it in the same browser.'}
+   else if(phase==='password')notice='Password update failed. Try a different password or cancel and request a fresh link.';
+   else notice=err.message==='expired'?'Session expired. Export unsynced work, then sign in again.':'Cloud request failed. Export unsynced changes before leaving, then retry.';
   }finally{
    busy=false;schedule();
    // Preserve typed credentials in their existing fields during a service check.
