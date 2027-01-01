@@ -1,1 +1,1 @@
-export const tenant69={"brand":"White Wolf","domain":"","endpoint":"https://nnzvzitowootezykqoks.supabase.co","key":"sb_publishable_WhbNczIa5jGTwrG9ZqKkIA_uprs2ipy"};
+export const tenant69={"brand":"White Wolf","domain":"","endpoint":"https://htbnobosplacjifsuaol.supabase.co","key":"sb_publishable_K2bdTts-sxUB4fSnvC1lKQ_0Tqs4iwi"};

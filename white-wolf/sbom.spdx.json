@@ -3,7 +3,7 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "White Wolf Community 7.2",
-  "documentNamespace": "https://example.invalid/whitewolf/c3bd54e7b5311018ebb350dd43af53c02cc62779091901c315dc59723bd1566d",
+  "documentNamespace": "https://example.invalid/whitewolf/7180f897b6d69465f7abfd37761827c4ea8424194849459a8447bc4c4765ab7d",
   "creationInfo": {
     "created": "2027-01-01T00:00:00Z",
     "creators": [
@@ -125,7 +125,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "eb8303cd780fa72a742013330f2b7de08e62febdd2e222696c48861e82a93a3e"
+          "checksumValue": "41e46e73775d7876f7f36fe5392f02c92d9894ab9761af63c7ce8814c972c4b6"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -365,7 +365,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "f7b782045993a5a05aec4e1b2df1a6854a10aa22bb18bb001dc787871306df1d"
+          "checksumValue": "c61c40de90484f14ccb7df62d49df3f5c60ed598046715cfe9f5a7231998b851"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -965,7 +965,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "ba0c34747c6dc10db0fc844a435a61b39d1db938cff8a45ce929e76c905cb0ff"
+          "checksumValue": "198488f7fcf5f47addb9427fe8df120f2d73e9bacaa21d03299848e9d1f0ee31"
         }
       ],
       "licenseConcluded": "NOASSERTION",
