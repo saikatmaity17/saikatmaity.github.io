@@ -88,16 +88,58 @@ export function account69({current,activate,refresh,offline,esc,btn,download,con
   notice='Enter the current six-digit code from your authenticator app.';
   return true;
  }
+ // A single coalesced snapshot per editing tab. Authentication stays in memory.
+ let keep=false,slot731='',failed=false,retry=0,listed=[],restored=null;
+ const online=()=>globalThis.navigator?.onLine!==false;
+ const prefix=()=>session?.user?.id?'ww731.'+config.endpoint+'.'+session.user.id+'.':'';
+ function removeSnapshot(item){
+  if(!item||!prefix()||!item.key.startsWith(prefix()))return;
+  try{if(localStorage.getItem(item.key)===item.value)localStorage.removeItem(item.key)}catch{}
+ }
+ function clearQueue(){
+  if(slot731)try{localStorage.removeItem(slot731)}catch{}
+  removeSnapshot(restored);restored=null;failed=false;retry=0;
+ }
+ function checkpoint(){
+  if(!keep||!prefix()||!dirty)return;
+  try{
+   if(!slot731)slot731=prefix()+crypto.randomUUID();
+   const value=JSON.stringify({at:Date.now(),revision:remote.revision,conflict,base,draft:current()});
+   localStorage.setItem(slot731,value);
+   if(localStorage.getItem(slot731)!==value)throw Error();
+   failed=false;
+  }catch{failed=true;notice='Device storage unavailable. Export before closing.'}
+ }
+ function pending(){
+  listed=[];
+  if(!prefix())return '';
+  try{
+   for(const key of Object.keys(localStorage)){
+    if(!key.startsWith(prefix())||key===slot731||key===restored?.key)continue;
+    const value=localStorage.getItem(key);
+    try{
+     const x=JSON.parse(value);
+     if(!Number.isSafeInteger(x.revision)||x.revision<0)continue;
+     listed.push({key,value,label:new Date(x.at).toISOString().slice(0,16).replace('T',' ')+' UTC · revision '+x.revision});
+    }catch{}
+   }
+  }catch{return '<p>Browser storage unavailable.</p>'}
+  return listed.length?'<section class="card"><h2>Device drafts</h2><p>Review before syncing. A draft may still be open in another tab.</p>'+listed.map((x,i)=>'<div class="actions">'+btn('acctResume:'+i,'Review '+esc(x.label))+btn('acctRemove:'+i,'Remove copy','link')+'</div>').join('')+'</section>':'';
+ }
+ function equivalent(a,b){
+  const result=compare72(a,a,b);
+  return result.theirs===0&&result.mine===0&&!result.conflicts.length;
+ }
  const changed=()=>{
   if(!session)return;
   dirty=true;sequence++;notice=review?'Draft changed. Compare again.':'';review=null;
   const el=document.querySelector('#accountState69');
-  if(el)el.textContent='Unsynced';
+  checkpoint();if(el)el.textContent=(online()?'':'Offline · ')+status();
   schedule();
  };
  function schedule(){
   clearTimeout(timer);
-  if(auto&&dirty&&!busy&&!conflict)timer=setTimeout(()=>action('acctSync'),3000);
+  if(auto&&dirty&&!busy&&!conflict&&!review&&online())timer=setTimeout(()=>action('acctSync'),3000*2**retry);
  }
  async function rpc(op,args){
   if(session.expires_at*1000<Date.now()+30000){
@@ -121,7 +163,17 @@ export function account69({current,activate,refresh,offline,esc,btn,download,con
   const state=result.progress===null?fresh():validate(result.progress);
   base=JSON.parse(JSON.stringify(state));review=null;remote=result;dirty=false;conflict=false;activate(state);
  }
- const status=()=>review?'Reviewing':conflict?'Conflict':busy?'Working…':dirty?'Unsynced':'Saved';
+ const status=()=>failed?'Export now':review?'Reviewing':conflict?'Conflict':busy?'Working…':dirty?(keep?'Queued':'Unsynced'):'Saved';
+ function signal(){
+  const badge=document.getElementById('network731');
+  if(badge)badge.textContent=online()?'Online':'Offline';
+  const el=document.getElementById('accountState69');
+  if(el)el.textContent=(online()?'':'Offline · ')+(session?status():'Local');
+  schedule();
+ }
+ if(enabled&&typeof window!=='undefined'){
+  window.addEventListener?.('online',signal);window.addEventListener?.('offline',signal);
+ }
  function view(){
   const state=current();
   let slots='';
@@ -154,8 +206,11 @@ export function account69({current,activate,refresh,offline,esc,btn,download,con
    <div class="actions">${btn('acctConfirm','Verify code','primary')+btn('acctStop','Cancel')}</div></section>`:'';
   const signed=session?`<section class="card"><div class="eyebrow">${remote.admin?'Administrator':'Learner'} · Revision ${remote.revision}</div>
    <h2>${esc(session.user.email)}</h2><strong>${status()}</strong>
-   <p>Sync sends the full learning profile, including notes and imported data. Local browser progress remains separate and returns after sign-out. Reloading ends the session. Export before leaving if a save fails.</p>
+   <p>Sync sends the full learning profile, including notes and imported data. Local browser progress remains separate and returns after sign-out. Reloading ends sign-in. Enable device drafts before going offline or export changes before closing.</p>
    <div class="actions">${btn('acctCompare72','Compare versions',conflict?'primary':'btn')+btn('acctSync','Sync now',conflict?'btn':'primary')+btn('acctPull','Load latest')+btn('acctAuto',auto?'Disable automatic sync':'Enable automatic sync')+btn('acctLocal','Copy local progress')+btn('acctLogout','Sign out')}</div>
+   ${prefix()?btn('acctKeep',keep?'Turn off device drafts':'Enable device drafts'):''}
+   <p>${keep?'On this private device, unsynced edits are stored as readable browser data. Sign in again to review them.':'Device drafts are off. Unsynced edits live only in this tab.'}</p>
+   ${failed?'<strong role="alert">Storage failed. Export before closing.</strong>':''}
    <p>${auto?'Automatic sync is on for this tab.':'Manual sync is active. Save before leaving.'}</p>
    <details><summary>Privacy and deletion</summary><p>Remove the cloud profile and its recovery history. The login and a revision marker remain. Contact the site operator for account deletion.</p>${btn('acctErase','Erase cloud progress')}</details></section>`:'';
   const history=session?`<section class="card"><h2>Recovery history</h2>
@@ -169,10 +224,10 @@ export function account69({current,activate,refresh,offline,esc,btn,download,con
    <p>Aggregate counts only. Recent means a profile saved in the past seven days.</p>
    ${stats?`<div class="metrics69"><div><b>${Number(stats.profiles)}</b>Profiles</div><div><b>${Number(stats.recent)}</b>Recent saves</div><div><b>${Number(stats.backups)}</b>Recovery copies</div></div>`:''}${btn('acctStats','Refresh counts')}</section>`:'';
   return `<div class="stack a69"><section class="card"><div class="between"><h2>${esc(config.brand)}</h2><small>${esc(config.domain||'Independent edition')}</small></div>
-   <div class="health72"><div><small>Storage</small><b>${session?'Cloud + draft':'This browser'}</b></div><div><small>Sync</small><b>${session?status():'Local only'}</b></div>
+   <div class="eyebrow" id="network731" role="status">${offline?"Standalone":online()?"Online":"Offline"}</div><div class="health72"><div><small>Storage</small><b>${session?'Cloud + draft':'This browser'}</b></div><div><small>Sync</small><b>${session?status():'Local only'}</b></div>
    <div><small>Account</small><b id="access72">${session?(remote.admin?'Administrator':'Learner'):enabled?esc(health):'Offline edition'}</b></div>${enabled?btn('acctHealth72',session?'Check account access':'Check email service'):''}</div>
    <p role="status" id="message69">${esc(notice||(session?'Use Sync now to save draft changes.':enabled?'Signed out. Select Sign in below to open your cloud profile.':'Progress is stored in this browser.'))}</p></section>
-   ${verify}${review72(review,esc,btn)}${factor?"":admin}<div class="coachPair">${factor?'':session?signed:(recovery||connect)}${profile}</div>${session?history:local}${tutor}</div>`;
+   ${verify}${session&&!factor?pending():""}${review72(review,esc,btn)}${factor?"":admin}<div class="coachPair">${factor?'':session?signed:(recovery||connect)}${profile}</div>${session?history:local}${tutor}</div>`;
  }
  async function action(act,arg){
   if(busy||factor&&!['acctStop','acctConfirm'].includes(act))return;
@@ -344,20 +399,50 @@ export function account69({current,activate,refresh,offline,esc,btn,download,con
     if(review&&['acctAuto','acctSync','acctErase','acctRecover','acctLocal'].includes(act)){
      notice='Apply or cancel the open comparison first.';return
     }
-    if(act==='acctSync'){
+    if(act==='acctKeep'&&prefix()){
+     if(keep){
+      if(dirty&&!confirm('Delete the current device checkpoint? Unsynced edits will remain only in this tab.'))return;
+      if(slot731)try{localStorage.removeItem(slot731)}catch{notice='Storage unavailable.';return}
+      keep=false;failed=false;
+     }else if(confirm('Private device only. Keep readable copies of this account’s unsynced notes and progress in browser storage? Other people with device access could read them.')){
+      keep=true;checkpoint();
+     }
+    }else if(act==='acctResume'||act==='acctRemove'){
+     const item=listed[Number(arg)];
+     if(!item||!prefix()||!item.key.startsWith(prefix())||localStorage.getItem(item.key)!==item.value){notice='Draft changed. Review the latest list.';return}
+     if(act==='acctRemove'){
+      if(confirm('Remove this browser copy permanently?'))removeSnapshot(item);
+      return;
+     }
+     if(dirty||review){notice='Finish your current draft first.';return}
+     const x=JSON.parse(item.value),draft=validate(x.draft),original=validate(x.base);
+     if(equivalent(draft,current())){notice='This draft already matches the loaded profile. Remove the copy if no longer needed.';return}
+     if(!confirm('Load this draft in this tab? Automatic sync will pause. Enable device drafts separately to keep further edits when closing. The original stays until sync or discard.'))return;
+     auto=false;restored=item;base=original;conflict=!!x.conflict||x.revision!==remote.revision;
+     activate(draft);changed();notice=conflict?'Newer revision detected. Compare versions before syncing.':'Draft restored. Review and select Sync now.';
+    }else if(act==='acctSync'){
+     if(!online()){notice=keep&&!failed?'Queued on device. Reconnect to sync.':'Offline. Enable device drafts or export before leaving.';return}
      if(conflict){notice='Compare versions before syncing.';return}
      if(!dirty){notice='No draft changes. Use Load latest to check another device.';return}
      const payload=validate(JSON.parse(JSON.stringify(current())));
      const result=await rpc('push',{expected:remote.revision,payload});
+     if(result.conflict&&result.revision===remote.revision+1){
+      const latest=await rpc('pull');
+      if(latest.revision===result.revision&&latest.progress&&equivalent(validate(latest.progress),payload)){
+       base=payload;remote=latest;dirty=start!==sequence;if(dirty)checkpoint();else clearQueue();
+       notice='Previous save confirmed.';return;
+      }
+     }
      if(result.conflict){auto=false;conflict=true;notice='Newer revision on another device. Select Compare versions to review both copies.';return}
-     base=payload;remote=result;dirty=start!==sequence;notice=dirty?'New edits still pending.':'Synced revision '+remote.revision+'.';
+     if(result.revision!==remote.revision+1)throw Error('revision');
+     base=payload;remote=result;dirty=start!==sequence;retry=0;if(dirty)checkpoint();else clearQueue();notice=dirty?'New edits still pending.':'Synced revision '+remote.revision+'.';
     }else if(act==='acctPull'){
      if(!warn())return;
      const result=await rpc('pull');
      if(start!==sequence){notice='New edits detected. Load cancelled.';return}
-     apply(result);stats=null;notice='Loaded the latest revision.';
+     apply(result);clearQueue();stats=null;notice='Loaded the latest revision.';
     }else if(act==='acctAuto'){
-     if(auto||confirm('Automatically send this tab’s full profile, including private notes, after edits?'))auto=!auto;
+     retry=0;if(auto||confirm('Automatically send this tab’s full profile, including private notes, after edits?'))auto=!auto;
     }else if(act==='acctLocal'||act==='acctRecover'){
      if(!confirm('Replace the current draft? This pauses automatic sync.'))return;
      auto=false;
@@ -370,17 +455,22 @@ export function account69({current,activate,refresh,offline,esc,btn,download,con
      auto=false;
      const result=await rpc('erase',{expected:remote.revision});
      if(result.conflict){conflict=true;notice='Newer revision detected. Compare versions first.';return}
-     if(start===sequence)apply(result);else {remote=result;base=fresh();dirty=true}
+     if(start===sequence){apply(result);clearQueue()}else {remote=result;base=fresh();dirty=true;checkpoint()}
      stats=null;notice='Cloud progress removed.';
     }else if(act==='acctLogout'){
-     if(!warn())return;
+     if(dirty&&keep&&!failed){
+      if(!confirm('Leave a readable draft on this device for your next sign-in? Cancel to export or remove it first.'))return;
+     }else if(!warn())return;
      auto=false;clearTimeout(timer);
      try{await service.logout(session.access_token)}catch{alert('Remote logout could not be confirmed. This tab will clear its session.')}
      dirty=false;session=null;remote=null;location.reload();return;
     }
    }
   }catch(err){
-   auto=false;
+   if(act==='acctSync'&&auto&&retry<3&&(!err.status||err.status>=500)){
+    retry++;notice='Sync interrupted. Retrying when online.';return;
+   }
+   auto=false;retry=0;
    if(err.status===429)notice='Too many requests. Wait before trying again. Check your inbox for an existing link.';
    else if(err.code==='email_not_confirmed')notice='Confirm your email before signing in.';
    else if(phase==='login'&&err.code==='invalid_credentials')notice='Email or Academy password not recognised. Check the email or choose Forgot password?';
