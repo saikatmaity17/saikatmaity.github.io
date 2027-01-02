@@ -3,7 +3,7 @@ export const routes60 = [
  'today','curriculum','quests','skills','resources','defence','assessment','automation','agents','review-code',
  'cloud','projects','portfolio','certifications','dubai','research','interviews','progress','notes','intelligence',
  'knowledge','cases','mindset','capstone','teams','revision','foundations','videos','offline','drills',
- 'learning','studio','career','lab','study','center','practice','network','mentor','assessments','laboratory','account','campus'
+ 'learning','studio','career','lab','study','center','practice','network','mentor','assessments','laboratory','account','campus','commercial'
 ]
 
 export function routeIndex60(hash       )        {
@@ -15,7 +15,7 @@ export const groups60 = [
  [40,36,21,22,29,33,31,35],
  [15,20,19],
  [32,14,13,16,11,23,12],
- [4,27,28]
+ [4,27,28,43]
 ]
 
 export function profileStore60   (db        ,parse               ){
