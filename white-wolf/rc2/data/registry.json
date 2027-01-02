@@ -1,0 +1,4049 @@
+[
+  {
+    "url": "https://ubuntu.com/desktop/docs/en/latest/tutorial/the-linux-command-line-for-beginners/",
+    "title": "Linux command line for beginners",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "linux"
+    ],
+    "catalogueID": "linux",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control",
+    "title": "Pro Git · About version control",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "git"
+    ],
+    "catalogueID": "git",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://cs50.harvard.edu/python/",
+    "title": "CS50’s Introduction to Programming with Python",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "python",
+      "Publisher review"
+    ],
+    "catalogueID": "python",
+    "kind": "University",
+    "reviewed": "2026-12-30",
+    "permission": "D"
+  },
+  {
+    "url": "https://cs50.harvard.edu/sql/",
+    "title": "CS50’s Introduction to Databases with SQL",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "sql"
+    ],
+    "catalogueID": "sql",
+    "kind": "University",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/windows/wsl/install",
+    "title": "Install Linux on Windows with WSL",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "wsl"
+    ],
+    "catalogueID": "wsl",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/",
+    "title": "What is a container?",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "docker"
+    ],
+    "catalogueID": "docker",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/01-getting-started",
+    "title": "PowerShell 101 · Getting started",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "powershell"
+    ],
+    "catalogueID": "powershell",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.cloudflare.com/learning/dns/what-is-dns/",
+    "title": "What is DNS?",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "dns"
+    ],
+    "catalogueID": "dns",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.cloudflare.com/learning/ssl/transport-layer-security-tls/",
+    "title": "What is Transport Layer Security?",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "tls"
+    ],
+    "catalogueID": "tls",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
+    "title": "Overview of HTTP",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "http"
+    ],
+    "catalogueID": "http",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/",
+    "title": "Computation Structures",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "cpp"
+    ],
+    "catalogueID": "cpp",
+    "kind": "University",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://missing.csail.mit.edu/2026/course-shell/",
+    "title": "Course overview and introduction to the shell",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "shell"
+    ],
+    "catalogueID": "shell",
+    "kind": "University",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.cloudflare.com/learning/ddos/glossary/tcp-ip/",
+    "title": "What is TCP/IP?",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "net"
+    ],
+    "catalogueID": "net",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.netacad.com/courses/networking-basics",
+    "title": "Networking Basics",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "cisco",
+      "Publisher review"
+    ],
+    "catalogueID": "cisco",
+    "kind": "Course",
+    "reviewed": "2026-12-30",
+    "permission": "D"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/overview",
+    "title": "What is Microsoft Sentinel SIEM?",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "sentinel"
+    ],
+    "catalogueID": "sentinel",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/kusto/query/tutorials/learn-common-operators",
+    "title": "Learn common Kusto Query Language operators",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "kql"
+    ],
+    "catalogueID": "kql",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://attack.mitre.org/",
+    "title": "ATT&CK knowledge base",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "attack"
+    ],
+    "catalogueID": "attack",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://github.com/SigmaHQ/sigma",
+    "title": "Main Sigma rule repository",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "sigma"
+    ],
+    "catalogueID": "sigma",
+    "kind": "GitHub",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://yara.readthedocs.io/en/stable/writingrules.html",
+    "title": "Writing YARA rules",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "yara"
+    ],
+    "catalogueID": "yara",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.wireshark.org/docs/wsug_html_chunked/",
+    "title": "Wireshark User’s Guide",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "wireshark"
+    ],
+    "catalogueID": "wireshark",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+    "title": "Incident response recommendations · SP 800-61 Rev. 3",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "ir"
+    ],
+    "catalogueID": "ir",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/microsoft-365-defender",
+    "title": "What is Microsoft Defender XDR?",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "xdr"
+    ],
+    "catalogueID": "xdr",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/automation/automation",
+    "title": "Automation in Microsoft Sentinel",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "soar"
+    ],
+    "catalogueID": "soar",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://academy.hackthebox.com/path/preview/soc-analyst",
+    "title": "SOC Analyst job role path",
+    "rights": "Link only",
+    "access": "Paid",
+    "origins": [
+      "htb"
+    ],
+    "catalogueID": "htb",
+    "kind": "Lab",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://tryhackme.com/path/outline/soclevel1",
+    "title": "SOC Level 1",
+    "rights": "Link only",
+    "access": "Freemium",
+    "origins": [
+      "thm"
+    ],
+    "catalogueID": "thm",
+    "kind": "Lab",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://cyberdefenders.org/blueteam-ctf-challenges/",
+    "title": "Blue team CTF challenges",
+    "rights": "Link only",
+    "access": "Freemium",
+    "origins": [
+      "cyber"
+    ],
+    "catalogueID": "cyber",
+    "kind": "Lab",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://letsdefend.io/",
+    "title": "SOC Fundamentals and free blue team training",
+    "rights": "Link only",
+    "access": "Freemium",
+    "origins": [
+      "lets"
+    ],
+    "catalogueID": "lets",
+    "kind": "Lab",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://blueteamlabs.online/",
+    "title": "Blue Team Labs Online challenges",
+    "rights": "Link only",
+    "access": "Freemium",
+    "origins": [
+      "btl"
+    ],
+    "catalogueID": "btl",
+    "kind": "Lab",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=qLN6KHVDuQE",
+    "title": "The Realities of SOC Work w/ Hayden Covington",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "video3"
+    ],
+    "catalogueID": "video3",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=Q-xB-Aa5ovg",
+    "title": "Create queries for Microsoft Sentinel using Kusto Query Language (KQL) SC-200 | Episode 6",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "video4"
+    ],
+    "catalogueID": "video4",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://portswigger.net/web-security",
+    "title": "Web Security Academy",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "web"
+    ],
+    "catalogueID": "web",
+    "kind": "Lab",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/",
+    "title": "API Security Top 10",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "api"
+    ],
+    "catalogueID": "api",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://owasp.org/www-project-application-security-verification-standard/",
+    "title": "Application Security Verification Standard",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "asvs"
+    ],
+    "catalogueID": "asvs",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://mas.owasp.org/MASVS/",
+    "title": "Mobile Application Security Verification Standard",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "mobile"
+    ],
+    "catalogueID": "mobile",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://wstg.owasp.org/v4.2/5-Reporting/",
+    "title": "Web Security Testing Guide · Reporting",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "report"
+    ],
+    "catalogueID": "report",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Vulnerability_Disclosure_Cheat_Sheet.html",
+    "title": "Vulnerability disclosure cheat sheet",
+    "rights": "OWASP Cheat Sheet Series Team · CC BY-SA 4.0. Text adaptation for offline study with attribution and source link.",
+    "access": "Free",
+    "origins": [
+      "disclosure"
+    ],
+    "catalogueID": "disclosure",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "B"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory",
+    "title": "Best practices for securing Active Directory",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "ad"
+    ],
+    "catalogueID": "ad",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://csrc.nist.gov/pubs/sp/800/115/final",
+    "title": "Technical Guide to Information Security Testing and Assessment",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "scope",
+      "Career or research"
+    ],
+    "catalogueID": "scope",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://developers.google.com/machine-learning/crash-course",
+    "title": "Machine Learning Crash Course",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "ml"
+    ],
+    "catalogueID": "ml",
+    "kind": "Course",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+    "title": "Metrics and scoring",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "eval"
+    ],
+    "catalogueID": "eval",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://docs.python.org/3/howto/logging.html",
+    "title": "Python logging guide",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "logging"
+    ],
+    "catalogueID": "logging",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://docs.python.org/3/library/json.html",
+    "title": "JSON encoder and decoder",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "json"
+    ],
+    "catalogueID": "json",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://requests.readthedocs.io/en/latest/user/quickstart/",
+    "title": "Requests quickstart",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "requests"
+    ],
+    "catalogueID": "requests",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://oasis-open.github.io/cti-documentation/stix/intro.html",
+    "title": "Introduction to STIX",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "intel"
+    ],
+    "catalogueID": "intel",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://github.com/cisagov/kev-data",
+    "title": "Known Exploited Vulnerabilities data mirror",
+    "rights": "CISA KEV JSON · CC0 1.0. The updater fetches the public data file.",
+    "access": "Free",
+    "origins": [
+      "kev",
+      "app"
+    ],
+    "catalogueID": "kev",
+    "kind": "GitHub",
+    "reviewed": "2026-12-25",
+    "permission": "A"
+  },
+  {
+    "url": "https://docs.ollama.com/capabilities/structured-outputs",
+    "title": "Structured outputs",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "struct"
+    ],
+    "catalogueID": "struct",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://docs.ollama.com/capabilities/embeddings",
+    "title": "Embeddings",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "embed"
+    ],
+    "catalogueID": "embed",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://docs.langchain.com/oss/python/langchain/rag",
+    "title": "Retrieval augmented generation with Deep Agents",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "rag"
+    ],
+    "catalogueID": "rag",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://docs.ollama.com/windows",
+    "title": "Ollama on Windows",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "ollama"
+    ],
+    "catalogueID": "ollama",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://docs.ollama.com/capabilities/tool-calling",
+    "title": "Tool calling",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "tool"
+    ],
+    "catalogueID": "tool",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://modelcontextprotocol.io/docs/learn/architecture",
+    "title": "Model Context Protocol architecture",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "mcp"
+    ],
+    "catalogueID": "mcp",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://docs.langchain.com/oss/python/langgraph/overview",
+    "title": "LangGraph overview",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "graph"
+    ],
+    "catalogueID": "graph",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://huggingface.co/learn/agents-course/unit0/introduction",
+    "title": "AI Agents Course · Introduction",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "agents",
+      "Publisher review"
+    ],
+    "catalogueID": "agents",
+    "kind": "Course",
+    "reviewed": "2026-12-30",
+    "permission": "D"
+  },
+  {
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html",
+    "title": "LLM prompt injection prevention",
+    "rights": "OWASP Cheat Sheet Series Team · CC BY-SA 4.0. Text adaptation for offline study with attribution and source link.",
+    "access": "Free",
+    "origins": [
+      "injection"
+    ],
+    "catalogueID": "injection",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "B"
+  },
+  {
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html",
+    "title": "AI agent security cheat sheet",
+    "rights": "OWASP Cheat Sheet Series Team · CC BY-SA 4.0. Text adaptation for offline study with attribution and source link.",
+    "access": "Free",
+    "origins": [
+      "agentsec"
+    ],
+    "catalogueID": "agentsec",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "B"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/agent-framework/overview",
+    "title": "Microsoft Agent Framework overview",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "current"
+    ],
+    "catalogueID": "current",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10",
+    "title": "AI Risk Management Framework 1.0",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "airisk"
+    ],
+    "catalogueID": "airisk",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://csrc.nist.gov/pubs/sp/800/218/final",
+    "title": "Secure Software Development Framework 1.1",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "ssdf"
+    ],
+    "catalogueID": "ssdf",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secure_Code_Review_Cheat_Sheet.html",
+    "title": "Secure code review cheat sheet",
+    "rights": "OWASP Cheat Sheet Series Team · CC BY-SA 4.0. Text adaptation for offline study with attribution and source link.",
+    "access": "Free",
+    "origins": [
+      "review"
+    ],
+    "catalogueID": "review",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "B"
+  },
+  {
+    "url": "https://github.com/NationalSecurityAgency/ghidra",
+    "title": "Ghidra repository",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "ghidra"
+    ],
+    "catalogueID": "ghidra",
+    "kind": "GitHub",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://cwe.mitre.org/data/definitions/787.html",
+    "title": "CWE-787 · Out-of-bounds write",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "cwe"
+    ],
+    "catalogueID": "cwe",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://google.github.io/oss-fuzz/",
+    "title": "OSS-Fuzz overview",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "fuzz"
+    ],
+    "catalogueID": "fuzz",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://csrc.nist.gov/pubs/sp/800/193/final",
+    "title": "Platform Firmware Resiliency Guidelines",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "firmware"
+    ],
+    "catalogueID": "firmware",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://csrc.nist.gov/projects/post-quantum-cryptography",
+    "title": "Post-quantum cryptography project",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "pqc"
+    ],
+    "catalogueID": "pqc",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+    "title": "Security best practices in IAM",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "aws"
+    ],
+    "catalogueID": "aws",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/entra/fundamentals/what-is-entra",
+    "title": "What is Microsoft Entra?",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "azure"
+    ],
+    "catalogueID": "azure",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://docs.cloud.google.com/architecture/framework/security",
+    "title": "Well-Architected Framework · Security, privacy and compliance",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "gcp"
+    ],
+    "catalogueID": "gcp",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://kubernetes.io/docs/concepts/security/security-checklist/",
+    "title": "Kubernetes security checklist",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "k8s"
+    ],
+    "catalogueID": "k8s",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://docs.github.com/en/actions/reference/security/secure-use",
+    "title": "Secure use reference for GitHub Actions",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "github"
+    ],
+    "catalogueID": "github",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://slsa.dev/spec/v1.2/",
+    "title": "SLSA specification",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "slsa"
+    ],
+    "catalogueID": "slsa",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.nist.gov/cyberframework",
+    "title": "Cybersecurity Framework",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "csf",
+      "Publisher review"
+    ],
+    "catalogueID": "csf",
+    "kind": "Reference",
+    "reviewed": "2026-12-30",
+    "permission": "D"
+  },
+  {
+    "url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+    "title": "Zero Trust Architecture · SP 800-207",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "zero"
+    ],
+    "catalogueID": "zero",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://developer.hashicorp.com/terraform/language/manage-sensitive-data",
+    "title": "Manage sensitive data in Terraform",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "iac"
+    ],
+    "catalogueID": "iac",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://owasp.org/www-community/Threat_Modeling",
+    "title": "Threat modeling",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "threat"
+    ],
+    "catalogueID": "threat",
+    "kind": "Docs",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=1yG49PfRZmQ",
+    "title": "SANS Webcast | Detection Engineering in the Cloud: A Defenders Wonderland",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "video1"
+    ],
+    "catalogueID": "video1",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=zC_Pndpg8-c",
+    "title": "Zero Trust - CompTIA Security+ SY0-701 - 1.2",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "video0"
+    ],
+    "catalogueID": "video0",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=Kx6i9gwNS3w",
+    "title": "Basics of IP Addressing",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "neso"
+    ],
+    "catalogueID": "neso",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=STM3EUvL7wg",
+    "title": "Security Controls - CompTIA Security+ SY0-701 - 1.1",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "messer"
+    ],
+    "catalogueID": "messer",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=wbtaSPmBI9I",
+    "title": "Launch your cybersecurity career: IppSec's advice on how to become a skilled professional",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "ippsec"
+    ],
+    "catalogueID": "ippsec",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=sBuxwMAfGnI",
+    "title": "MALWARE ANALYSIS // How to get started with John Hammond",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "hammond"
+    ],
+    "catalogueID": "hammond",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=Lu-5E-AhDwU",
+    "title": "Elite SOC Teams Rely on These 4 Steps for Defensive Success | Pt.1 SOC Success",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "sanssoc"
+    ],
+    "catalogueID": "sanssoc",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=ebhgVF5_p7w",
+    "title": "How to build a career in cybersecurity with Heath Adams | JOB HUNT BOT FATIGUE",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "tcm"
+    ],
+    "catalogueID": "tcm",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=wv2YhT89LDU",
+    "title": "Does Hacking Require Programming Skills?",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "live"
+    ],
+    "catalogueID": "live",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=VbEx7B_PTOE",
+    "title": "Linux for Hackers // EP 1 (FREE Linux course for beginners)",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "chuck"
+    ],
+    "catalogueID": "chuck",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://pwn.college/linux-luminarium/",
+    "title": "Linux Luminarium",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "lum"
+    ],
+    "catalogueID": "lum",
+    "kind": "Lab",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://overthewire.org/wargames/bandit/",
+    "title": "Bandit beginner orientation",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "bandit"
+    ],
+    "catalogueID": "bandit",
+    "kind": "Lab",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://learn.cylabacademy.org/",
+    "title": "CyLab Security Academy · formerly picoCTF",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "pico"
+    ],
+    "catalogueID": "pico",
+    "kind": "Lab",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.freecodecamp.org/learn/learn-python-for-beginners",
+    "title": "Learn Python for Beginners",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "fcc"
+    ],
+    "catalogueID": "fcc",
+    "kind": "Course",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://p.ost2.fyi/courses/course-v1%3AOpenSecurityTraining2%2BArch1001_x86-64_Asm%2B2021_v1/about",
+    "title": "Architecture 1001 · x86-64 Assembly",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "ost"
+    ],
+    "catalogueID": "ost",
+    "kind": "Course",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://aws.amazon.com/training/digital/",
+    "title": "AWS Skill Builder digital training",
+    "rights": "Link only",
+    "access": "Freemium",
+    "origins": [
+      "skillbuilder"
+    ],
+    "catalogueID": "skillbuilder",
+    "kind": "Course",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://cloud.google.com/learn/training/networking-security",
+    "title": "Networking and security training",
+    "rights": "Link only",
+    "access": "Freemium",
+    "origins": [
+      "gtrain"
+    ],
+    "catalogueID": "gtrain",
+    "kind": "Course",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://github.com/microsoft/autogen",
+    "title": "AutoGen · historical comparison",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "autogen"
+    ],
+    "catalogueID": "autogen",
+    "kind": "GitHub",
+    "reviewed": "2026-12-25",
+    "permission": "D"
+  },
+  {
+    "url": "https://cs50.harvard.edu/x/weeks/1/",
+    "title": "CS50x 2026 · Week 1 C",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "c"
+    ],
+    "catalogueID": "c",
+    "kind": "University",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+    "title": "JavaScript Guide",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "js"
+    ],
+    "catalogueID": "js",
+    "kind": "Docs",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.cloudflare.com/learning/network-layer/what-is-routing/",
+    "title": "What is routing?",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "route"
+    ],
+    "catalogueID": "route",
+    "kind": "Docs",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.cloudflare.com/learning/network-layer/what-is-a-network-switch/",
+    "title": "What is a network switch?",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "switch"
+    ],
+    "catalogueID": "switch",
+    "kind": "Docs",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+    "title": "Operating Systems · Three Easy Pieces",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "os"
+    ],
+    "catalogueID": "os",
+    "kind": "University",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://documentation.wazuh.com/current/getting-started/architecture.html",
+    "title": "Wazuh architecture",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "wazuh"
+    ],
+    "catalogueID": "wazuh",
+    "kind": "Docs",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://help.splunk.com/en/splunk-enterprise/search/search-manual/9.3/search-overview/get-started-with-search",
+    "title": "Get started with Search · Enterprise 9.3",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "splunk"
+    ],
+    "catalogueID": "splunk",
+    "kind": "Docs",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://docs.zeek.org/en/master/reference/logs/conn.html",
+    "title": "The Book of Zeek · conn.log",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "zeek"
+    ],
+    "catalogueID": "zeek",
+    "kind": "Docs",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://docs.suricata.io/en/suricata-8.0.1/output/eve/eve-json-output.html",
+    "title": "Suricata 8.0.1 · EVE JSON Output",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "suricata"
+    ],
+    "catalogueID": "suricata",
+    "kind": "Docs",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://github.com/cisagov/ScubaGear",
+    "title": "ScubaGear · Microsoft 365 baseline assessment",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "cisa"
+    ],
+    "catalogueID": "cisa",
+    "kind": "GitHub",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://csrc.nist.gov/pubs/sp/800/86/final",
+    "title": "SP 800-86 · Guide to Integrating Forensic Techniques into Incident Response",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "forensic"
+    ],
+    "catalogueID": "forensic",
+    "kind": "Docs",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.usenix.org/conference/usenixsecurity24/presentation/yang-limin",
+    "title": "True Attacks, Attack Attempts, or Benign Triggers? · Network alerts in one SOC",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "alertpaper",
+      "Career or research",
+      "Career or research"
+    ],
+    "catalogueID": "alertpaper",
+    "kind": "Research",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.mitre.org/news-insights/publication/11-strategies-world-class-cybersecurity-operations-center",
+    "title": "11 Strategies of a World-Class Cybersecurity Operations Center",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "purple"
+    ],
+    "catalogueID": "purple",
+    "kind": "Docs",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://csrc.nist.gov/Pubs/sp/800/53/a/r5/final",
+    "title": "SP 800-53A Rev. 5 · Assessing Security and Privacy Controls",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "controls"
+    ],
+    "catalogueID": "controls",
+    "kind": "Docs",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://github.com/mitre-attack/attack-navigator",
+    "title": "ATT&CK Navigator",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "navigator"
+    ],
+    "catalogueID": "navigator",
+    "kind": "GitHub",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://csrc.nist.gov/pubs/sp/800/84/final",
+    "title": "SP 800-84 · Guide to Test, Training, and Exercise Programs for IT Plans and Capabilities",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "tabletop"
+    ],
+    "catalogueID": "tabletop",
+    "kind": "Docs",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+    "title": "Authorization Cheat Sheet",
+    "rights": "OWASP Cheat Sheet Series Team · CC BY-SA 4.0. Text adaptation for offline study with attribution and source link.",
+    "access": "Free",
+    "origins": [
+      "auth"
+    ],
+    "catalogueID": "auth",
+    "kind": "Docs",
+    "reviewed": "2026-12-27",
+    "permission": "B"
+  },
+  {
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
+    "title": "Session Management Cheat Sheet",
+    "rights": "OWASP Cheat Sheet Series Team · CC BY-SA 4.0. Text adaptation for offline study with attribution and source link.",
+    "access": "Free",
+    "origins": [
+      "session"
+    ],
+    "catalogueID": "session",
+    "kind": "Docs",
+    "reviewed": "2026-12-27",
+    "permission": "B"
+  },
+  {
+    "url": "https://www.cisecurity.org/controls/inventory-and-control-of-enterprise-assets",
+    "title": "CIS Control 1 · Inventory and Control of Enterprise Assets",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "inventory"
+    ],
+    "catalogueID": "inventory",
+    "kind": "Docs",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://huggingface.co/docs/transformers/quantization/overview",
+    "title": "Transformers · Quantization overview",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "quant"
+    ],
+    "catalogueID": "quant",
+    "kind": "Docs",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://docs.n8n.io/build/integrate-ai/ai-examples/human-in-the-loop-for-tools/",
+    "title": "Human-in-the-loop for AI tool calls",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "n8n"
+    ],
+    "catalogueID": "n8n",
+    "kind": "Docs",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://atlas.mitre.org/",
+    "title": "MITRE ATLAS",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "atlas"
+    ],
+    "catalogueID": "atlas",
+    "kind": "Docs",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://papers.neurips.cc/paper_files/paper/2024/hash/97091a5177d8dc64b1da8bf3e1f6fb54-Abstract-Datasets_and_Benchmarks_Track.html",
+    "title": "AgentDojo · A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "agentdojo",
+      "Career or research",
+      "app"
+    ],
+    "catalogueID": "agentdojo",
+    "kind": "Research",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://huggingface.co/docs/transformers/en/pipeline_tutorial",
+    "title": "Transformers · Pipeline tutorial",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "inference"
+    ],
+    "catalogueID": "inference",
+    "kind": "Docs",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://clang.llvm.org/docs/AddressSanitizer.html",
+    "title": "AddressSanitizer",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "asan"
+    ],
+    "catalogueID": "asan",
+    "kind": "Docs",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html",
+    "title": "UndefinedBehaviorSanitizer",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "ubsan"
+    ],
+    "catalogueID": "ubsan",
+    "kind": "Docs",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://csrc.nist.gov/glossary/term/common_vulnerabilities_and_exposures",
+    "title": "Common Vulnerabilities and Exposures · NIST glossary",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "cve"
+    ],
+    "catalogueID": "cve",
+    "kind": "Docs",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://csrc.nist.gov/pubs/cswp/36/e/5g-network-security-design-principles/final",
+    "title": "CSWP 36E · 5G Network Security Design Principles",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "5g"
+    ],
+    "catalogueID": "5g",
+    "kind": "Docs",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://csrc.nist.gov/pubs/ir/8259/a/final",
+    "title": "IR 8259A · IoT Device Cybersecurity Capability Core Baseline",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "iot"
+    ],
+    "catalogueID": "iot",
+    "kind": "Docs",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://csrc.nist.gov/pubs/sp/800/82/r3/final",
+    "title": "SP 800-82 Rev. 3 · Guide to Operational Technology Security",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "ot"
+    ],
+    "catalogueID": "ot",
+    "kind": "Docs",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.usenix.org/conference/usenixsecurity26/presentation/he-yu",
+    "title": "AttriGuard · Defeating Indirect Prompt Injection in LLM Agents via Causal Attribution of Tool Invocations",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "plus",
+      "Career or research",
+      "Career or research"
+    ],
+    "catalogueID": "plus",
+    "kind": "Research",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=pPPiaGU12Og",
+    "title": "The NIST Cybersecurity Framework (CSF) 2.0",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-v0"
+    ],
+    "catalogueID": "guide-v0",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=Sb9z1pB4EuE",
+    "title": "Preparing for SC-200: Configure protections and detections (Part 2 of 4)",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-v1"
+    ],
+    "catalogueID": "guide-v1",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=nEPfXx49HaU",
+    "title": "Preparing for SC-200: Manage incident response (Part 3 of 4)",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-v2"
+    ],
+    "catalogueID": "guide-v2",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=M5RvEabcgZk",
+    "title": "Preparing for SC-200: Manage security threats (Part 4 of 4)",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-v3"
+    ],
+    "catalogueID": "guide-v3",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=VNjIjrLGRk8",
+    "title": "Build a Pro-Level Detection Engineering Strategy | SOC Success Pt. 2",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-v4"
+    ],
+    "catalogueID": "guide-v4",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=YdBlXh5GHek",
+    "title": "Amazon API Gateway Security | Serverless Office Hours",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-v5"
+    ],
+    "catalogueID": "guide-v5",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=oxD_dz9hYjU",
+    "title": "AWS re:Inforce 2025 - Scale beyond RBAC: Transform app access control using AVP and Cedar (IAM343)",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-v6"
+    ],
+    "catalogueID": "guide-v6",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=0sjU2xt1XqQ",
+    "title": "Level Up Your Security Team Through Automation",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-v7"
+    ],
+    "catalogueID": "guide-v7",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=QmvVYOG4uWI",
+    "title": "Mitigate threats using Microsoft Security Copilot | SC-200 | Episode 2",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-v8"
+    ],
+    "catalogueID": "guide-v8",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=Wzasvkxp9Po",
+    "title": "Get Rolling Fast: Out-of-the-Box Functionality in Google SecOps",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-v9"
+    ],
+    "catalogueID": "guide-v9",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=y8iDGA4Y650",
+    "title": "LLM Hacking Defense: Strategies for Secure AI",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-v10"
+    ],
+    "catalogueID": "guide-v10",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=UMYtqHptYvA",
+    "title": "Guide to Architect Secure AI Agents: Best Practices for Safety",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-v11"
+    ],
+    "catalogueID": "guide-v11",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=G6Aot9UCePU",
+    "title": "Zero Trust security for AI agents",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-v12"
+    ],
+    "catalogueID": "guide-v12",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=AE2LAZLmGOs",
+    "title": "Securing Agentic Applications",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-v13"
+    ],
+    "catalogueID": "guide-v13",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=pZ2Nu8LqJvE",
+    "title": "What is GitHub code security? | GitHub Explained",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-v14"
+    ],
+    "catalogueID": "guide-v14",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=q4ryxYhAenM",
+    "title": "Butterfly Effect: What Kubernetes SIG Security Has in F... I. Coldwater, S. Raghunathan, C. Valencia",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-v15"
+    ],
+    "catalogueID": "guide-v15",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=y2eB2EZSoGs",
+    "title": "AWS re:Inforce 2025 - Empowering developers to implement least-privilege IAM permissions (IAM304)",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-v16"
+    ],
+    "catalogueID": "guide-v16",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=C7olLweV2Kg",
+    "title": "AWS re:Inforce 2025-Implementing incident response with AWS Well-Architected best practices (COM324)",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-v17"
+    ],
+    "catalogueID": "guide-v17",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=Z44OLyxxTzs",
+    "title": "Splunk Security Content MITRE Overview",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-v18"
+    ],
+    "catalogueID": "guide-v18",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=7W3MdxnvM-U",
+    "title": "Blue Team | From Exploit to Risk: Scaling Purple Team Insights",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-v19"
+    ],
+    "catalogueID": "guide-v19",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=UuIEbpQms8o",
+    "title": "CS50x - Lecture 0 - Scratch",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-f0"
+    ],
+    "catalogueID": "guide-f0",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=4RPVQQd2sOM",
+    "title": "CPU Features - CompTIA A+ 220-1201 - 3.5",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-f1"
+    ],
+    "catalogueID": "guide-f1",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=HU-qsVtpnM0",
+    "title": "Memory Technologies - CompTIA A+ 220-1201 - 3.3",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-f2"
+    ],
+    "catalogueID": "guide-f2",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=sWbUDq4S6Y8",
+    "title": "Introduction to Linux – Full Course for Beginners",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-f3"
+    ],
+    "catalogueID": "guide-f3",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=SR7tw10W5YU",
+    "title": "Windows Security Settings - CompTIA A+ 220-1202 - 2.2",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-f4"
+    ],
+    "catalogueID": "guide-f4",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=AYgXr1dynKU",
+    "title": "Understanding the OSI Model - CompTIA Network+ N10-009 - 1.1",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-f5"
+    ],
+    "catalogueID": "guide-f5",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=UHRPtNZ_Rz4",
+    "title": "Subnetting",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-f6"
+    ],
+    "catalogueID": "guide-f6",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=hU9bbmFhKxk",
+    "title": "Routing Technologies - CompTIA Network+ N10-009 - 2.1",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-f7"
+    ],
+    "catalogueID": "guide-f7",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=mAFoROnOfHs",
+    "title": "Git & GitHub Crash Course for Beginners [2026]",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-f8"
+    ],
+    "catalogueID": "guide-f8",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=oqRU2So6Z2Y",
+    "title": "CS50x - Lecture 7 - SQL",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-f9"
+    ],
+    "catalogueID": "guide-f9",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=JF9S3MFDNtI",
+    "title": "What Are Containers? Docker Basics Explained for Absolute Beginners | Step-by-Step Tutorial",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-f10"
+    ],
+    "catalogueID": "guide-f10",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=Rl0ludWTLxs",
+    "title": "CS50x - Lecture 6 - Python",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-f11"
+    ],
+    "catalogueID": "guide-f11",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=tIrcxwLqzjQ",
+    "title": "CS50P - Lecture 5 - Unit Tests",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-f12"
+    ],
+    "catalogueID": "guide-f12",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=db0H0U13YsA",
+    "title": "CS50x - Lecture 4 - Memory",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-f13"
+    ],
+    "catalogueID": "guide-f13",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=FYLuom6gg_s",
+    "title": "Chandler Carruth: Memory Safety Everywhere with Both Rust and Carbon | RustConf 2025",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-f14"
+    ],
+    "catalogueID": "guide-f14",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=-9bo8HlSxwQ",
+    "title": "CS50x - Artificial Intelligence",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-f15"
+    ],
+    "catalogueID": "guide-f15",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=hDKCxebp88A",
+    "title": "Machine Learning with Python and Scikit-Learn – Full Course",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-f16"
+    ],
+    "catalogueID": "guide-f16",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=II4giR4vOOo",
+    "title": "MIT Introduction to Deep Learning | 6.S191",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-f17"
+    ],
+    "catalogueID": "guide-f17",
+    "kind": "Video",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://cs50.harvard.edu/cybersecurity/",
+    "title": "CS50’s Introduction to Cybersecurity",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-c0",
+      "Publisher review"
+    ],
+    "catalogueID": "guide-c0",
+    "kind": "University",
+    "reviewed": "2026-12-30",
+    "permission": "D"
+  },
+  {
+    "url": "https://cs50.harvard.edu/ai/",
+    "title": "CS50’s Introduction to Artificial Intelligence with Python",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-c1"
+    ],
+    "catalogueID": "guide-c1",
+    "kind": "University",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://cs50.harvard.edu/web/",
+    "title": "CS50’s Web Programming with Python and JavaScript",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-c2"
+    ],
+    "catalogueID": "guide-c2",
+    "kind": "University",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://cs50.harvard.edu/r/",
+    "title": "CS50’s Introduction to Programming with R",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-c3"
+    ],
+    "catalogueID": "guide-c3",
+    "kind": "University",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/",
+    "title": "Computer System Engineering · 6.033",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-c4",
+      "Publisher review"
+    ],
+    "catalogueID": "guide-c4",
+    "kind": "University",
+    "reviewed": "2026-12-30",
+    "permission": "D"
+  },
+  {
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+    "title": "Logging Cheat Sheet",
+    "rights": "OWASP Cheat Sheet Series Team · CC BY-SA 4.0. Text adaptation for offline study with attribution and source link.",
+    "access": "Free",
+    "origins": [
+      "guide-c5"
+    ],
+    "catalogueID": "guide-c5",
+    "kind": "Guide",
+    "reviewed": "2026-12-27",
+    "permission": "B"
+  },
+  {
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html",
+    "title": "Input Validation Cheat Sheet",
+    "rights": "OWASP Cheat Sheet Series Team · CC BY-SA 4.0. Text adaptation for offline study with attribution and source link.",
+    "access": "Free",
+    "origins": [
+      "guide-c6"
+    ],
+    "catalogueID": "guide-c6",
+    "kind": "Guide",
+    "reviewed": "2026-12-27",
+    "permission": "B"
+  },
+  {
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+    "title": "Secrets Management Cheat Sheet",
+    "rights": "OWASP Cheat Sheet Series Team · CC BY-SA 4.0. Text adaptation for offline study with attribution and source link.",
+    "access": "Free",
+    "origins": [
+      "guide-c7"
+    ],
+    "catalogueID": "guide-c7",
+    "kind": "Guide",
+    "reviewed": "2026-12-27",
+    "permission": "B"
+  },
+  {
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html",
+    "title": "REST Security Cheat Sheet",
+    "rights": "OWASP Cheat Sheet Series Team · CC BY-SA 4.0. Text adaptation for offline study with attribution and source link.",
+    "access": "Free",
+    "origins": [
+      "guide-c8"
+    ],
+    "catalogueID": "guide-c8",
+    "kind": "Guide",
+    "reviewed": "2026-12-27",
+    "permission": "B"
+  },
+  {
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html",
+    "title": "Error Handling Cheat Sheet",
+    "rights": "OWASP Cheat Sheet Series Team · CC BY-SA 4.0. Text adaptation for offline study with attribution and source link.",
+    "access": "Free",
+    "origins": [
+      "guide-c9"
+    ],
+    "catalogueID": "guide-c9",
+    "kind": "Guide",
+    "reviewed": "2026-12-27",
+    "permission": "B"
+  },
+  {
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html",
+    "title": "Threat Modeling Cheat Sheet",
+    "rights": "OWASP Cheat Sheet Series Team · CC BY-SA 4.0. Text adaptation for offline study with attribution and source link.",
+    "access": "Free",
+    "origins": [
+      "guide-c10"
+    ],
+    "catalogueID": "guide-c10",
+    "kind": "Guide",
+    "reviewed": "2026-12-27",
+    "permission": "B"
+  },
+  {
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Software_Supply_Chain_Security_Cheat_Sheet.html",
+    "title": "Software Supply Chain Security Cheat Sheet",
+    "rights": "OWASP Cheat Sheet Series Team · CC BY-SA 4.0. Text adaptation for offline study with attribution and source link.",
+    "access": "Free",
+    "origins": [
+      "guide-c11"
+    ],
+    "catalogueID": "guide-c11",
+    "kind": "Guide",
+    "reviewed": "2026-12-27",
+    "permission": "B"
+  },
+  {
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/CI_CD_Security_Cheat_Sheet.html",
+    "title": "CI/CD Security Cheat Sheet",
+    "rights": "OWASP Cheat Sheet Series Team · CC BY-SA 4.0. Text adaptation for offline study with attribution and source link.",
+    "access": "Free",
+    "origins": [
+      "guide-c12"
+    ],
+    "catalogueID": "guide-c12",
+    "kind": "Guide",
+    "reviewed": "2026-12-27",
+    "permission": "B"
+  },
+  {
+    "url": "https://sre.google/sre-book/managing-incidents/",
+    "title": "Managing Incidents · Chapter 14",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-c13"
+    ],
+    "catalogueID": "guide-c13",
+    "kind": "Chapter",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://sre.google/sre-book/postmortem-culture/",
+    "title": "Postmortem Culture · Learning from Failure",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-c14"
+    ],
+    "catalogueID": "guide-c14",
+    "kind": "Chapter",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+    "title": "Monitoring Distributed Systems · Chapter 6",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-c15"
+    ],
+    "catalogueID": "guide-c15",
+    "kind": "Chapter",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/welcome.html",
+    "title": "AWS Well-Architected Framework · Security pillar",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-c16"
+    ],
+    "catalogueID": "guide-c16",
+    "kind": "Guide",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/",
+    "title": "Role Based Access Control Good Practices",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-c17"
+    ],
+    "catalogueID": "guide-c17",
+    "kind": "Guide",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://kubernetes.io/docs/concepts/security/pod-security-standards/",
+    "title": "Pod Security Standards",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-c18"
+    ],
+    "catalogueID": "guide-c18",
+    "kind": "Guide",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+    "title": "Network Policies",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-c19"
+    ],
+    "catalogueID": "guide-c19",
+    "kind": "Guide",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://developers.google.com/machine-learning/guides/rules-of-ml",
+    "title": "Rules of Machine Learning · Best Practices for ML Engineering",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-c20"
+    ],
+    "catalogueID": "guide-c20",
+    "kind": "Guide",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://developers.google.com/machine-learning/problem-framing",
+    "title": "Introduction to Machine Learning Problem Framing",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-c21"
+    ],
+    "catalogueID": "guide-c21",
+    "kind": "Course",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://huggingface.co/learn/llm-course/chapter1/1",
+    "title": "LLM Course · Introduction",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-c22"
+    ],
+    "catalogueID": "guide-c22",
+    "kind": "Course",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://huggingface.co/learn/mcp-course/unit0/introduction",
+    "title": "Model Context Protocol Course",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-c23"
+    ],
+    "catalogueID": "guide-c23",
+    "kind": "Course",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://docs.langchain.com/oss/python/langgraph/interrupts",
+    "title": "LangGraph · Interrupts",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-c24"
+    ],
+    "catalogueID": "guide-c24",
+    "kind": "Guide",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://docs.langchain.com/oss/python/langchain/guardrails",
+    "title": "LangChain · Guardrails",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-c25"
+    ],
+    "catalogueID": "guide-c25",
+    "kind": "Guide",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://docs.langchain.com/oss/python/langgraph/persistence",
+    "title": "LangGraph · Persistence",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-c26"
+    ],
+    "catalogueID": "guide-c26",
+    "kind": "Guide",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://docs.langchain.com/oss/python/langchain/test/unit-testing",
+    "title": "LangChain · Unit testing",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-c27"
+    ],
+    "catalogueID": "guide-c27",
+    "kind": "Guide",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://github.com/SystemsApproach/5G",
+    "title": "5G Mobile Networks · A Systems Approach",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-c28"
+    ],
+    "catalogueID": "guide-c28",
+    "kind": "GitHub",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://github.com/SystemsApproach/book",
+    "title": "Computer Networks · A Systems Approach",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-c29"
+    ],
+    "catalogueID": "guide-c29",
+    "kind": "GitHub",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.nccoe.nist.gov/projects/implementing-zero-trust-architecture",
+    "title": "Implementing a Zero Trust Architecture",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-c30"
+    ],
+    "catalogueID": "guide-c30",
+    "kind": "Guide",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.nccoe.nist.gov/projects/5g-cybersecurity",
+    "title": "5G Cybersecurity",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "guide-c31"
+    ],
+    "catalogueID": "guide-c31",
+    "kind": "Guide",
+    "reviewed": "2026-12-27",
+    "permission": "D"
+  },
+  {
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cloud_Secrets_Management_Cheat_Sheet.html",
+    "title": "Cloud Secrets Management Cheat Sheet",
+    "rights": "OWASP Cheat Sheet Series Team · CC BY-SA 4.0. Text adaptation for offline study with attribution and source link.",
+    "access": "Free",
+    "origins": [
+      "guide-ow0"
+    ],
+    "catalogueID": "guide-ow0",
+    "kind": "Guide",
+    "reviewed": "2026-12-27",
+    "permission": "B"
+  },
+  {
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Database_Security_Cheat_Sheet.html",
+    "title": "Database Security Cheat Sheet",
+    "rights": "OWASP Cheat Sheet Series Team · CC BY-SA 4.0. Text adaptation for offline study with attribution and source link.",
+    "access": "Free",
+    "origins": [
+      "guide-ow1"
+    ],
+    "catalogueID": "guide-ow1",
+    "kind": "Guide",
+    "reviewed": "2026-12-27",
+    "permission": "B"
+  },
+  {
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html",
+    "title": "Docker Security Cheat Sheet",
+    "rights": "OWASP Cheat Sheet Series Team · CC BY-SA 4.0. Text adaptation for offline study with attribution and source link.",
+    "access": "Free",
+    "origins": [
+      "guide-ow2"
+    ],
+    "catalogueID": "guide-ow2",
+    "kind": "Guide",
+    "reviewed": "2026-12-27",
+    "permission": "B"
+  },
+  {
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Infrastructure_as_Code_Security_Cheat_Sheet.html",
+    "title": "Infrastructure as Code Security Cheat Sheet",
+    "rights": "OWASP Cheat Sheet Series Team · CC BY-SA 4.0. Text adaptation for offline study with attribution and source link.",
+    "access": "Free",
+    "origins": [
+      "guide-ow3"
+    ],
+    "catalogueID": "guide-ow3",
+    "kind": "Guide",
+    "reviewed": "2026-12-27",
+    "permission": "B"
+  },
+  {
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Kubernetes_Security_Cheat_Sheet.html",
+    "title": "Kubernetes Security Cheat Sheet",
+    "rights": "OWASP Cheat Sheet Series Team · CC BY-SA 4.0. Text adaptation for offline study with attribution and source link.",
+    "access": "Free",
+    "origins": [
+      "guide-ow4"
+    ],
+    "catalogueID": "guide-ow4",
+    "kind": "Guide",
+    "reviewed": "2026-12-27",
+    "permission": "B"
+  },
+  {
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Microservices_Security_Cheat_Sheet.html",
+    "title": "Microservices Security Cheat Sheet",
+    "rights": "OWASP Cheat Sheet Series Team · CC BY-SA 4.0. Text adaptation for offline study with attribution and source link.",
+    "access": "Free",
+    "origins": [
+      "guide-ow6"
+    ],
+    "catalogueID": "guide-ow6",
+    "kind": "Guide",
+    "reviewed": "2026-12-27",
+    "permission": "B"
+  },
+  {
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+    "title": "Password Storage Cheat Sheet",
+    "rights": "OWASP Cheat Sheet Series Team · CC BY-SA 4.0. Text adaptation for offline study with attribution and source link.",
+    "access": "Free",
+    "origins": [
+      "guide-ow7"
+    ],
+    "catalogueID": "guide-ow7",
+    "kind": "Guide",
+    "reviewed": "2026-12-27",
+    "permission": "B"
+  },
+  {
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secure_AI_Model_Ops_Cheat_Sheet.html",
+    "title": "Secure AI Model Ops Cheat Sheet",
+    "rights": "OWASP Cheat Sheet Series Team · CC BY-SA 4.0. Text adaptation for offline study with attribution and source link.",
+    "access": "Free",
+    "origins": [
+      "guide-ow8"
+    ],
+    "catalogueID": "guide-ow8",
+    "kind": "Guide",
+    "reviewed": "2026-12-27",
+    "permission": "B"
+  },
+  {
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secure_Application_Development_Cheat_Sheet.html",
+    "title": "Secure Application Development Cheat Sheet",
+    "rights": "OWASP Cheat Sheet Series Team · CC BY-SA 4.0. Text adaptation for offline study with attribution and source link.",
+    "access": "Free",
+    "origins": [
+      "guide-ow9"
+    ],
+    "catalogueID": "guide-ow9",
+    "kind": "Guide",
+    "reviewed": "2026-12-27",
+    "permission": "B"
+  },
+  {
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secure_Cloud_Architecture_Cheat_Sheet.html",
+    "title": "Secure Cloud Architecture Cheat Sheet",
+    "rights": "OWASP Cheat Sheet Series Team · CC BY-SA 4.0. Text adaptation for offline study with attribution and source link.",
+    "access": "Free",
+    "origins": [
+      "guide-ow10"
+    ],
+    "catalogueID": "guide-ow10",
+    "kind": "Guide",
+    "reviewed": "2026-12-27",
+    "permission": "B"
+  },
+  {
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secure_Coding_with_AI_Cheat_Sheet.html",
+    "title": "Secure Coding with AI Cheat Sheet",
+    "rights": "OWASP Cheat Sheet Series Team · CC BY-SA 4.0. Text adaptation for offline study with attribution and source link.",
+    "access": "Free",
+    "origins": [
+      "guide-ow12"
+    ],
+    "catalogueID": "guide-ow12",
+    "kind": "Guide",
+    "reviewed": "2026-12-27",
+    "permission": "B"
+  },
+  {
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secure_Product_Design_Cheat_Sheet.html",
+    "title": "Secure Product Design Cheat Sheet",
+    "rights": "OWASP Cheat Sheet Series Team · CC BY-SA 4.0. Text adaptation for offline study with attribution and source link.",
+    "access": "Free",
+    "origins": [
+      "guide-ow13"
+    ],
+    "catalogueID": "guide-ow13",
+    "kind": "Guide",
+    "reviewed": "2026-12-27",
+    "permission": "B"
+  },
+  {
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Serverless_FaaS_Security_Cheat_Sheet.html",
+    "title": "Serverless FaaS Security Cheat Sheet",
+    "rights": "OWASP Cheat Sheet Series Team · CC BY-SA 4.0. Text adaptation for offline study with attribution and source link.",
+    "access": "Free",
+    "origins": [
+      "guide-ow14"
+    ],
+    "catalogueID": "guide-ow14",
+    "kind": "Guide",
+    "reviewed": "2026-12-27",
+    "permission": "B"
+  },
+  {
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html",
+    "title": "Transaction Authorization Cheat Sheet",
+    "rights": "OWASP Cheat Sheet Series Team · CC BY-SA 4.0. Text adaptation for offline study with attribution and source link.",
+    "access": "Free",
+    "origins": [
+      "guide-ow16"
+    ],
+    "catalogueID": "guide-ow16",
+    "kind": "Guide",
+    "reviewed": "2026-12-27",
+    "permission": "B"
+  },
+  {
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/User_Privacy_Protection_Cheat_Sheet.html",
+    "title": "User Privacy Protection Cheat Sheet",
+    "rights": "OWASP Cheat Sheet Series Team · CC BY-SA 4.0. Text adaptation for offline study with attribution and source link.",
+    "access": "Free",
+    "origins": [
+      "guide-ow17"
+    ],
+    "catalogueID": "guide-ow17",
+    "kind": "Guide",
+    "reviewed": "2026-12-27",
+    "permission": "B"
+  },
+  {
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html",
+    "title": "Cryptographic Storage Cheat Sheet",
+    "rights": "OWASP Cheat Sheet Series Team · CC BY-SA 4.0. Text adaptation for offline study with attribution and source link.",
+    "access": "Free",
+    "origins": [
+      "guide-ow19"
+    ],
+    "catalogueID": "guide-ow19",
+    "kind": "Guide",
+    "reviewed": "2026-12-27",
+    "permission": "B"
+  },
+  {
+    "url": "https://huggingface.co/learn/training-agents-course/unit0/introduction",
+    "title": "Training Agents",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "agent-source-0"
+    ],
+    "catalogueID": "agent-source-0",
+    "kind": "Course",
+    "reviewed": "2026-12-29",
+    "permission": "D"
+  },
+  {
+    "url": "https://github.com/umang-algo/agentic-ai-handbook/blob/main/agentic_ai_book.pdf",
+    "title": "The Practitioner’s Guide to Agentic AI",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "agent-source-1"
+    ],
+    "catalogueID": "agent-source-1",
+    "kind": "GitHub",
+    "reviewed": "2026-12-29",
+    "permission": "D"
+  },
+  {
+    "url": "https://github.com/Harrypatria/Agentic-AI-Masterclass-Handbook-Usecases-Convergeni",
+    "title": "Building AI Agents and Retrieval Systems",
+    "rights": "Link only",
+    "access": "Freemium",
+    "origins": [
+      "agent-source-2"
+    ],
+    "catalogueID": "agent-source-2",
+    "kind": "GitHub",
+    "reviewed": "2026-12-29",
+    "permission": "D"
+  },
+  {
+    "url": "https://github.com/f/prompts.chat",
+    "title": "prompts.chat",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "agent-source-3"
+    ],
+    "catalogueID": "agent-source-3",
+    "kind": "GitHub",
+    "reviewed": "2026-12-29",
+    "permission": "D"
+  },
+  {
+    "url": "https://github.com/vasilyevdm/ai-agent-handbook",
+    "title": "AI Agent Engineering Handbook",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "agent-source-4"
+    ],
+    "catalogueID": "agent-source-4",
+    "kind": "GitHub",
+    "reviewed": "2026-12-29",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=iLVyYDbdSmM",
+    "title": "Welcome To The Agents Course! Introduction to the Course and Q&A",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "studio52-0"
+    ],
+    "catalogueID": "studio52-0",
+    "kind": "Video",
+    "reviewed": "2026-12-29",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=5RIOQuHOihY",
+    "title": "What is Ollama? Running Local LLMs Made Simple",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "studio52-1"
+    ],
+    "catalogueID": "studio52-1",
+    "kind": "Video",
+    "reviewed": "2026-12-29",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=4BVTkqbn_tY",
+    "title": "n8n Beginner Course (1/9) - Introduction to Automation",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "studio52-2"
+    ],
+    "catalogueID": "studio52-2",
+    "kind": "Video",
+    "reviewed": "2026-12-29",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=nVImVgKpoOY",
+    "title": "LLM & AI Agent Benchmarks vs Reality: Why AI Applications Break",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "studio52-3"
+    ],
+    "catalogueID": "studio52-3",
+    "kind": "Video",
+    "reviewed": "2026-12-29",
+    "permission": "D"
+  },
+  {
+    "url": "https://docs.ollama.com/api/generate",
+    "title": "Ollama generation API",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "studio52-4"
+    ],
+    "catalogueID": "studio52-4",
+    "kind": "Docs",
+    "reviewed": "2026-12-29",
+    "permission": "D"
+  },
+  {
+    "url": "https://docs.ollama.com/api/usage",
+    "title": "Ollama token usage",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "studio52-5"
+    ],
+    "catalogueID": "studio52-5",
+    "kind": "Docs",
+    "reviewed": "2026-12-29",
+    "permission": "D"
+  },
+  {
+    "url": "https://docs.n8n.io/workflows/export-import/",
+    "title": "Export and import workflows",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "studio52-6"
+    ],
+    "catalogueID": "studio52-6",
+    "kind": "Docs",
+    "reviewed": "2026-12-29",
+    "permission": "D"
+  },
+  {
+    "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.code/",
+    "title": "n8n Code node",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "studio52-7"
+    ],
+    "catalogueID": "studio52-7",
+    "kind": "Docs",
+    "reviewed": "2026-12-29",
+    "permission": "D"
+  },
+  {
+    "url": "https://ollama.com/library/qwen3:0.6b",
+    "title": "Qwen3 0.6B model card",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "studio52-8"
+    ],
+    "catalogueID": "studio52-8",
+    "kind": "Docs",
+    "reviewed": "2026-12-29",
+    "permission": "D"
+  },
+  {
+    "url": "https://ollama.com/library/qwen3:1.7b",
+    "title": "Qwen3 1.7B model card",
+    "rights": "Link only",
+    "access": "Free",
+    "origins": [
+      "studio52-9"
+    ],
+    "catalogueID": "studio52-9",
+    "kind": "Docs",
+    "reviewed": "2026-12-29",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.du.ae/business/digital-platform/digital-trust/cyber-defence-centre",
+    "title": "du · Cyber Defence Centre",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "Career or research"
+    ],
+    "catalogueID": "dir-6aeb592b95400566",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.du.ae/about/media-centre/newsdetail/du-tech-and-rilian-partner-to-advance-sovereign",
+    "title": "du Tech and Rilian · UAE partnership",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "Career or research"
+    ],
+    "catalogueID": "dir-f4eab4c0ad415166",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.eand.com/en/news/13-jan-26-eand-enterprise-and-sergas-team-up.html",
+    "title": "e& enterprise · Sergas collaboration",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "Career or research"
+    ],
+    "catalogueID": "dir-cc226637f1dc32e9",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.helpag.com/careers/",
+    "title": "Help AG · Careers and staff stories",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "Career or research"
+    ],
+    "catalogueID": "dir-3767977a037829cb",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.helpag.com/end-to-end-soc-implementation-for-always-on-security-and-compliance/",
+    "title": "Help AG · UAE healthcare SOC",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "Career or research"
+    ],
+    "catalogueID": "dir-0e143e9c35b5070b",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.helpag.com/idc-mdr-2025/",
+    "title": "Help AG · Managed detection and response",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "Career or research"
+    ],
+    "catalogueID": "dir-c8653e64fa665afa",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://job-boards.greenhouse.io/bybit/jobs/5019167101",
+    "title": "Bybit · Security Operations Engineer, Dubai",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "Career or research"
+    ],
+    "catalogueID": "dir-b8be26122e419ce2",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://jobs.smartrecruiters.com/checkpointsoftwaretechnologies2/744000163158129",
+    "title": "Check Point · Cyber Threat Intelligence Analyst, Dubai",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "Career or research"
+    ],
+    "catalogueID": "dir-c57bc72cbde4fcc6",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://jobs.smartrecruiters.com/IHSTowers/744000161272989-senior-specialist-cloud-application-engineer",
+    "title": "IHS Towers · Senior Specialist, Cloud Application Engineer, Dubai",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "Career or research"
+    ],
+    "catalogueID": "dir-210d8cda3d41f425",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://jobs.smartrecruiters.com/VirtuaAdvancedSolution/744000168458999--senior-devsecops-architect-lead-azure-devops-abu-dhabi",
+    "title": "Virtua Advanced Solution · DevSecOps Architect / Lead, Abu Dhabi",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "Career or research"
+    ],
+    "catalogueID": "dir-3738b88fa1eb1123",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://jobs.smartrecruiters.com/JobsForHumanity/744000141254297",
+    "title": "SOCOPAC via Jobs for Humanity · Incident Response & Compliance Analyst",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "Career or research"
+    ],
+    "catalogueID": "dir-35d16d3d56101283",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.tii.ae/secure-systems",
+    "title": "Technology Innovation Institute · Secure Systems Research Center",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "Career or research"
+    ],
+    "catalogueID": "dir-afb64fb0f9e0e9b7",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/hunts",
+    "title": "Microsoft Learn · Proactive hunting in Sentinel",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "Career or research"
+    ],
+    "catalogueID": "dir-8858bf4024990743",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/create-tasks-playbook",
+    "title": "Microsoft Learn · Sentinel incident tasks",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "Career or research"
+    ],
+    "catalogueID": "dir-c008159add2ff6ac",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.microsoft.com/en-us/security/blog/2025/07/31/modernize-your-identity-defense-with-microsoft-identity-threat-detection-and-response/",
+    "title": "Microsoft Security Blog · Identity threat detection and response",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "Career or research"
+    ],
+    "catalogueID": "dir-0e55dfa5399cdd45",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/",
+    "title": "OWASP · ASI02 Tool misuse and exploitation",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "Career or research"
+    ],
+    "catalogueID": "dir-65bf5cadbf6c2737",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://docs.cloud.google.com/architecture/framework/security/use-ai-securely-and-responsibly",
+    "title": "Google Cloud · Use AI securely and responsibly",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "Career or research"
+    ],
+    "catalogueID": "dir-f49a2226a8285a51",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+    "title": "NIST AI 600-1 · Generative AI profile",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "Career or research"
+    ],
+    "catalogueID": "dir-bfba4cd5131daa71",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://csrc.nist.gov/Pubs/sp/800/218/Final",
+    "title": "NIST SP 800-218 · Secure Software Development Framework v1.1",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "Career or research"
+    ],
+    "catalogueID": "dir-e4260cd112dafcb3",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles",
+    "title": "GitHub Docs · Workflow dependency lockfiles",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "Career or research"
+    ],
+    "catalogueID": "dir-76811b880217b4a5",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.nist.gov/news-events/news/2024/08/announcing-approval-three-federal-information-processing-standards-fips",
+    "title": "NIST · Post-quantum standards approval",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "Career or research"
+    ],
+    "catalogueID": "dir-ba98d7571fd7c88c",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.nist.gov/itl/applied-cybersecurity/nice/nice-framework-resource-center/occupations-jobs-and-work-roles",
+    "title": "NIST NICE · Occupations, jobs and work roles",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "Career or research"
+    ],
+    "catalogueID": "dir-446ce89697d082e7",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.sans.org/newsletters/ouch/start-career-cybersecurity",
+    "title": "Tara N. Lewis · SANS career guide",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "Career or research"
+    ],
+    "catalogueID": "dir-d46c1f73bb645be8",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.linkedin.com/posts/taimurijlal_breaking-into-cybersecurity-with-no-experience-activity-7310571336232263680-yxq-",
+    "title": "Taimur Ijlal · Getting started, LinkedIn",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "Career or research"
+    ],
+    "catalogueID": "dir-667e57a711dc0907",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.linkedin.com/posts/mikedavis4cybersecure_a-practical-path-into-cybersecurity-portfolio-activity-7486238771131228160-FWQr",
+    "title": "Mike Davis · Portfolio evidence, LinkedIn",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "Career or research"
+    ],
+    "catalogueID": "dir-86b5c02e88fd8edc",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/credentials/certifications/security-compliance-and-identity-fundamentals/",
+    "title": "Microsoft SC-900",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "Career or research"
+    ],
+    "catalogueID": "dir-cae55a59164d51ab",
+    "kind": "Certification",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/credentials/certifications/security-operations-analyst/",
+    "title": "Microsoft SC-200",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "Career or research"
+    ],
+    "catalogueID": "dir-389c80949b2c9a12",
+    "kind": "Certification",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.giac.org/certifications/certified-web-application-defender-gweb",
+    "title": "GIAC GWEB",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "Career or research"
+    ],
+    "catalogueID": "dir-49bafbfbebbf78fd",
+    "kind": "Certification",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://aws.amazon.com/certification/certified-security-specialty/",
+    "title": "AWS Certified Security – Specialty",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "Career or research"
+    ],
+    "catalogueID": "dir-0bcf1858a4935759",
+    "kind": "Certification",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.isc2.org/Certifications/CSSLP/CSSLP-Experience-Requirements",
+    "title": "ISC2 CSSLP",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "Career or research"
+    ],
+    "catalogueID": "dir-4660a5cc3e64f937",
+    "kind": "Certification",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://academy.hackthebox.com/preview/certifications/htb-certified-defensive-security-analyst/",
+    "title": "HTB Certified Defensive Security Analyst (CDSA)",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "Career or research"
+    ],
+    "catalogueID": "dir-d43f82c0e4389b16",
+    "kind": "Certification",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://aclanthology.org/2024.findings-acl.624/",
+    "title": "InjecAgent: Benchmarking Indirect Prompt Injections in Tool-Integrated Large Language Model Agents",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "Career or research"
+    ],
+    "catalogueID": "dir-2c8be892fad6dc31",
+    "kind": "Research",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.usenix.org/conference/soups2023/presentation/kersten",
+    "title": "'Give Me Structure': Synthesis and Evaluation of a (Network) Threat Analysis Process Supporting Tier 1 Investigations in a Security Operation Center",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "Career or research"
+    ],
+    "catalogueID": "dir-51af107b968db02c",
+    "kind": "Research",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.usenix.org/conference/usenixsecurity22/presentation/alahmadi",
+    "title": "99% False Positives: A Qualitative Study of SOC Analysts' Perspectives on Security Alarms",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "Career or research"
+    ],
+    "catalogueID": "dir-832b9208587a6eab",
+    "kind": "Research",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.usenix.org/conference/nsdi25/presentation/mani",
+    "title": "Securing Public Cloud Networks with Efficient Role-based Micro-Segmentation",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "Career or research"
+    ],
+    "catalogueID": "dir-f7fb688ec687a1d4",
+    "kind": "Research",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.usenix.org/conference/nsdi12/technical-sessions/presentation/kazemian",
+    "title": "Header Space Analysis: Static Checking for Networks",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "Career or research"
+    ],
+    "catalogueID": "dir-de18f827b5e44e7c",
+    "kind": "Research",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.usenix.org/conference/atc20/presentation/yang",
+    "title": "A Deep Dive into DNS Query Failures",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "Career or research"
+    ],
+    "catalogueID": "dir-c283597b2be3aa4e",
+    "kind": "Research",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.usenix.org/conference/usenixsecurity21/presentation/yang-limin",
+    "title": "CADE: Detecting and Explaining Concept Drift Samples for Security Applications",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "Career or research"
+    ],
+    "catalogueID": "dir-cd4870ed2e81e3ef",
+    "kind": "Research",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.usenix.org/conference/osdi-04/codns-improving-dns-performance-and-reliability-cooperative-lookups",
+    "title": "CoDNS: Improving DNS Performance and Reliability via Cooperative Lookups",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "Career or research"
+    ],
+    "catalogueID": "dir-30a3de7d09e16bb1",
+    "kind": "Research",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://cwe.mitre.org/data/definitions/732.html",
+    "title": "The report that changed hands",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "unix",
+      "cloud"
+    ],
+    "catalogueID": "dir-54df5dc5df7a1ab5",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://attack.mitre.org/techniques/T1222/002/",
+    "title": "The report that changed hands",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "unix"
+    ],
+    "catalogueID": "dir-3dde306d4395d25d",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://attack.mitre.org/techniques/T1078/",
+    "title": "Two records, one sign-in?",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "windows",
+      "hunt"
+    ],
+    "catalogueID": "dir-5e7db885bccd8d09",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://cwe.mitre.org/data/definitions/862.html",
+    "title": "A hidden button and a visible invoice",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "web"
+    ],
+    "catalogueID": "dir-0e51b4161e706889",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://cwe.mitre.org/data/definitions/863.html",
+    "title": "Two tenants, one policy",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "api",
+      "scope"
+    ],
+    "catalogueID": "dir-d1ac1bc565a4b041",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://attack.mitre.org/techniques/T1550/004/",
+    "title": "Logout without a receipt",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "session"
+    ],
+    "catalogueID": "dir-cc93e25d6615ea12",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://cwe.mitre.org/data/definitions/841.html",
+    "title": "The ticket that opened twice",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "retry"
+    ],
+    "catalogueID": "dir-8d38c24490925d8d",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://cwe.mitre.org/data/definitions/1427.html",
+    "title": "The instruction hidden in a ticket",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "agent"
+    ],
+    "catalogueID": "dir-ae4a93636b46056f",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://cwe.mitre.org/data/definitions/193.html",
+    "title": "The label with no room left",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "buffer"
+    ],
+    "catalogueID": "dir-53f47a8a04ce887a",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://cwe.mitre.org/data/definitions/704.html",
+    "title": "Two readings of one register",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "binary"
+    ],
+    "catalogueID": "dir-21fa889aa5e0e3a0",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://attack.mitre.org/techniques/T1530/",
+    "title": "The archive nobody owned",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "cloud"
+    ],
+    "catalogueID": "dir-b6788bbea0a464c2",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://attack.mitre.org/techniques/T1098/",
+    "title": "The green coverage tile",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "purple"
+    ],
+    "catalogueID": "dir-600f6d49750daa1c",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.rfc-editor.org/rfc/rfc9293.html",
+    "title": "RFC 9293",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "TCP/IP and ports"
+    ],
+    "catalogueID": "dir-cf23f6ee70bf6cfb",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.rfc-editor.org/rfc/rfc4632.html",
+    "title": "RFC 4632",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "Subnetting and routing"
+    ],
+    "catalogueID": "dir-c6210b0cf68d98d2",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.rfc-editor.org/rfc/rfc4033.html",
+    "title": "RFC 4033",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "DNS reliability and privacy"
+    ],
+    "catalogueID": "dir-c808154cca2b42af",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.rfc-editor.org/rfc/rfc8484.html",
+    "title": "RFC 8484",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "DNS reliability and privacy"
+    ],
+    "catalogueID": "dir-1a4724ee177c1cbc",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=S4s3vgm4h84",
+    "title": "An overview of DNS · YouTube",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "DNS reliability and privacy"
+    ],
+    "catalogueID": "dir-7d294f6b5d942656",
+    "kind": "Video",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.rfc-editor.org/rfc/rfc8446.html",
+    "title": "RFC 8446",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "TLS and service identity"
+    ],
+    "catalogueID": "dir-e28608fb71a795c2",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.rfc-editor.org/rfc/rfc9525.html",
+    "title": "RFC 9525",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "TLS and service identity"
+    ],
+    "catalogueID": "dir-31be6d0f00780e71",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf",
+    "title": "NIST firewall policy",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "Firewalls and segmentation"
+    ],
+    "catalogueID": "dir-faeb3e87cd296e02",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=DsOzQLX5cg4",
+    "title": "Segmentation enforcement · YouTube",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "Firewalls and segmentation"
+    ],
+    "catalogueID": "dir-ee741795e1449526",
+    "kind": "Video",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=ORRcLSS9_Ps",
+    "title": "Security rules · YouTube",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "Firewalls and segmentation"
+    ],
+    "catalogueID": "dir-72ff73e4887973d3",
+    "kind": "Video",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.rfc-editor.org/rfc/rfc3580.html",
+    "title": "RFC 3580",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "Wireless and network access control"
+    ],
+    "catalogueID": "dir-b3417bfe56c4e815",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-153.pdf",
+    "title": "NIST wireless LAN security",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "Wireless and network access control"
+    ],
+    "catalogueID": "dir-9b86803c12875431",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-77r1.pdf",
+    "title": "NIST IPsec VPNs",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "VPNs and zero trust"
+    ],
+    "catalogueID": "dir-6e339e724354f362",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.rfc-editor.org/rfc/rfc7208.html",
+    "title": "RFC 7208",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "Email authentication"
+    ],
+    "catalogueID": "dir-ea6ac206b0343b31",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.rfc-editor.org/rfc/rfc6376.html",
+    "title": "RFC 6376",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "Email authentication"
+    ],
+    "catalogueID": "dir-13ee1bc66dfc54ea",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.rfc-editor.org/rfc/rfc9989.html",
+    "title": "RFC 9989",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "Email authentication"
+    ],
+    "catalogueID": "dir-5da292ff1b92266f",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html",
+    "title": "Wireshark display filters",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "Monitoring and detection"
+    ],
+    "catalogueID": "dir-7d23166e5c3d2d16",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://huggingface.co/settings/tokens",
+    "title": "Hugging Face · personal token settings",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "app"
+    ],
+    "catalogueID": "dir-f9cf6b2eea207a8d",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://huggingface.co/docs/inference-providers/en/pricing",
+    "title": "Hugging Face · inference pricing",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "app"
+    ],
+    "catalogueID": "dir-235edc642112e1ee",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://arxiv.org/search/cs?searchtype=all&query=security",
+    "title": "arXiv · security research search",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "app"
+    ],
+    "catalogueID": "dir-cf64dea6eee0db31",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://scholar.google.com/scholar?q=",
+    "title": "Google Scholar · literature search",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "app"
+    ],
+    "catalogueID": "dir-07d52615a500bb70",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.08243",
+    "title": "arXiv · triage preprint 2612.08243",
+    "rights": "Link only",
+    "access": "Unknown",
+    "origins": [
+      "app"
+    ],
+    "catalogueID": "dir-ef62ab27b9aa0ffb",
+    "kind": "Reference",
+    "reviewed": "",
+    "permission": "D"
+  },
+  {
+    "url": "https://missing.csail.mit.edu/",
+    "title": "The Missing Semester",
+    "rights": "Link only",
+    "access": "Free reading",
+    "origins": [
+      "Publisher review"
+    ],
+    "catalogueID": "dir-498cbe52123d03ab",
+    "kind": "University",
+    "reviewed": "2026-12-30",
+    "permission": "D"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-900",
+    "title": "SC-900 study guide",
+    "rights": "Link only",
+    "access": "Free reading",
+    "origins": [
+      "Publisher review"
+    ],
+    "catalogueID": "dir-1344f38ccc1e970b",
+    "kind": "Certification",
+    "reviewed": "2026-12-30",
+    "permission": "D"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200",
+    "title": "SC-200 study guide",
+    "rights": "Link only",
+    "access": "Free reading",
+    "origins": [
+      "Publisher review"
+    ],
+    "catalogueID": "dir-9ff479e73fc11f26",
+    "kind": "Certification",
+    "reviewed": "2026-12-30",
+    "permission": "D"
+  },
+  {
+    "url": "https://github.com/microsoft/generative-ai-for-beginners",
+    "title": "Generative AI for Beginners",
+    "rights": "Link only",
+    "access": "Public repository",
+    "origins": [
+      "Publisher review"
+    ],
+    "catalogueID": "dir-62d632eaf0dada2e",
+    "kind": "GitHub",
+    "reviewed": "2026-12-30",
+    "permission": "D"
+  },
+  {
+    "url": "https://github.com/ossf/secure-sw-dev-fundamentals",
+    "title": "Secure Software Development Fundamentals",
+    "rights": "Link only",
+    "access": "Public repository",
+    "origins": [
+      "Publisher review"
+    ],
+    "catalogueID": "dir-dc9acf0ffd6d5ef7",
+    "kind": "GitHub",
+    "reviewed": "2026-12-30",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.usenix.org/conference/usenixsecurity25/technical-sessions",
+    "title": "USENIX Security 2025 technical sessions",
+    "rights": "Link only",
+    "access": "Free reading",
+    "origins": [
+      "Publisher review"
+    ],
+    "catalogueID": "dir-adbdf22de0dc9b84",
+    "kind": "Research",
+    "reviewed": "2026-12-30",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.open.edu/openlearn/science-maths-technology/introduction-cyber-security-stay-safe-online/content-section-overview",
+    "title": "Introduction to cyber security · stay safe online",
+    "rights": "Link only",
+    "access": "Free reading",
+    "origins": [
+      "Publisher review"
+    ],
+    "catalogueID": "dir-211cb3c90d8033d3",
+    "kind": "University",
+    "reviewed": "2026-12-30",
+    "permission": "D"
+  },
+  {
+    "url": "https://github.com/OWASP/CheatSheetSeries",
+    "title": "Cheat Sheet Series repository",
+    "rights": "Link only",
+    "access": "Public repository",
+    "origins": [
+      "Publisher review"
+    ],
+    "catalogueID": "dir-1c1bc48ebda99b01",
+    "kind": "GitHub",
+    "reviewed": "2026-12-30",
+    "permission": "D"
+  },
+  {
+    "url": "https://github.com/OWASP/ASVS",
+    "title": "Application Security Verification Standard repository",
+    "rights": "Link only",
+    "access": "Public repository",
+    "origins": [
+      "Publisher review"
+    ],
+    "catalogueID": "dir-779061d6e6c905c9",
+    "kind": "GitHub",
+    "reviewed": "2026-12-30",
+    "permission": "D"
+  },
+  {
+    "url": "https://github.com/GoogleCloudPlatform/cloud-foundation-fabric",
+    "title": "Cloud Foundation Fabric",
+    "rights": "Link only",
+    "access": "Public repository",
+    "origins": [
+      "Publisher review"
+    ],
+    "catalogueID": "dir-de571fc163c645d0",
+    "kind": "GitHub",
+    "reviewed": "2026-12-30",
+    "permission": "D"
+  },
+  {
+    "url": "https://www.cyber.gov.au/learn-basics",
+    "title": "Stay secure online",
+    "rights": "Link only",
+    "access": "Free reading",
+    "origins": [
+      "Publisher review"
+    ],
+    "catalogueID": "dir-1010f59b209b060a",
+    "kind": "Reference",
+    "reviewed": "2026-12-30",
+    "permission": "D"
+  },
+  {
+    "url": "https://learn.microsoft.com/en-us/training/paths/describe-concepts-of-security-compliance-identity/",
+    "title": "Identity and compliance foundations",
+    "rights": "Link only",
+    "access": "Free reading",
+    "origins": [
+      "Publisher review"
+    ],
+    "catalogueID": "dir-0eea8bc1e2cb7768",
+    "kind": "Course",
+    "reviewed": "2026-12-30",
+    "permission": "D"
+  },
+  {
+    "url": "https://docs.github.com/en/code-security/getting-started/github-security-features",
+    "title": "GitHub security features",
+    "rights": "Link only",
+    "access": "Free reading",
+    "origins": [
+      "Publisher review"
+    ],
+    "catalogueID": "dir-8583a5629a2fbf74",
+    "kind": "Reference",
+    "reviewed": "2026-12-30",
+    "permission": "D"
+  }
+]

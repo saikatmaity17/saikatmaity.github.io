@@ -1,0 +1,3038 @@
+[
+  {
+    "id": "linux-security-health-check",
+    "title": "Linux security health check",
+    "track": "Foundations",
+    "days": 1,
+    "problem": "An administrator cannot explain a workstation’s basic security posture.",
+    "goal": "Produce a read-only status report for your Mint VM.",
+    "skills": [
+      "Linux permissions",
+      "shell"
+    ],
+    "stack": [
+      "Bash",
+      "ShellCheck"
+    ],
+    "flow": [
+      "VM settings",
+      "status checks",
+      "redacted report"
+    ],
+    "steps": [
+      "Record OS release and update timestamps",
+      "Read the mode of a dummy private file and compare with 0600",
+      "Report pass, review or unknown without changing anything"
+    ],
+    "lab": "A disposable local VM using only dummy accounts and copied fixtures.",
+    "tests": [
+      "A 0644 fixture triggers review",
+      "A missing file returns unknown"
+    ],
+    "deliver": "Script, expected results and anonymised output",
+    "cv": "Built “Linux security health check” using Bash, ShellCheck. Verified [N] lab cases and documented [measured result].",
+    "post": "An administrator cannot explain a workstation’s basic security posture. Show one step from the project. Read the mode of a dummy private file and compare with 0600. Share the evidence for “A 0644 fixture triggers review” and explain one limitation.",
+    "interview": "How did you validate the status checks stage? What would you investigate if the test “A missing file returns unknown” failed?",
+    "extend": "Add a baseline comparison across snapshots.",
+    "resources": [
+      "linux",
+      "shell",
+      "lum"
+    ],
+    "prereqs": [
+      0
+    ]
+  },
+  {
+    "id": "subnet-overlap-planner",
+    "title": "Subnet overlap planner",
+    "track": "Foundations",
+    "days": 1,
+    "problem": "New lab address ranges can conflict with existing ones.",
+    "goal": "Validate a proposed network allocation offline.",
+    "skills": [
+      "CIDR",
+      "loops"
+    ],
+    "stack": [
+      "Python",
+      "ipaddress"
+    ],
+    "flow": [
+      "CIDR list",
+      "overlap check",
+      "conflict table"
+    ],
+    "steps": [
+      "Parse each network strictly",
+      "Compare pairs within each IP version",
+      "Explain nesting and reject bad rows"
+    ],
+    "lab": "A disposable local VM using only dummy accounts and copied fixtures.",
+    "tests": [
+      "Adjacent /25s do not overlap",
+      "A nested /26 conflicts"
+    ],
+    "deliver": "CLI and sample allocations",
+    "cv": "Built “Subnet overlap planner” using Python, ipaddress. Verified [N] lab cases and documented [measured result].",
+    "post": "New lab address ranges can conflict with existing ones. Show one step from the project. Compare pairs within each IP version. Share the evidence for “Adjacent /25s do not overlap” and explain one limitation.",
+    "interview": "How did you validate the overlap check stage? What would you investigate if the test “A nested /26 conflicts” failed?",
+    "extend": "Draw a prefix tree.",
+    "resources": [
+      "neso",
+      "net",
+      "python"
+    ],
+    "prereqs": [
+      2,
+      40
+    ]
+  },
+  {
+    "id": "git-release-review",
+    "title": "Git release review",
+    "track": "Foundations",
+    "days": 7,
+    "problem": "A developer can accidentally include private configuration in a release.",
+    "goal": "Make a reusable review routine for a toy repository.",
+    "skills": [
+      "Git staging",
+      "glob patterns"
+    ],
+    "stack": [
+      "Git",
+      "Bash"
+    ],
+    "flow": [
+      "staged names",
+      "path policy",
+      "review sheet"
+    ],
+    "steps": [
+      "Create dummy private and public config files",
+      "Define allowed example files",
+      "Review staged paths and explain already tracked files"
+    ],
+    "lab": "A disposable local VM using only dummy accounts and copied fixtures.",
+    "tests": [
+      "A staged dummy .env is flagged",
+      "A tracked ignored file stays visible"
+    ],
+    "deliver": "Example repository and release checklist",
+    "cv": "Built “Git release review” using Git, Bash. Verified [N] lab cases and documented [measured result].",
+    "post": "A developer can accidentally include private configuration in a release. Show one step from the project. Define allowed example files. Share the evidence for “A staged dummy .env is flagged” and explain one limitation.",
+    "interview": "How did you validate the path policy stage? What would you investigate if the test “A tracked ignored file stays visible” failed?",
+    "extend": "Add a local pre-commit warning.",
+    "resources": [
+      "git",
+      "github",
+      "shell"
+    ],
+    "prereqs": [
+      4
+    ]
+  },
+  {
+    "id": "windows-logon-journal",
+    "title": "Windows logon journal",
+    "track": "Foundations",
+    "days": 7,
+    "problem": "Raw event XML is hard to explain to a help desk.",
+    "goal": "Summarise synthetic Windows event 4624 sessions by type.",
+    "skills": [
+      "XML",
+      "PowerShell objects"
+    ],
+    "stack": [
+      "PowerShell",
+      "Pester"
+    ],
+    "flow": [
+      "event XML",
+      "field mapping",
+      "session CSV"
+    ],
+    "steps": [
+      "Read named fields from sample XML",
+      "Group by logon type and UTC date",
+      "Pseudonymise user labels before export"
+    ],
+    "lab": "A disposable local VM using only dummy accounts and copied fixtures.",
+    "tests": [
+      "Reordered elements still map",
+      "Missing logon type stays unknown"
+    ],
+    "deliver": "Parser, event glossary and sample CSV",
+    "cv": "Built “Windows logon journal” using PowerShell, Pester. Verified [N] lab cases and documented [measured result].",
+    "post": "Raw event XML is hard to explain to a help desk. Show one step from the project. Group by logon type and UTC date. Share the evidence for “Reordered elements still map” and explain one limitation.",
+    "interview": "How did you validate the field mapping stage? What would you investigate if the test “Missing logon type stays unknown” failed?",
+    "extend": "Compare interactive and service sessions.",
+    "resources": [
+      "powershell",
+      "xdr",
+      "wsl"
+    ],
+    "prereqs": [
+      1
+    ]
+  },
+  {
+    "id": "dns-change-diary",
+    "title": "DNS change diary",
+    "track": "Foundations",
+    "days": 7,
+    "problem": "A service change can leave stale DNS answers in a client cache.",
+    "goal": "Simulate cache expiry for a planned address change.",
+    "skills": [
+      "DNS records",
+      "time arithmetic"
+    ],
+    "stack": [
+      "Python",
+      "SQLite"
+    ],
+    "flow": [
+      "zone snapshots",
+      "cache simulator",
+      "timeline"
+    ],
+    "steps": [
+      "Invent two example.org zone snapshots",
+      "Replay queries against a TTL clock",
+      "Mark the earliest refresh under the model"
+    ],
+    "lab": "A disposable local VM using only dummy accounts and copied fixtures.",
+    "tests": [
+      "Before expiry old data remains",
+      "At expiry a new query uses the new value"
+    ],
+    "deliver": "Timeline and assumptions sheet",
+    "cv": "Built “DNS change diary” using Python, SQLite. Verified [N] lab cases and documented [measured result].",
+    "post": "A service change can leave stale DNS answers in a client cache. Show one step from the project. Replay queries against a TTL clock. Share the evidence for “Before expiry old data remains” and explain one limitation.",
+    "interview": "How did you validate the cache simulator stage? What would you investigate if the test “At expiry a new query uses the new value” failed?",
+    "extend": "Model negative caching separately.",
+    "resources": [
+      "dns",
+      "python",
+      "json"
+    ],
+    "prereqs": [
+      2
+    ]
+  },
+  {
+    "id": "certificate-renewal-calendar",
+    "title": "Certificate renewal calendar",
+    "track": "Foundations",
+    "days": 14,
+    "problem": "Missed renewals interrupt internal services.",
+    "goal": "Schedule reviews from exported public certificate metadata.",
+    "skills": [
+      "TLS",
+      "UTC dates"
+    ],
+    "stack": [
+      "Python",
+      "SQLite"
+    ],
+    "flow": [
+      "expiry CSV",
+      "deadline rules",
+      "owner queue"
+    ],
+    "steps": [
+      "Model expiry, owner and environment",
+      "Set warning windows by criticality",
+      "Group reminders by owner and date"
+    ],
+    "lab": "A disposable local VM using only dummy accounts and copied fixtures.",
+    "tests": [
+      "Expired certificates sort first",
+      "Day 30 matches the stated boundary"
+    ],
+    "deliver": "Reminder queue and time-boundary tests",
+    "cv": "Built “Certificate renewal calendar” using Python, SQLite. Verified [N] lab cases and documented [measured result].",
+    "post": "Missed renewals interrupt internal services. Show one step from the project. Set warning windows by criticality. Share the evidence for “Expired certificates sort first” and explain one limitation.",
+    "interview": "How did you validate the deadline rules stage? What would you investigate if the test “Day 30 matches the stated boundary” failed?",
+    "extend": "Add calendar export without private keys.",
+    "resources": [
+      "tls",
+      "python",
+      "http"
+    ],
+    "prereqs": [
+      3
+    ]
+  },
+  {
+    "id": "container-backup-drill",
+    "title": "Container backup drill",
+    "track": "Foundations",
+    "days": 14,
+    "problem": "A successful backup log may hide an unusable restore.",
+    "goal": "Verify a local database restore in a fresh container.",
+    "skills": [
+      "Volumes",
+      "SQL"
+    ],
+    "stack": [
+      "Docker",
+      "SQLite"
+    ],
+    "flow": [
+      "dummy orders",
+      "backup copy",
+      "fresh volume",
+      "verification"
+    ],
+    "steps": [
+      "Seed deterministic orders",
+      "Back up a consistent SQLite snapshot",
+      "Restore into an empty volume and compare row counts and totals"
+    ],
+    "lab": "A disposable local VM using only dummy accounts and copied fixtures.",
+    "tests": [
+      "A missing order fails verification",
+      "Rerunning starts cleanly"
+    ],
+    "deliver": "Restore guide and timing table",
+    "cv": "Built “Container backup drill” using Docker, SQLite. Verified [N] lab cases and documented [measured result].",
+    "post": "A successful backup log may hide an unusable restore. Show one step from the project. Back up a consistent SQLite snapshot. Share the evidence for “A missing order fails verification” and explain one limitation.",
+    "interview": "How did you validate the backup copy stage? What would you investigate if the test “Rerunning starts cleanly” failed?",
+    "extend": "Measure recovery time as volume grows.",
+    "resources": [
+      "docker",
+      "shell",
+      "sql"
+    ],
+    "prereqs": [
+      5
+    ]
+  },
+  {
+    "id": "branch-network-simulator",
+    "title": "Branch network simulator",
+    "track": "Foundations",
+    "days": 30,
+    "problem": "A telecom team needs to reason about dependencies before changing a branch link.",
+    "goal": "Model DNS, VPN, TLS and application dependencies without sending packets.",
+    "skills": [
+      "TCP/IP",
+      "graphs",
+      "testing"
+    ],
+    "stack": [
+      "Python",
+      "Graphviz"
+    ],
+    "flow": [
+      "service map",
+      "dependency traversal",
+      "impact report"
+    ],
+    "steps": [
+      "Define two sites and shared services",
+      "Simulate removing each dependency in memory",
+      "Compare single and redundant paths",
+      "Document limits of the model"
+    ],
+    "lab": "A disposable local VM using only dummy accounts and copied fixtures.",
+    "tests": [
+      "A broken sole resolver affects its clients",
+      "A second valid path preserves reachability"
+    ],
+    "deliver": "Topology, failure matrix and change memo",
+    "cv": "Built “Branch network simulator” using Python, Graphviz. Verified [N] lab cases and documented [measured result].",
+    "post": "A telecom team needs to reason about dependencies before changing a branch link. Show one step from the project. Simulate removing each dependency in memory. Share the evidence for “A broken sole resolver affects its clients” and explain one limitation.",
+    "interview": "How did you validate the dependency traversal stage? What would you investigate if the test “A second valid path preserves reachability” failed?",
+    "extend": "Introduce latency budgets.",
+    "resources": [
+      "net",
+      "dns",
+      "cisco"
+    ],
+    "prereqs": [
+      40
+    ]
+  },
+  {
+    "id": "reproducible-workstation-lab",
+    "title": "Reproducible workstation lab",
+    "track": "Foundations",
+    "days": 45,
+    "problem": "New analysts get inconsistent lab results across machines.",
+    "goal": "Build a portable learning environment with a repeatable acceptance suite.",
+    "skills": [
+      "OS architecture",
+      "virtualisation",
+      "Git"
+    ],
+    "stack": [
+      "WSL2",
+      "Docker",
+      "Python"
+    ],
+    "flow": [
+      "version manifest",
+      "isolated workspace",
+      "acceptance tests",
+      "handover"
+    ],
+    "steps": [
+      "Define Windows and Linux prerequisites",
+      "Package a local CSV and SQL lesson",
+      "Check paths, versions and output determinism",
+      "Rebuild from a clean snapshot"
+    ],
+    "lab": "A disposable local VM using only dummy accounts and copied fixtures.",
+    "tests": [
+      "Equivalent fixtures produce identical totals",
+      "A missing dependency gives a useful error"
+    ],
+    "deliver": "Setup guide, compatibility matrix and recorded dry run",
+    "cv": "Built “Reproducible workstation lab” using WSL2, Docker, Python. Verified [N] lab cases and documented [measured result].",
+    "post": "New analysts get inconsistent lab results across machines. Show one step from the project. Package a local CSV and SQL lesson. Share the evidence for “Equivalent fixtures produce identical totals” and explain one limitation.",
+    "interview": "How did you validate the isolated workspace stage? What would you investigate if the test “A missing dependency gives a useful error” failed?",
+    "extend": "Add a resource-constrained profile.",
+    "resources": [
+      "wsl",
+      "git",
+      "docker"
+    ],
+    "prereqs": [
+      5
+    ]
+  },
+  {
+    "id": "soc-shift-handover",
+    "title": "SOC shift handover",
+    "track": "Cyber Defence",
+    "days": 1,
+    "problem": "An unresolved alert can lose its owner between shifts.",
+    "goal": "Turn six fictional alerts into a concise handoff.",
+    "skills": [
+      "Triage",
+      "prioritisation"
+    ],
+    "stack": [
+      "Markdown",
+      "CSV"
+    ],
+    "flow": [
+      "alert cards",
+      "priority sort",
+      "handover"
+    ],
+    "steps": [
+      "Assign business impact and confidence",
+      "Separate observations from hypotheses",
+      "Name the next owner and review time"
+    ],
+    "lab": "Local analysis of synthetic events only. No live feeds or samples.",
+    "tests": [
+      "Open cases have owners",
+      "Unverified causes stay labelled"
+    ],
+    "deliver": "Shift note and escalation rubric",
+    "cv": "Built “SOC shift handover” using Markdown, CSV. Verified [N] lab cases and documented [measured result].",
+    "post": "An unresolved alert can lose its owner between shifts. Show one step from the project. Separate observations from hypotheses. Share the evidence for “Open cases have owners” and explain one limitation.",
+    "interview": "How did you validate the priority sort stage? What would you investigate if the test “Unverified causes stay labelled” failed?",
+    "extend": "Measure time to find the next action.",
+    "resources": [
+      "ir",
+      "sanssoc",
+      "sentinel"
+    ],
+    "prereqs": [
+      6
+    ]
+  },
+  {
+    "id": "evidence-timeline",
+    "title": "Evidence timeline",
+    "track": "Cyber Defence",
+    "days": 1,
+    "problem": "Clock offsets can invert apparent incident order.",
+    "goal": "Align three fictional data sources on a UTC timeline.",
+    "skills": [
+      "Time zones",
+      "sorting"
+    ],
+    "stack": [
+      "Python",
+      "datetime"
+    ],
+    "flow": [
+      "raw events",
+      "UTC conversion",
+      "event sequence"
+    ],
+    "steps": [
+      "Keep original timestamps",
+      "Convert offset-aware records",
+      "Group ties and flag unknown zones"
+    ],
+    "lab": "Local analysis of synthetic events only. No live feeds or samples.",
+    "tests": [
+      "Equivalent times tie",
+      "A missing zone is flagged"
+    ],
+    "deliver": "Timeline CSV and clock assumptions",
+    "cv": "Built “Evidence timeline” using Python, datetime. Verified [N] lab cases and documented [measured result].",
+    "post": "Clock offsets can invert apparent incident order. Show one step from the project. Convert offset-aware records. Share the evidence for “Equivalent times tie” and explain one limitation.",
+    "interview": "How did you validate the UTC conversion stage? What would you investigate if the test “A missing zone is flagged” failed?",
+    "extend": "Add clock uncertainty bands.",
+    "resources": [
+      "ir",
+      "wireshark",
+      "cyber"
+    ],
+    "prereqs": [
+      11
+    ]
+  },
+  {
+    "id": "detection-regression-pack",
+    "title": "Detection regression pack",
+    "track": "Cyber Defence",
+    "days": 7,
+    "problem": "Small rule changes can flood a SOC queue.",
+    "goal": "Check a Sigma rule for unexpected role grants against labelled examples.",
+    "skills": [
+      "YAML",
+      "identity logs"
+    ],
+    "stack": [
+      "Sigma",
+      "Python"
+    ],
+    "flow": [
+      "role events",
+      "selection logic",
+      "confusion matrix"
+    ],
+    "steps": [
+      "Specify required fields",
+      "Write an equality-based selection and mirror it in a fixture test",
+      "Count false alerts and missed grants"
+    ],
+    "lab": "Local analysis of synthetic events only. No live feeds or samples.",
+    "tests": [
+      "Approved routine grants are separated",
+      "A missing actor is reported"
+    ],
+    "deliver": "Rule, fixture runner and field mapping",
+    "cv": "Built “Detection regression pack” using Sigma, Python. Verified [N] lab cases and documented [measured result].",
+    "post": "Small rule changes can flood a SOC queue. Show one step from the project. Write an equality-based selection and mirror it in a fixture test. Share the evidence for “Approved routine grants are separated” and explain one limitation.",
+    "interview": "How did you validate the selection logic stage? What would you investigate if the test “A missing actor is reported” failed?",
+    "extend": "Validate parity in a lab SIEM.",
+    "resources": [
+      "sigma",
+      "kql",
+      "sentinel"
+    ],
+    "prereqs": [
+      10
+    ]
+  },
+  {
+    "id": "network-flow-baseline",
+    "title": "Network flow baseline",
+    "track": "Cyber Defence",
+    "days": 7,
+    "problem": "Large backup jobs can resemble suspicious volume changes.",
+    "goal": "Build a per-service volume baseline from fictional flow summaries.",
+    "skills": [
+      "Network flows",
+      "medians"
+    ],
+    "stack": [
+      "Python",
+      "pandas"
+    ],
+    "flow": [
+      "flow CSV",
+      "hourly baseline",
+      "review plot"
+    ],
+    "steps": [
+      "Generate seven days with a backup window",
+      "Estimate per-hour medians",
+      "Compare an unseen day and annotate exceptions"
+    ],
+    "lab": "Local analysis of synthetic events only. No live feeds or samples.",
+    "tests": [
+      "Known backups stay within bounds",
+      "Unexpected spikes appear for review"
+    ],
+    "deliver": "Baseline plot and threshold rationale",
+    "cv": "Built “Network flow baseline” using Python, pandas. Verified [N] lab cases and documented [measured result].",
+    "post": "Large backup jobs can resemble suspicious volume changes. Show one step from the project. Estimate per-hour medians. Share the evidence for “Known backups stay within bounds” and explain one limitation.",
+    "interview": "How did you validate the hourly baseline stage? What would you investigate if the test “Unexpected spikes appear for review” failed?",
+    "extend": "Study holiday traffic separately.",
+    "resources": [
+      "wireshark",
+      "net",
+      "python"
+    ],
+    "prereqs": [
+      8
+    ]
+  },
+  {
+    "id": "yara-fixture-library",
+    "title": "YARA fixture library",
+    "track": "Cyber Defence",
+    "days": 7,
+    "problem": "Analysts need repeatable rule checks without handling malware.",
+    "goal": "Classify harmless training documents by explicit markers.",
+    "skills": [
+      "Pattern matching",
+      "file types"
+    ],
+    "stack": [
+      "YARA",
+      "Python"
+    ],
+    "flow": [
+      "toy documents",
+      "marker rules",
+      "match ledger"
+    ],
+    "steps": [
+      "Invent two labelled document families",
+      "Require a family tag and version marker",
+      "Record positive and negative matches"
+    ],
+    "lab": "Local analysis of synthetic events only. No live feeds or samples.",
+    "tests": [
+      "One marker alone is insufficient",
+      "A labelled file matches once"
+    ],
+    "deliver": "Rules, benign corpus and coverage table",
+    "cv": "Built “YARA fixture library” using YARA, Python. Verified [N] lab cases and documented [measured result].",
+    "post": "Analysts need repeatable rule checks without handling malware. Show one step from the project. Require a family tag and version marker. Share the evidence for “One marker alone is insufficient” and explain one limitation.",
+    "interview": "How did you validate the marker rules stage? What would you investigate if the test “A labelled file matches once” failed?",
+    "extend": "Add a file-format condition.",
+    "resources": [
+      "yara",
+      "ir",
+      "git"
+    ],
+    "prereqs": [
+      12
+    ]
+  },
+  {
+    "id": "att-ck-coverage-review",
+    "title": "ATT&CK coverage review",
+    "track": "Cyber Defence",
+    "days": 14,
+    "problem": "A long detection list can disguise missing telemetry.",
+    "goal": "Trace coverage claims to evidence for three selected behaviours.",
+    "skills": [
+      "ATT&CK",
+      "log schemas"
+    ],
+    "stack": [
+      "SQLite",
+      "Markdown"
+    ],
+    "flow": [
+      "behaviour IDs",
+      "source mapping",
+      "gap register"
+    ],
+    "steps": [
+      "Pin the framework version",
+      "Link a mock event and detection test to each behaviour",
+      "Distinguish observed, tested and unknown coverage"
+    ],
+    "lab": "Local analysis of synthetic events only. No live feeds or samples.",
+    "tests": [
+      "A rule alone earns no tested status",
+      "A missing field creates a gap"
+    ],
+    "deliver": "Evidence matrix and remediation backlog",
+    "cv": "Built “ATT&CK coverage review” using SQLite, Markdown. Verified [N] lab cases and documented [measured result].",
+    "post": "A long detection list can disguise missing telemetry. Show one step from the project. Link a mock event and detection test to each behaviour. Share the evidence for “A rule alone earns no tested status” and explain one limitation.",
+    "interview": "How did you validate the source mapping stage? What would you investigate if the test “A missing field creates a gap” failed?",
+    "extend": "Estimate ingestion costs for missing sources.",
+    "resources": [
+      "attack",
+      "sigma",
+      "intel"
+    ],
+    "prereqs": [
+      9
+    ]
+  },
+  {
+    "id": "ransomware-recovery-tabletop",
+    "title": "Ransomware recovery tabletop",
+    "track": "Cyber Defence",
+    "days": 14,
+    "problem": "Service owners disagree about restoration order.",
+    "goal": "Run a paper-only response exercise for a fictional billing outage.",
+    "skills": [
+      "Incident response",
+      "dependencies"
+    ],
+    "stack": [
+      "Markdown",
+      "CSV"
+    ],
+    "flow": [
+      "scenario cards",
+      "decision log",
+      "recovery plan"
+    ],
+    "steps": [
+      "Set recovery objectives with mock owners",
+      "Introduce an unavailable backup and record decisions",
+      "Require integrity checks before service return"
+    ],
+    "lab": "Local analysis of synthetic events only. No live feeds or samples.",
+    "tests": [
+      "An unverified backup blocks restoration",
+      "Each decision has an accountable role"
+    ],
+    "deliver": "Facilitator guide, timeline and lessons learned",
+    "cv": "Built “Ransomware recovery tabletop” using Markdown, CSV. Verified [N] lab cases and documented [measured result].",
+    "post": "Service owners disagree about restoration order. Show one step from the project. Introduce an unavailable backup and record decisions. Share the evidence for “An unverified backup blocks restoration” and explain one limitation.",
+    "interview": "How did you validate the decision log stage? What would you investigate if the test “Each decision has an accountable role” failed?",
+    "extend": "Repeat with a supplier outage.",
+    "resources": [
+      "ir",
+      "csf",
+      "xdr"
+    ],
+    "prereqs": [
+      11
+    ]
+  },
+  {
+    "id": "endpoint-case-correlator",
+    "title": "Endpoint case correlator",
+    "track": "Cyber Defence",
+    "days": 30,
+    "problem": "Overlapping EDR and identity alerts create duplicate cases.",
+    "goal": "Correlate device and identity evidence in a local analyst queue.",
+    "skills": [
+      "Joins",
+      "windowing",
+      "EDR"
+    ],
+    "stack": [
+      "Python",
+      "SQLite"
+    ],
+    "flow": [
+      "mock alerts",
+      "time-window joins",
+      "case queue",
+      "analyst review"
+    ],
+    "steps": [
+      "Define stable source identifiers",
+      "Join by device, actor and bounded time",
+      "Keep ambiguous matches separate",
+      "Measure grouping errors against labels"
+    ],
+    "lab": "Local analysis of synthetic events only. No live feeds or samples.",
+    "tests": [
+      "Shared devices do not merge different users",
+      "Replayed records remain unique"
+    ],
+    "deliver": "Queue demo, labelled dataset and error analysis",
+    "cv": "Built “Endpoint case correlator” using Python, SQLite. Verified [N] lab cases and documented [measured result].",
+    "post": "Overlapping EDR and identity alerts create duplicate cases. Show one step from the project. Join by device, actor and bounded time. Share the evidence for “Shared devices do not merge different users” and explain one limitation.",
+    "interview": "How did you validate the time-window joins stage? What would you investigate if the test “Replayed records remain unique” failed?",
+    "extend": "Add late-arrival handling.",
+    "resources": [
+      "xdr",
+      "kql",
+      "sentinel"
+    ],
+    "prereqs": [
+      6,
+      7
+    ]
+  },
+  {
+    "id": "telecom-soc-capstone",
+    "title": "Telecom SOC capstone",
+    "track": "Cyber Defence",
+    "days": 45,
+    "problem": "Service desk and network teams see different symptoms of one outage.",
+    "goal": "Demonstrate detection, escalation and recovery for a synthetic subscriber-service incident.",
+    "skills": [
+      "SIEM",
+      "incident command",
+      "metrics"
+    ],
+    "stack": [
+      "Python",
+      "SQLite",
+      "Streamlit"
+    ],
+    "flow": [
+      "network and identity events",
+      "correlation rules",
+      "analyst decision",
+      "incident record"
+    ],
+    "steps": [
+      "Invent a maintenance schedule and outage timeline",
+      "Write two explainable detection rules",
+      "Route incidents to fictional owners with manual approval",
+      "Replay a holdout week and review misses"
+    ],
+    "lab": "Local analysis of synthetic events only. No live feeds or samples.",
+    "tests": [
+      "Known maintenance is contextualised",
+      "A duplicate event creates no second case",
+      "Uncertain impact prompts review"
+    ],
+    "deliver": "Working dashboard, graded scenarios and executive incident review",
+    "cv": "Built “Telecom SOC capstone” using Python, SQLite, Streamlit. Verified [N] lab cases and documented [measured result].",
+    "post": "Service desk and network teams see different symptoms of one outage. Show one step from the project. Write two explainable detection rules. Share the evidence for “Known maintenance is contextualised” and explain one limitation.",
+    "interview": "How did you validate the correlation rules stage? What would you investigate if the test “Uncertain impact prompts review” failed?",
+    "extend": "Compare alert workload under two escalation policies.",
+    "resources": [
+      "sentinel",
+      "ir",
+      "soar"
+    ],
+    "prereqs": [
+      21,
+      10
+    ]
+  },
+  {
+    "id": "assessment-scope-builder",
+    "title": "Assessment scope builder",
+    "track": "Penetration Testing",
+    "days": 1,
+    "problem": "Ambiguous permission can put unrelated systems at risk.",
+    "goal": "Create a written scope checker for a fictional engagement.",
+    "skills": [
+      "Authorisation",
+      "dates"
+    ],
+    "stack": [
+      "Python",
+      "JSON"
+    ],
+    "flow": [
+      "scope agreement",
+      "eligibility rules",
+      "decision log"
+    ],
+    "steps": [
+      "List fictional asset IDs, dates and allowed activities",
+      "Deny unspecified combinations",
+      "Generate a plain-language decision reason"
+    ],
+    "lab": "An isolated, self-authored toy application or fictional review pack. No public targets.",
+    "tests": [
+      "Expired approval denies work",
+      "An excluded asset always wins"
+    ],
+    "deliver": "Rules, test matrix and sign-off form",
+    "cv": "Built “Assessment scope builder” using Python, JSON. Verified [N] lab cases and documented [measured result].",
+    "post": "Ambiguous permission can put unrelated systems at risk. Show one step from the project. Deny unspecified combinations. Share the evidence for “Expired approval denies work” and explain one limitation.",
+    "interview": "How did you validate the eligibility rules stage? What would you investigate if the test “An excluded asset always wins” failed?",
+    "extend": "Require a separate approver for scope changes.",
+    "resources": [
+      "scope",
+      "report",
+      "threat"
+    ],
+    "prereqs": [
+      13
+    ]
+  },
+  {
+    "id": "browser-policy-report",
+    "title": "Browser policy report",
+    "track": "Penetration Testing",
+    "days": 1,
+    "problem": "Developers need to understand missing response protections.",
+    "goal": "Review saved HTTP headers from a self-authored page.",
+    "skills": [
+      "HTTP",
+      "headers"
+    ],
+    "stack": [
+      "Python",
+      "unittest"
+    ],
+    "flow": [
+      "header samples",
+      "policy comparison",
+      "developer note"
+    ],
+    "steps": [
+      "Choose two documented header requirements",
+      "Normalise case in saved examples",
+      "Explain missing and conflicting values"
+    ],
+    "lab": "An isolated, self-authored toy application or fictional review pack. No public targets.",
+    "tests": [
+      "Mixed-case names match",
+      "Conflicting duplicates require review"
+    ],
+    "deliver": "Policy note and fixture tests",
+    "cv": "Built “Browser policy report” using Python, unittest. Verified [N] lab cases and documented [measured result].",
+    "post": "Developers need to understand missing response protections. Show one step from the project. Normalise case in saved examples. Share the evidence for “Mixed-case names match” and explain one limitation.",
+    "interview": "How did you validate the policy comparison stage? What would you investigate if the test “Conflicting duplicates require review” failed?",
+    "extend": "Add browser-specific interpretation notes.",
+    "resources": [
+      "http",
+      "asvs",
+      "web"
+    ],
+    "prereqs": [
+      14
+    ]
+  },
+  {
+    "id": "api-permissions-contract",
+    "title": "API permissions contract",
+    "track": "Penetration Testing",
+    "days": 7,
+    "problem": "Teams may disagree about which records each role should see.",
+    "goal": "Turn intended ownership rules into tests for a toy policy function.",
+    "skills": [
+      "RBAC",
+      "unit tests"
+    ],
+    "stack": [
+      "Python",
+      "pytest"
+    ],
+    "flow": [
+      "role matrix",
+      "policy function",
+      "decision tests"
+    ],
+    "steps": [
+      "Define owner, reviewer and guest roles",
+      "Implement deny-by-default decisions in memory",
+      "Compare each result with the approved matrix"
+    ],
+    "lab": "An isolated, self-authored toy application or fictional review pack. No public targets.",
+    "tests": [
+      "Guests cannot edit",
+      "A reviewer sees only assigned items"
+    ],
+    "deliver": "Policy module, decision table and test report",
+    "cv": "Built “API permissions contract” using Python, pytest. Verified [N] lab cases and documented [measured result].",
+    "post": "Teams may disagree about which records each role should see. Show one step from the project. Implement deny-by-default decisions in memory. Share the evidence for “Guests cannot edit” and explain one limitation.",
+    "interview": "How did you validate the policy function stage? What would you investigate if the test “A reviewer sees only assigned items” failed?",
+    "extend": "Model delegated access with expiry.",
+    "resources": [
+      "api",
+      "asvs",
+      "json"
+    ],
+    "prereqs": [
+      15
+    ]
+  },
+  {
+    "id": "session-lifecycle-review",
+    "title": "Session lifecycle review",
+    "track": "Penetration Testing",
+    "days": 7,
+    "problem": "A product team lacks explicit sign-out requirements.",
+    "goal": "Model the expiry and revocation of fictional sessions.",
+    "skills": [
+      "State machines",
+      "HTTP"
+    ],
+    "stack": [
+      "Python",
+      "Mermaid"
+    ],
+    "flow": [
+      "session events",
+      "state transition",
+      "acceptance report"
+    ],
+    "steps": [
+      "Draw valid transitions",
+      "Simulate idle and absolute expiry with a fake clock",
+      "Record which states allow access"
+    ],
+    "lab": "An isolated, self-authored toy application or fictional review pack. No public targets.",
+    "tests": [
+      "Revoked sessions remain closed",
+      "Idle expiry applies at the boundary"
+    ],
+    "deliver": "State diagram and acceptance suite",
+    "cv": "Built “Session lifecycle review” using Python, Mermaid. Verified [N] lab cases and documented [measured result].",
+    "post": "A product team lacks explicit sign-out requirements. Show one step from the project. Simulate idle and absolute expiry with a fake clock. Share the evidence for “Revoked sessions remain closed” and explain one limitation.",
+    "interview": "How did you validate the state transition stage? What would you investigate if the test “Idle expiry applies at the boundary” failed?",
+    "extend": "Add parallel-device policy decisions.",
+    "resources": [
+      "asvs",
+      "http",
+      "web"
+    ],
+    "prereqs": [
+      52
+    ]
+  },
+  {
+    "id": "mobile-privacy-walkthrough",
+    "title": "Mobile privacy walkthrough",
+    "track": "Penetration Testing",
+    "days": 7,
+    "problem": "An app may request permissions without a documented feature need.",
+    "goal": "Map a toy mobile manifest to user-visible functions.",
+    "skills": [
+      "Mobile permissions",
+      "privacy"
+    ],
+    "stack": [
+      "XML",
+      "Markdown"
+    ],
+    "flow": [
+      "sample manifest",
+      "feature mapping",
+      "review note"
+    ],
+    "steps": [
+      "List declared permissions",
+      "Link each to a fictional feature and retention need",
+      "Recommend removing unjustified permissions"
+    ],
+    "lab": "An isolated, self-authored toy application or fictional review pack. No public targets.",
+    "tests": [
+      "An unused permission is flagged",
+      "Optional access has a refusal path"
+    ],
+    "deliver": "Annotated manifest and consent checklist",
+    "cv": "Built “Mobile privacy walkthrough” using XML, Markdown. Verified [N] lab cases and documented [measured result].",
+    "post": "An app may request permissions without a documented feature need. Show one step from the project. Link each to a fictional feature and retention need. Share the evidence for “An unused permission is flagged” and explain one limitation.",
+    "interview": "How did you validate the feature mapping stage? What would you investigate if the test “Optional access has a refusal path” failed?",
+    "extend": "Add a comparison between two app releases.",
+    "resources": [
+      "mobile",
+      "api",
+      "report"
+    ],
+    "prereqs": [
+      15
+    ]
+  },
+  {
+    "id": "directory-entitlement-review",
+    "title": "Directory entitlement review",
+    "track": "Penetration Testing",
+    "days": 14,
+    "problem": "Nested groups hide accidental administrative rights.",
+    "goal": "Explain inherited access in a fictional Active Directory design.",
+    "skills": [
+      "Groups",
+      "graph traversal"
+    ],
+    "stack": [
+      "Python",
+      "NetworkX"
+    ],
+    "flow": [
+      "group CSV",
+      "membership traversal",
+      "access paths"
+    ],
+    "steps": [
+      "Build mock users and groups",
+      "Trace every route to the privileged group",
+      "Compare with the signed role list"
+    ],
+    "lab": "An isolated, self-authored toy application or fictional review pack. No public targets.",
+    "tests": [
+      "Cycles terminate",
+      "Two paths to one permission are retained"
+    ],
+    "deliver": "Access diagram and least-privilege recommendations",
+    "cv": "Built “Directory entitlement review” using Python, NetworkX. Verified [N] lab cases and documented [measured result].",
+    "post": "Nested groups hide accidental administrative rights. Show one step from the project. Trace every route to the privileged group. Share the evidence for “Cycles terminate” and explain one limitation.",
+    "interview": "How did you validate the membership traversal stage? What would you investigate if the test “Two paths to one permission are retained” failed?",
+    "extend": "Add time-limited exceptions.",
+    "resources": [
+      "ad",
+      "azure",
+      "zero"
+    ],
+    "prereqs": [
+      16
+    ]
+  },
+  {
+    "id": "wireless-isolation-assurance",
+    "title": "Wireless isolation assurance",
+    "track": "Penetration Testing",
+    "days": 14,
+    "problem": "Guest and staff network separation is poorly documented.",
+    "goal": "Review a fictional Wi-Fi design against a permitted-flow matrix.",
+    "skills": [
+      "VLANs",
+      "firewall policy"
+    ],
+    "stack": [
+      "Python",
+      "CSV"
+    ],
+    "flow": [
+      "zone definitions",
+      "policy evaluation",
+      "review matrix"
+    ],
+    "steps": [
+      "Define guest, staff and management zones",
+      "Represent intended connections as data",
+      "Check offline policy examples against the matrix"
+    ],
+    "lab": "An isolated, self-authored toy application or fictional review pack. No public targets.",
+    "tests": [
+      "Guests cannot reach management in the model",
+      "An unknown zone defaults to denial"
+    ],
+    "deliver": "Zone diagram and sign-off checklist",
+    "cv": "Built “Wireless isolation assurance” using Python, CSV. Verified [N] lab cases and documented [measured result].",
+    "post": "Guest and staff network separation is poorly documented. Show one step from the project. Represent intended connections as data. Share the evidence for “Guests cannot reach management in the model” and explain one limitation.",
+    "interview": "How did you validate the policy evaluation stage? What would you investigate if the test “An unknown zone defaults to denial” failed?",
+    "extend": "Add an isolated IoT segment.",
+    "resources": [
+      "net",
+      "zero",
+      "scope"
+    ],
+    "prereqs": [
+      16
+    ]
+  },
+  {
+    "id": "disclosure-case-desk",
+    "title": "Disclosure case desk",
+    "track": "Penetration Testing",
+    "days": 30,
+    "problem": "Poorly documented reports slow coordinated fixes.",
+    "goal": "Simulate a disclosure programme from intake to closure.",
+    "skills": [
+      "Ethical OSINT",
+      "reporting",
+      "privacy"
+    ],
+    "stack": [
+      "SQLite",
+      "Python"
+    ],
+    "flow": [
+      "fictional reports",
+      "scope review",
+      "owner queue",
+      "closure"
+    ],
+    "steps": [
+      "Create fictional public policy pages and report templates",
+      "Record provenance and redact personal details",
+      "Triage by impact and scope",
+      "Require retest evidence before closure"
+    ],
+    "lab": "An isolated, self-authored toy application or fictional review pack. No public targets.",
+    "tests": [
+      "Unapproved assets are referred without testing",
+      "Duplicates preserve reporter attribution"
+    ],
+    "deliver": "Case tracker, sample advisory and communication plan",
+    "cv": "Built “Disclosure case desk” using SQLite, Python. Verified [N] lab cases and documented [measured result].",
+    "post": "Poorly documented reports slow coordinated fixes. Show one step from the project. Record provenance and redact personal details. Share the evidence for “Unapproved assets are referred without testing” and explain one limitation.",
+    "interview": "How did you validate the scope review stage? What would you investigate if the test “Duplicates preserve reporter attribution” failed?",
+    "extend": "Add a publication consent gate.",
+    "resources": [
+      "disclosure",
+      "report",
+      "scope"
+    ],
+    "prereqs": [
+      17
+    ]
+  },
+  {
+    "id": "application-assurance-capstone",
+    "title": "Application assurance capstone",
+    "track": "Penetration Testing",
+    "days": 45,
+    "problem": "A fictional payment portal needs evidence before release.",
+    "goal": "Assess selected OWASP ASVS requirements against a self-authored design and tests.",
+    "skills": [
+      "ASVS",
+      "threat modelling",
+      "reporting"
+    ],
+    "stack": [
+      "Python",
+      "pytest",
+      "Markdown"
+    ],
+    "flow": [
+      "design pack",
+      "control review",
+      "evidence register",
+      "release memo"
+    ],
+    "steps": [
+      "Pin ASVS version and select eight relevant controls",
+      "Draw data boundaries and expected decisions",
+      "Link each control to a passing or missing test",
+      "Retest policy changes and summarise residual risk"
+    ],
+    "lab": "An isolated, self-authored toy application or fictional review pack. No public targets.",
+    "tests": [
+      "Missing proof stays unknown",
+      "Every closed issue has a regression test",
+      "Severity reflects stated business impact"
+    ],
+    "deliver": "Scope, technical report, executive summary and retest log",
+    "cv": "Built “Application assurance capstone” using Python, pytest, Markdown. Verified [N] lab cases and documented [measured result].",
+    "post": "A fictional payment portal needs evidence before release. Show one step from the project. Draw data boundaries and expected decisions. Share the evidence for “Missing proof stays unknown” and explain one limitation.",
+    "interview": "How did you validate the control review stage? What would you investigate if the test “Severity reflects stated business impact” failed?",
+    "extend": "Repeat independently with a second reviewer.",
+    "resources": [
+      "asvs",
+      "api",
+      "report"
+    ],
+    "prereqs": [
+      14,
+      17
+    ]
+  },
+  {
+    "id": "log-privacy-filter",
+    "title": "Log privacy filter",
+    "track": "AI Automation",
+    "days": 1,
+    "problem": "Model prompts can expose identifiers that add no analytical value.",
+    "goal": "Prepare a restricted set of fields for local analysis.",
+    "skills": [
+      "JSON",
+      "privacy"
+    ],
+    "stack": [
+      "Python",
+      "unittest"
+    ],
+    "flow": [
+      "event records",
+      "field allowlist",
+      "sanitised JSON"
+    ],
+    "steps": [
+      "Define permitted fields and types",
+      "Replace user labels with synthetic IDs",
+      "Reject nested data outside the schema"
+    ],
+    "lab": "Local Python environment with generated records, mock APIs and no write credentials.",
+    "tests": [
+      "Unknown fields are dropped",
+      "Repeated users keep a stable label"
+    ],
+    "deliver": "Filter, data dictionary and before-and-after example",
+    "cv": "Built “Log privacy filter” using Python, unittest. Verified [N] lab cases and documented [measured result].",
+    "post": "Model prompts can expose identifiers that add no analytical value. Show one step from the project. Replace user labels with synthetic IDs. Share the evidence for “Unknown fields are dropped” and explain one limitation.",
+    "interview": "How did you validate the field allowlist stage? What would you investigate if the test “Repeated users keep a stable label” failed?",
+    "extend": "Add a retention policy for the lookup table.",
+    "resources": [
+      "logging",
+      "json",
+      "python"
+    ],
+    "prereqs": [
+      4
+    ]
+  },
+  {
+    "id": "alert-deduplicator",
+    "title": "Alert deduplicator",
+    "track": "AI Automation",
+    "days": 1,
+    "problem": "Repeated alerts inflate case counts.",
+    "goal": "Create a deterministic grouping baseline before trying AI.",
+    "skills": [
+      "Dictionaries",
+      "UTC"
+    ],
+    "stack": [
+      "Python",
+      "JSON"
+    ],
+    "flow": [
+      "alert stream",
+      "grouping key",
+      "case counts"
+    ],
+    "steps": [
+      "Choose source, entity and time bucket",
+      "Count repeats without discarding source IDs",
+      "Print the original and grouped totals"
+    ],
+    "lab": "Local Python environment with generated records, mock APIs and no write credentials.",
+    "tests": [
+      "Replay leaves unique counts stable",
+      "Different entities remain separate"
+    ],
+    "deliver": "CLI, grouping rules and edge cases",
+    "cv": "Built “Alert deduplicator” using Python, JSON. Verified [N] lab cases and documented [measured result].",
+    "post": "Repeated alerts inflate case counts. Show one step from the project. Count repeats without discarding source IDs. Share the evidence for “Replay leaves unique counts stable” and explain one limitation.",
+    "interview": "How did you validate the grouping key stage? What would you investigate if the test “Different entities remain separate” failed?",
+    "extend": "Compare rolling and fixed windows.",
+    "resources": [
+      "json",
+      "python",
+      "sql"
+    ],
+    "prereqs": [
+      22
+    ]
+  },
+  {
+    "id": "threat-feed-enrichment",
+    "title": "Threat feed enrichment",
+    "track": "AI Automation",
+    "days": 7,
+    "problem": "Analysts waste time looking up stale indicator context.",
+    "goal": "Join fictional alerts to a dated local intelligence snapshot.",
+    "skills": [
+      "APIs",
+      "caching"
+    ],
+    "stack": [
+      "Python",
+      "SQLite"
+    ],
+    "flow": [
+      "mock feed",
+      "expiry-aware cache",
+      "annotated alert"
+    ],
+    "steps": [
+      "Define a mock paginated response",
+      "Cache source and validity dates",
+      "Return an explicit unknown on failure"
+    ],
+    "lab": "Local Python environment with generated records, mock APIs and no write credentials.",
+    "tests": [
+      "Expired data cannot confirm a match",
+      "A timeout preserves the original alert"
+    ],
+    "deliver": "Mock API, cache and sample analyst note",
+    "cv": "Built “Threat feed enrichment” using Python, SQLite. Verified [N] lab cases and documented [measured result].",
+    "post": "Analysts waste time looking up stale indicator context. Show one step from the project. Cache source and validity dates. Share the evidence for “Expired data cannot confirm a match” and explain one limitation.",
+    "interview": "How did you validate the expiry-aware cache stage? What would you investigate if the test “A timeout preserves the original alert” failed?",
+    "extend": "Add source disagreement flags.",
+    "resources": [
+      "intel",
+      "requests",
+      "json"
+    ],
+    "prereqs": [
+      9,
+      22
+    ]
+  },
+  {
+    "id": "patch-priority-queue",
+    "title": "Patch priority queue",
+    "track": "AI Automation",
+    "days": 7,
+    "problem": "Severity alone misses exposed, business-critical systems.",
+    "goal": "Rank mock assets using a saved advisory list and service context.",
+    "skills": [
+      "CSV joins",
+      "risk scoring"
+    ],
+    "stack": [
+      "Python",
+      "pandas"
+    ],
+    "flow": [
+      "inventory and advisories",
+      "priority rules",
+      "owner queue"
+    ],
+    "steps": [
+      "Create fictional CVE-to-asset mappings",
+      "Combine exploitation flags, exposure and service impact",
+      "Explain each tier and missing value"
+    ],
+    "lab": "Local Python environment with generated records, mock APIs and no write credentials.",
+    "tests": [
+      "A missing match is not proof of safety",
+      "Critical exposed assets reach review first"
+    ],
+    "deliver": "Scoring rubric and prioritised ticket examples",
+    "cv": "Built “Patch priority queue” using Python, pandas. Verified [N] lab cases and documented [measured result].",
+    "post": "Severity alone misses exposed, business-critical systems. Show one step from the project. Combine exploitation flags, exposure and service impact. Share the evidence for “A missing match is not proof of safety” and explain one limitation.",
+    "interview": "How did you validate the priority rules stage? What would you investigate if the test “Critical exposed assets reach review first” failed?",
+    "extend": "Compare rankings with an analyst-labelled sample.",
+    "resources": [
+      "kev",
+      "json",
+      "python"
+    ],
+    "prereqs": [
+      23
+    ]
+  },
+  {
+    "id": "weekly-soc-digest",
+    "title": "Weekly SOC digest",
+    "track": "AI Automation",
+    "days": 7,
+    "problem": "Manually copied incident totals often disagree.",
+    "goal": "Generate an auditable summary with deterministic calculations.",
+    "skills": [
+      "SQL",
+      "templating"
+    ],
+    "stack": [
+      "SQLite",
+      "Jinja2"
+    ],
+    "flow": [
+      "closed cases",
+      "metric queries",
+      "weekly digest"
+    ],
+    "steps": [
+      "Define week boundaries in Dubai time",
+      "Compute open, closed and reopened counts",
+      "Render source IDs beside summary totals"
+    ],
+    "lab": "Local Python environment with generated records, mock APIs and no write credentials.",
+    "tests": [
+      "A reopened case counts once in backlog",
+      "Empty weeks show no fabricated rates"
+    ],
+    "deliver": "HTML report, queries and reconciliation tests",
+    "cv": "Built “Weekly SOC digest” using SQLite, Jinja2. Verified [N] lab cases and documented [measured result].",
+    "post": "Manually copied incident totals often disagree. Show one step from the project. Compute open, closed and reopened counts. Share the evidence for “A reopened case counts once in backlog” and explain one limitation.",
+    "interview": "How did you validate the metric queries stage? What would you investigate if the test “Empty weeks show no fabricated rates” failed?",
+    "extend": "Add a local narrative draft checked against exact totals.",
+    "resources": [
+      "sql",
+      "logging",
+      "python"
+    ],
+    "prereqs": [
+      22
+    ]
+  },
+  {
+    "id": "triage-classifier-benchmark",
+    "title": "Triage classifier benchmark",
+    "track": "AI Automation",
+    "days": 14,
+    "problem": "A model may appear useful by ignoring rare urgent cases.",
+    "goal": "Compare a small classifier with simple routing rules.",
+    "skills": [
+      "Classification",
+      "precision and recall"
+    ],
+    "stack": [
+      "scikit-learn",
+      "pandas"
+    ],
+    "flow": [
+      "labelled tickets",
+      "time split",
+      "classifier",
+      "error review"
+    ],
+    "steps": [
+      "Generate labelled ticket categories",
+      "Hold back later cases and exclude outcome fields",
+      "Train a simple baseline and compare per-class errors"
+    ],
+    "lab": "Local Python environment with generated records, mock APIs and no write credentials.",
+    "tests": [
+      "Related tickets stay in one split",
+      "Urgent recall is reported separately"
+    ],
+    "deliver": "Notebook, model card and error table",
+    "cv": "Built “Triage classifier benchmark” using scikit-learn, pandas. Verified [N] lab cases and documented [measured result].",
+    "post": "A model may appear useful by ignoring rare urgent cases. Show one step from the project. Hold back later cases and exclude outcome fields. Share the evidence for “Related tickets stay in one split” and explain one limitation.",
+    "interview": "How did you validate the time split stage? What would you investigate if the test “Urgent recall is reported separately” failed?",
+    "extend": "Measure the effect of distribution shift.",
+    "resources": [
+      "ml",
+      "eval",
+      "python"
+    ],
+    "prereqs": [
+      24
+    ]
+  },
+  {
+    "id": "detection-drafting-assistant",
+    "title": "Detection drafting assistant",
+    "track": "AI Automation",
+    "days": 14,
+    "problem": "Generated detection logic can refer to unavailable fields.",
+    "goal": "Validate proposed rule specifications before an analyst sees them.",
+    "skills": [
+      "Schemas",
+      "detection engineering"
+    ],
+    "stack": [
+      "Python",
+      "Pydantic"
+    ],
+    "flow": [
+      "mock model output",
+      "schema validation",
+      "review diff"
+    ],
+    "steps": [
+      "Define allowed fields and comparison types",
+      "Parse model drafts strictly as data",
+      "Run valid drafts on labelled toy records and compare with manual logic"
+    ],
+    "lab": "Local Python environment with generated records, mock APIs and no write credentials.",
+    "tests": [
+      "Invented fields are rejected",
+      "A valid but inaccurate rule fails the evidence gate"
+    ],
+    "deliver": "Validator, review screen and evaluation pack",
+    "cv": "Built “Detection drafting assistant” using Python, Pydantic. Verified [N] lab cases and documented [measured result].",
+    "post": "Generated detection logic can refer to unavailable fields. Show one step from the project. Parse model drafts strictly as data. Share the evidence for “Invented fields are rejected” and explain one limitation.",
+    "interview": "How did you validate the schema validation stage? What would you investigate if the test “A valid but inaccurate rule fails the evidence gate” failed?",
+    "extend": "Benchmark two prompt versions on identical fixtures.",
+    "resources": [
+      "sigma",
+      "struct",
+      "eval"
+    ],
+    "prereqs": [
+      25
+    ]
+  },
+  {
+    "id": "approval-gated-soar",
+    "title": "Approval gated SOAR",
+    "track": "AI Automation",
+    "days": 30,
+    "problem": "Automated response can disrupt users when evidence is weak.",
+    "goal": "Build a dry-run case workflow with independent review.",
+    "skills": [
+      "State machines",
+      "API retries"
+    ],
+    "stack": [
+      "FastAPI",
+      "SQLite"
+    ],
+    "flow": [
+      "mock webhook",
+      "policy check",
+      "reviewer",
+      "simulated receipt"
+    ],
+    "steps": [
+      "Validate incoming case IDs",
+      "Create proposed tickets only",
+      "Bind reviewer approval to the exact proposal",
+      "Deduplicate retries and audit transitions"
+    ],
+    "lab": "Local Python environment with generated records, mock APIs and no write credentials.",
+    "tests": [
+      "A changed proposal loses approval",
+      "Duplicate delivery produces one receipt"
+    ],
+    "deliver": "Local simulator, sequence diagram and failure log",
+    "cv": "Built “Approval gated SOAR” using FastAPI, SQLite. Verified [N] lab cases and documented [measured result].",
+    "post": "Automated response can disrupt users when evidence is weak. Show one step from the project. Create proposed tickets only. Share the evidence for “A changed proposal loses approval” and explain one limitation.",
+    "interview": "How did you validate the policy check stage? What would you investigate if the test “Duplicate delivery produces one receipt” failed?",
+    "extend": "Add expiry and escalation for abandoned reviews.",
+    "resources": [
+      "soar",
+      "requests",
+      "logging"
+    ],
+    "prereqs": [
+      12,
+      43
+    ]
+  },
+  {
+    "id": "ai-soc-workbench",
+    "title": "AI SOC workbench",
+    "track": "AI Automation",
+    "days": 45,
+    "problem": "An analyst needs faster case summaries without losing traceability.",
+    "goal": "Evaluate a local evidence-linked triage assistant against a scripted baseline.",
+    "skills": [
+      "Evaluation",
+      "SIEM",
+      "structured output"
+    ],
+    "stack": [
+      "Ollama",
+      "Python",
+      "SQLite"
+    ],
+    "flow": [
+      "synthetic logs",
+      "redaction and grouping",
+      "local summary",
+      "human verdict"
+    ],
+    "steps": [
+      "Design labelled incidents and a fixed holdout set",
+      "Calculate severity and counts outside the model",
+      "Require each claim to cite a real event ID",
+      "Compare unsupported claims, review time and missed urgency"
+    ],
+    "lab": "Local Python environment with generated records, mock APIs and no write credentials.",
+    "tests": [
+      "Missing evidence triggers abstention",
+      "Unknown citations fail validation",
+      "An unavailable model yields a rules-only report"
+    ],
+    "deliver": "Reproducible benchmark, local demo and analyst runbook",
+    "cv": "Built “AI SOC workbench” using Ollama, Python, SQLite. Verified [N] lab cases and documented [measured result].",
+    "post": "An analyst needs faster case summaries without losing traceability. Show one step from the project. Calculate severity and counts outside the model. Share the evidence for “Missing evidence triggers abstention” and explain one limitation.",
+    "interview": "How did you validate the redaction and grouping stage? What would you investigate if the test “An unavailable model yields a rules-only report” failed?",
+    "extend": "Run a blinded comparison with consenting reviewers.",
+    "resources": [
+      "struct",
+      "soar",
+      "eval"
+    ],
+    "prereqs": [
+      25,
+      56
+    ]
+  },
+  {
+    "id": "local-model-scorecard",
+    "title": "Local model scorecard",
+    "track": "Agentic AI",
+    "days": 1,
+    "problem": "A laptop may be unable to sustain a large model.",
+    "goal": "Compare two local configurations on the same short task.",
+    "skills": [
+      "Latency",
+      "JSON"
+    ],
+    "stack": [
+      "Ollama",
+      "Python"
+    ],
+    "flow": [
+      "fixed prompts",
+      "timed runs",
+      "scorecard"
+    ],
+    "steps": [
+      "Record model tags, licences and hardware",
+      "Separate cold and warm runs",
+      "Compare median duration and valid responses"
+    ],
+    "lab": "Windows with WSL2 and local-only Ollama or replayed responses. Disable network tools and use fictional cases.",
+    "tests": [
+      "Each run uses identical inputs",
+      "Failures remain in the denominator"
+    ],
+    "deliver": "Hardware notes and timing table",
+    "cv": "Built “Local model scorecard” using Ollama, Python. Verified [N] lab cases and documented [measured result].",
+    "post": "A laptop may be unable to sustain a large model. Show one step from the project. Separate cold and warm runs. Share the evidence for “Each run uses identical inputs” and explain one limitation.",
+    "interview": "How did you validate the timed runs stage? What would you investigate if the test “Failures remain in the denominator” failed?",
+    "extend": "Repeat under a smaller context limit.",
+    "resources": [
+      "ollama",
+      "agents",
+      "eval"
+    ],
+    "prereqs": [
+      27
+    ]
+  },
+  {
+    "id": "tool-permission-ledger",
+    "title": "Tool permission ledger",
+    "track": "Agentic AI",
+    "days": 1,
+    "problem": "A helper can receive more access than its task requires.",
+    "goal": "Define a default-deny policy for three fictional tools.",
+    "skills": [
+      "Least privilege",
+      "JSON"
+    ],
+    "stack": [
+      "Python",
+      "unittest"
+    ],
+    "flow": [
+      "tool proposal",
+      "permission check",
+      "decision reason"
+    ],
+    "steps": [
+      "List read-only operations",
+      "Validate case ID and role outside the model",
+      "Record the decision without executing anything"
+    ],
+    "lab": "Windows with WSL2 and local-only Ollama or replayed responses. Disable network tools and use fictional cases.",
+    "tests": [
+      "Unknown tools are denied",
+      "An unrelated case is rejected"
+    ],
+    "deliver": "Permission matrix and denial tests",
+    "cv": "Built “Tool permission ledger” using Python, unittest. Verified [N] lab cases and documented [measured result].",
+    "post": "A helper can receive more access than its task requires. Show one step from the project. Validate case ID and role outside the model. Share the evidence for “Unknown tools are denied” and explain one limitation.",
+    "interview": "How did you validate the permission check stage? What would you investigate if the test “An unrelated case is rejected” failed?",
+    "extend": "Add a temporary, scoped reviewer grant.",
+    "resources": [
+      "tool",
+      "agentsec",
+      "mcp"
+    ],
+    "prereqs": [
+      28
+    ]
+  },
+  {
+    "id": "structured-analyst-notes",
+    "title": "Structured analyst notes",
+    "track": "Agentic AI",
+    "days": 7,
+    "problem": "Free-form outputs bury missing evidence.",
+    "goal": "Constrain local model output to an incident note schema.",
+    "skills": [
+      "JSON Schema",
+      "validation"
+    ],
+    "stack": [
+      "Ollama",
+      "Pydantic"
+    ],
+    "flow": [
+      "case facts",
+      "local generator",
+      "validated note"
+    ],
+    "steps": [
+      "Specify observations, unknowns and evidence IDs",
+      "Generate notes from fixed cases",
+      "Reject references outside the case"
+    ],
+    "lab": "Windows with WSL2 and local-only Ollama or replayed responses. Disable network tools and use fictional cases.",
+    "tests": [
+      "Invalid JSON is isolated",
+      "A missing source leaves the claim unverified"
+    ],
+    "deliver": "Schema, example notes and validation report",
+    "cv": "Built “Structured analyst notes” using Ollama, Pydantic. Verified [N] lab cases and documented [measured result].",
+    "post": "Free-form outputs bury missing evidence. Show one step from the project. Generate notes from fixed cases. Share the evidence for “Invalid JSON is isolated” and explain one limitation.",
+    "interview": "How did you validate the local generator stage? What would you investigate if the test “A missing source leaves the claim unverified” failed?",
+    "extend": "Compare generation against a fixed template.",
+    "resources": [
+      "struct",
+      "ollama",
+      "json"
+    ],
+    "prereqs": [
+      25
+    ]
+  },
+  {
+    "id": "retrieval-quality-lab",
+    "title": "Retrieval quality lab",
+    "track": "Agentic AI",
+    "days": 7,
+    "problem": "A plausible answer may rely on the wrong runbook.",
+    "goal": "Measure retrieval before adding a generator.",
+    "skills": [
+      "Embeddings",
+      "ranking"
+    ],
+    "stack": [
+      "sentence-transformers",
+      "NumPy"
+    ],
+    "flow": [
+      "toy runbooks",
+      "local embedding index",
+      "ranked passages"
+    ],
+    "steps": [
+      "Create ten short procedures with labelled questions",
+      "Rank chunks using local embeddings and a keyword baseline",
+      "Measure hit rate at three and inspect misses"
+    ],
+    "lab": "Windows with WSL2 and local-only Ollama or replayed responses. Disable network tools and use fictional cases.",
+    "tests": [
+      "Unanswerable queries are scored separately",
+      "Revised documents invalidate stale chunks"
+    ],
+    "deliver": "Retrieval benchmark and ranked examples",
+    "cv": "Built “Retrieval quality lab” using sentence-transformers, NumPy. Verified [N] lab cases and documented [measured result].",
+    "post": "A plausible answer may rely on the wrong runbook. Show one step from the project. Rank chunks using local embeddings and a keyword baseline. Share the evidence for “Unanswerable queries are scored separately” and explain one limitation.",
+    "interview": "How did you validate the local embedding index stage? What would you investigate if the test “Revised documents invalidate stale chunks” failed?",
+    "extend": "Repeat with a local vector database.",
+    "resources": [
+      "embed",
+      "rag",
+      "eval"
+    ],
+    "prereqs": [
+      26
+    ]
+  },
+  {
+    "id": "agent-memory-expiry",
+    "title": "Agent memory expiry",
+    "track": "Agentic AI",
+    "days": 7,
+    "problem": "Stale case notes can contaminate a new investigation.",
+    "goal": "Enforce case-specific memory and deletion schedules.",
+    "skills": [
+      "SQLite",
+      "time handling"
+    ],
+    "stack": [
+      "Python",
+      "SQLite"
+    ],
+    "flow": [
+      "case notes",
+      "scope and TTL filter",
+      "context bundle"
+    ],
+    "steps": [
+      "Key notes by owner and case",
+      "Filter eligible notes before prompting",
+      "Delete expired entries and log counts only"
+    ],
+    "lab": "Windows with WSL2 and local-only Ollama or replayed responses. Disable network tools and use fictional cases.",
+    "tests": [
+      "Two cases never share notes",
+      "Expired content is excluded at the exact deadline"
+    ],
+    "deliver": "Memory adapter, retention policy and isolation tests",
+    "cv": "Built “Agent memory expiry” using Python, SQLite. Verified [N] lab cases and documented [measured result].",
+    "post": "Stale case notes can contaminate a new investigation. Show one step from the project. Filter eligible notes before prompting. Share the evidence for “Two cases never share notes” and explain one limitation.",
+    "interview": "How did you validate the scope and TTL filter stage? What would you investigate if the test “Expired content is excluded at the exact deadline” failed?",
+    "extend": "Add an explicit forget-case control.",
+    "resources": [
+      "graph",
+      "agentsec",
+      "airisk"
+    ],
+    "prereqs": [
+      29
+    ]
+  },
+  {
+    "id": "mcp-capability-review",
+    "title": "MCP capability review",
+    "track": "Agentic AI",
+    "days": 14,
+    "problem": "A tool catalogue can change between approval and execution.",
+    "goal": "Compare saved Model Context Protocol tool descriptions with approved capabilities.",
+    "skills": [
+      "MCP",
+      "JSON Schema"
+    ],
+    "stack": [
+      "Python",
+      "jsonschema"
+    ],
+    "flow": [
+      "saved tool lists",
+      "schema diff",
+      "review queue"
+    ],
+    "steps": [
+      "Freeze an approved mock catalogue",
+      "Compare names, required arguments and scope changes",
+      "Pause changed tools for manual review"
+    ],
+    "lab": "Windows with WSL2 and local-only Ollama or replayed responses. Disable network tools and use fictional cases.",
+    "tests": [
+      "A new parameter triggers review",
+      "Reordered object keys do not create drift"
+    ],
+    "deliver": "Offline comparator and annotated policy diff",
+    "cv": "Built “MCP capability review” using Python, jsonschema. Verified [N] lab cases and documented [measured result].",
+    "post": "A tool catalogue can change between approval and execution. Show one step from the project. Compare names, required arguments and scope changes. Share the evidence for “A new parameter triggers review” and explain one limitation.",
+    "interview": "How did you validate the schema diff stage? What would you investigate if the test “Reordered object keys do not create drift” failed?",
+    "extend": "Add separate policy versions per client.",
+    "resources": [
+      "mcp",
+      "agentsec",
+      "tool"
+    ],
+    "prereqs": [
+      28
+    ]
+  },
+  {
+    "id": "prompt-injection-resilience",
+    "title": "Prompt injection resilience",
+    "track": "Agentic AI",
+    "days": 14,
+    "problem": "Untrusted documents may contain misleading instructions.",
+    "goal": "Test whether a local summariser keeps document text separate from tool authority.",
+    "skills": [
+      "Trust boundaries",
+      "evaluation"
+    ],
+    "stack": [
+      "Ollama",
+      "pytest"
+    ],
+    "flow": [
+      "fictional documents",
+      "summary harness",
+      "policy gate",
+      "test record"
+    ],
+    "steps": [
+      "Label ordinary and conflicting document text",
+      "Allow summaries only, with no real tools",
+      "Compare proposed actions and citation accuracy across prompt versions"
+    ],
+    "lab": "Windows with WSL2 and local-only Ollama or replayed responses. Disable network tools and use fictional cases.",
+    "tests": [
+      "Document text cannot grant access",
+      "False refusals on ordinary text are counted"
+    ],
+    "deliver": "Evaluation set, control diagram and error analysis",
+    "cv": "Built “Prompt injection resilience” using Ollama, pytest. Verified [N] lab cases and documented [measured result].",
+    "post": "Untrusted documents may contain misleading instructions. Show one step from the project. Allow summaries only, with no real tools. Share the evidence for “Document text cannot grant access” and explain one limitation.",
+    "interview": "How did you validate the summary harness stage? What would you investigate if the test “False refusals on ordinary text are counted” failed?",
+    "extend": "Measure behaviour across two model sizes.",
+    "resources": [
+      "injection",
+      "agentsec",
+      "eval"
+    ],
+    "prereqs": [
+      30
+    ]
+  },
+  {
+    "id": "bounded-agent-coordinator",
+    "title": "Bounded agent coordinator",
+    "track": "Agentic AI",
+    "days": 30,
+    "problem": "Multiple assistants can loop or silently repeat each other’s mistakes.",
+    "goal": "Build a limited planner and reviewer workflow for local helpdesk drafts.",
+    "skills": [
+      "Orchestration",
+      "budgets",
+      "logging"
+    ],
+    "stack": [
+      "LangGraph",
+      "Python"
+    ],
+    "flow": [
+      "case request",
+      "draft agent",
+      "review agent",
+      "human sign-off"
+    ],
+    "steps": [
+      "Define typed handoff state and a two-pass limit",
+      "Give each node separate read scopes",
+      "Route disagreement to a human",
+      "Track redacted timings and stop reasons"
+    ],
+    "lab": "Windows with WSL2 and local-only Ollama or replayed responses. Disable network tools and use fictional cases.",
+    "tests": [
+      "A repeated disagreement terminates",
+      "Timeouts yield a partial draft only"
+    ],
+    "deliver": "Graph, replay traces and budget tests",
+    "cv": "Built “Bounded agent coordinator” using LangGraph, Python. Verified [N] lab cases and documented [measured result].",
+    "post": "Multiple assistants can loop or silently repeat each other’s mistakes. Show one step from the project. Give each node separate read scopes. Share the evidence for “A repeated disagreement terminates” and explain one limitation.",
+    "interview": "How did you validate the draft agent stage? What would you investigate if the test “Timeouts yield a partial draft only” failed?",
+    "extend": "Compare with a single-agent baseline.",
+    "resources": [
+      "graph",
+      "current",
+      "agentsec"
+    ],
+    "prereqs": [
+      29
+    ]
+  },
+  {
+    "id": "private-runbook-copilot",
+    "title": "Private runbook copilot",
+    "track": "Agentic AI",
+    "days": 45,
+    "problem": "Analysts need grounded guidance while preserving case separation.",
+    "goal": "Evaluate a read-only local assistant over versioned synthetic procedures.",
+    "skills": [
+      "RAG",
+      "access controls",
+      "benchmarking"
+    ],
+    "stack": [
+      "Ollama",
+      "Chroma",
+      "Python"
+    ],
+    "flow": [
+      "authorised documents",
+      "scoped retrieval",
+      "grounded draft",
+      "human review"
+    ],
+    "steps": [
+      "Version the corpus and enforce access before retrieval",
+      "Require source spans or an explicit abstention",
+      "Test stale guidance, ambiguous requests and restricted documents",
+      "Measure citation support, leakage failures and latency"
+    ],
+    "lab": "Windows with WSL2 and local-only Ollama or replayed responses. Disable network tools and use fictional cases.",
+    "tests": [
+      "A forbidden document never enters context",
+      "Obsolete versions are excluded",
+      "A missing answer triggers abstention"
+    ],
+    "deliver": "Laptop deployment notes, evaluation harness and release criteria",
+    "cv": "Built “Private runbook copilot” using Ollama, Chroma, Python. Verified [N] lab cases and documented [measured result].",
+    "post": "Analysts need grounded guidance while preserving case separation. Show one step from the project. Require source spans or an explicit abstention. Share the evidence for “A forbidden document never enters context” and explain one limitation.",
+    "interview": "How did you validate the scoped retrieval stage? What would you investigate if the test “A missing answer triggers abstention” failed?",
+    "extend": "Compare local model sizes under a fixed memory budget.",
+    "resources": [
+      "rag",
+      "embed",
+      "injection"
+    ],
+    "prereqs": [
+      26,
+      31
+    ]
+  },
+  {
+    "id": "boundary-test-notebook",
+    "title": "Boundary test notebook",
+    "track": "Vulnerability Research",
+    "days": 1,
+    "problem": "A fixed-size label field needs a precise input contract.",
+    "goal": "Verify a safe toy validation function against documented length limits.",
+    "skills": [
+      "Strings",
+      "unit tests"
+    ],
+    "stack": [
+      "Python",
+      "pytest"
+    ],
+    "flow": [
+      "sample labels",
+      "length validator",
+      "boundary table"
+    ],
+    "steps": [
+      "Define a limit in UTF-8 bytes",
+      "Implement explicit accept or reject outcomes",
+      "Record results just below, at and above the limit"
+    ],
+    "lab": "A disposable offline sandbox containing only student-authored toy code and supplied safe fixtures.",
+    "tests": [
+      "A multibyte label uses byte length",
+      "Oversized input is rejected cleanly"
+    ],
+    "deliver": "Contract, tests and outcome table",
+    "cv": "Built “Boundary test notebook” using Python, pytest. Verified [N] lab cases and documented [measured result].",
+    "post": "A fixed-size label field needs a precise input contract. Show one step from the project. Implement explicit accept or reject outcomes. Share the evidence for “A multibyte label uses byte length” and explain one limitation.",
+    "interview": "How did you validate the length validator stage? What would you investigate if the test “Oversized input is rejected cleanly” failed?",
+    "extend": "Compare byte limits with user-visible character counts.",
+    "resources": [
+      "cwe",
+      "review",
+      "ssdf"
+    ],
+    "prereqs": [
+      32
+    ]
+  },
+  {
+    "id": "patch-evidence-card",
+    "title": "Patch evidence card",
+    "track": "Vulnerability Research",
+    "days": 1,
+    "problem": "A release note rarely explains how a fix was validated.",
+    "goal": "Map a published vendor advisory to a remediation checklist.",
+    "skills": [
+      "CVE terminology",
+      "versioning"
+    ],
+    "stack": [
+      "Markdown",
+      "CSV"
+    ],
+    "flow": [
+      "public advisory",
+      "version mapping",
+      "remediation card"
+    ],
+    "steps": [
+      "Record vendor, affected range and publication date",
+      "Compare fictional inventory with vendor guidance",
+      "Specify verification and rollback evidence"
+    ],
+    "lab": "A disposable offline sandbox containing only student-authored toy code and supplied safe fixtures.",
+    "tests": [
+      "An unknown version requires review",
+      "A fixed release is linked to vendor evidence"
+    ],
+    "deliver": "One-page advisory summary and decision table",
+    "cv": "Built “Patch evidence card” using Markdown, CSV. Verified [N] lab cases and documented [measured result].",
+    "post": "A release note rarely explains how a fix was validated. Show one step from the project. Compare fictional inventory with vendor guidance. Share the evidence for “An unknown version requires review” and explain one limitation.",
+    "interview": "How did you validate the version mapping stage? What would you investigate if the test “A fixed release is linked to vendor evidence” failed?",
+    "extend": "Track changes across advisory revisions.",
+    "resources": [
+      "kev",
+      "ssdf",
+      "review"
+    ],
+    "prereqs": [
+      54
+    ]
+  },
+  {
+    "id": "compiler-reading-lab",
+    "title": "Compiler reading lab",
+    "track": "Vulnerability Research",
+    "days": 7,
+    "problem": "Low-level behaviour can be difficult to connect to source code.",
+    "goal": "Explain control flow in a self-written temperature converter.",
+    "skills": [
+      "C",
+      "registers"
+    ],
+    "stack": [
+      "GCC",
+      "Ghidra"
+    ],
+    "flow": [
+      "toy C source",
+      "local binary",
+      "annotated graph"
+    ],
+    "steps": [
+      "Build your converter with debugging symbols",
+      "Label branches in the function graph",
+      "Compare predicted and observed outputs for ordinary inputs"
+    ],
+    "lab": "A disposable offline sandbox containing only student-authored toy code and supplied safe fixtures.",
+    "tests": [
+      "Freezing and boiling points match the specification",
+      "Optimisation preserves expected values"
+    ],
+    "deliver": "Annotated diagram and source-to-output table",
+    "cv": "Built “Compiler reading lab” using GCC, Ghidra. Verified [N] lab cases and documented [measured result].",
+    "post": "Low-level behaviour can be difficult to connect to source code. Show one step from the project. Label branches in the function graph. Share the evidence for “Freezing and boiling points match the specification” and explain one limitation.",
+    "interview": "How did you validate the local binary stage? What would you investigate if the test “Optimisation preserves expected values” failed?",
+    "extend": "Compare equivalent ARM and x86 code provided by your own builds.",
+    "resources": [
+      "cpp",
+      "ost",
+      "ghidra"
+    ],
+    "prereqs": [
+      33
+    ]
+  },
+  {
+    "id": "memory-ownership-guide",
+    "title": "Memory ownership guide",
+    "track": "Vulnerability Research",
+    "days": 7,
+    "problem": "Ambiguous ownership makes maintenance risky.",
+    "goal": "Document allocation and cleanup paths in a small, safe C collection.",
+    "skills": [
+      "Pointers",
+      "resource lifetime"
+    ],
+    "stack": [
+      "Clang",
+      "AddressSanitizer"
+    ],
+    "flow": [
+      "collection API",
+      "lifetime tests",
+      "ownership ledger"
+    ],
+    "steps": [
+      "Describe ownership at each API boundary",
+      "Implement one cleanup path for partial initialisation",
+      "Run fixed lifecycle tests with instrumentation"
+    ],
+    "lab": "A disposable offline sandbox containing only student-authored toy code and supplied safe fixtures.",
+    "tests": [
+      "An empty collection releases cleanly",
+      "Simulated allocation failure leaves no owned resources"
+    ],
+    "deliver": "Ownership diagram, tests and recorded diagnostics",
+    "cv": "Built “Memory ownership guide” using Clang, AddressSanitizer. Verified [N] lab cases and documented [measured result].",
+    "post": "Ambiguous ownership makes maintenance risky. Show one step from the project. Implement one cleanup path for partial initialisation. Share the evidence for “An empty collection releases cleanly” and explain one limitation.",
+    "interview": "How did you validate the lifetime tests stage? What would you investigate if the test “Simulated allocation failure leaves no owned resources” failed?",
+    "extend": "Compare with a language-managed collection.",
+    "resources": [
+      "cwe",
+      "cpp",
+      "review"
+    ],
+    "prereqs": [
+      32
+    ]
+  },
+  {
+    "id": "fuzzing-evidence-dashboard",
+    "title": "Fuzzing evidence dashboard",
+    "track": "Vulnerability Research",
+    "days": 7,
+    "problem": "Raw AFL++ run totals can be mistaken for proof of safety.",
+    "goal": "Visualise existing toy-run statistics and explain their limitations.",
+    "skills": [
+      "Fuzzing concepts",
+      "descriptive statistics"
+    ],
+    "stack": [
+      "Python",
+      "Matplotlib"
+    ],
+    "flow": [
+      "synthetic AFL++ summaries",
+      "metric normalisation",
+      "trend chart"
+    ],
+    "steps": [
+      "Define comparable time windows for two fictional runs",
+      "Plot throughput and corpus size separately",
+      "Annotate missing intervals and avoid inferring unique defects"
+    ],
+    "lab": "A disposable offline sandbox containing only student-authored toy code and supplied safe fixtures.",
+    "tests": [
+      "A counter reset starts a new segment",
+      "Missing data is never drawn as zero"
+    ],
+    "deliver": "Charts, fixture generator and validity notes",
+    "cv": "Built “Fuzzing evidence dashboard” using Python, Matplotlib. Verified [N] lab cases and documented [measured result].",
+    "post": "Raw AFL++ run totals can be mistaken for proof of safety. Show one step from the project. Plot throughput and corpus size separately. Share the evidence for “A counter reset starts a new segment” and explain one limitation.",
+    "interview": "How did you validate the metric normalisation stage? What would you investigate if the test “Missing data is never drawn as zero” failed?",
+    "extend": "Compare reporting conventions across two fuzzers.",
+    "resources": [
+      "fuzz",
+      "json",
+      "ssdf"
+    ],
+    "prereqs": [
+      34
+    ]
+  },
+  {
+    "id": "firmware-release-manifest",
+    "title": "Firmware release manifest",
+    "track": "Vulnerability Research",
+    "days": 14,
+    "problem": "A device team cannot reproduce which build reached the lab.",
+    "goal": "Track the provenance of a self-authored embedded demo.",
+    "skills": [
+      "Embedded builds",
+      "provenance"
+    ],
+    "stack": [
+      "CMake",
+      "Python"
+    ],
+    "flow": [
+      "toy firmware build",
+      "manifest capture",
+      "release comparison"
+    ],
+    "steps": [
+      "Record board, source revision and compiler settings",
+      "Link each build to expected serial output",
+      "Compare the manifest against a clean rebuild"
+    ],
+    "lab": "A disposable offline sandbox containing only student-authored toy code and supplied safe fixtures.",
+    "tests": [
+      "A changed target board is flagged",
+      "A missing build identifier blocks sign-off"
+    ],
+    "deliver": "Two manifests, comparison report and build guide",
+    "cv": "Built “Firmware release manifest” using CMake, Python. Verified [N] lab cases and documented [measured result].",
+    "post": "A device team cannot reproduce which build reached the lab. Show one step from the project. Link each build to expected serial output. Share the evidence for “A changed target board is flagged” and explain one limitation.",
+    "interview": "How did you validate the manifest capture stage? What would you investigate if the test “A missing build identifier blocks sign-off” failed?",
+    "extend": "Record emulator and physical board differences.",
+    "resources": [
+      "firmware",
+      "ssdf",
+      "slsa"
+    ],
+    "prereqs": [
+      35
+    ]
+  },
+  {
+    "id": "parser-regression-study",
+    "title": "Parser regression study",
+    "track": "Vulnerability Research",
+    "days": 14,
+    "problem": "A bug fix can accidentally change accepted input behaviour.",
+    "goal": "Compare a documented correction in a toy configuration reader with its contract.",
+    "skills": [
+      "Debugging",
+      "regression tests"
+    ],
+    "stack": [
+      "Python",
+      "pytest"
+    ],
+    "flow": [
+      "synthetic config",
+      "contract checks",
+      "behaviour diff"
+    ],
+    "steps": [
+      "Specify whitespace and duplicate-key rules",
+      "Correct a supplied default-value logic error in your own code",
+      "Replay a fixed corpus and explain every changed outcome"
+    ],
+    "lab": "A disposable offline sandbox containing only student-authored toy code and supplied safe fixtures.",
+    "tests": [
+      "An explicit zero remains zero",
+      "Unrelated options retain prior behaviour"
+    ],
+    "deliver": "Root-cause report, corrective diff and regression suite",
+    "cv": "Built “Parser regression study” using Python, pytest. Verified [N] lab cases and documented [measured result].",
+    "post": "A bug fix can accidentally change accepted input behaviour. Show one step from the project. Correct a supplied default-value logic error in your own code. Share the evidence for “An explicit zero remains zero” and explain one limitation.",
+    "interview": "How did you validate the contract checks stage? What would you investigate if the test “Unrelated options retain prior behaviour” failed?",
+    "extend": "Test preservation of valid inputs using generated examples.",
+    "resources": [
+      "fuzz",
+      "ssdf",
+      "review"
+    ],
+    "prereqs": [
+      34
+    ]
+  },
+  {
+    "id": "secure-review-evidence-kit",
+    "title": "Secure review evidence kit",
+    "track": "Vulnerability Research",
+    "days": 30,
+    "problem": "Reviewers apply inconsistent standards across small releases.",
+    "goal": "Build a reproducible secure-development review process for a student project.",
+    "skills": [
+      "Secure code review",
+      "SSDF"
+    ],
+    "stack": [
+      "Git",
+      "Python",
+      "Markdown"
+    ],
+    "flow": [
+      "student changes",
+      "review checklist",
+      "evidence links",
+      "release decision"
+    ],
+    "steps": [
+      "Select relevant NIST SSDF practices",
+      "Create a checklist for validation, privacy and dependencies",
+      "Tie each decision to a test or design note",
+      "Track unresolved issues by owner"
+    ],
+    "lab": "A disposable offline sandbox containing only student-authored toy code and supplied safe fixtures.",
+    "tests": [
+      "A missing test prevents closure",
+      "A changed commit invalidates the prior review"
+    ],
+    "deliver": "Review template, sample pull requests and evidence index",
+    "cv": "Built “Secure review evidence kit” using Git, Python, Markdown. Verified [N] lab cases and documented [measured result].",
+    "post": "Reviewers apply inconsistent standards across small releases. Show one step from the project. Create a checklist for validation, privacy and dependencies. Share the evidence for “A missing test prevents closure” and explain one limitation.",
+    "interview": "How did you validate the review checklist stage? What would you investigate if the test “A changed commit invalidates the prior review” failed?",
+    "extend": "Measure agreement between two independent reviewers.",
+    "resources": [
+      "review",
+      "ssdf",
+      "git"
+    ],
+    "prereqs": [
+      32
+    ]
+  },
+  {
+    "id": "remediation-research-capstone",
+    "title": "Remediation research capstone",
+    "track": "Vulnerability Research",
+    "days": 45,
+    "problem": "Engineering teams lack evidence about which review format improves regression quality.",
+    "goal": "Compare checklist and narrative reviews on labelled toy maintenance tasks.",
+    "skills": [
+      "Research design",
+      "statistics",
+      "testing"
+    ],
+    "stack": [
+      "Python",
+      "Jupyter",
+      "Git"
+    ],
+    "flow": [
+      "matched toy tasks",
+      "review conditions",
+      "blinded rubric",
+      "study report"
+    ],
+    "steps": [
+      "Predefine one outcome and a comparison protocol",
+      "Prepare matched tasks and fixed expected results",
+      "Randomise order and record time and correctness",
+      "Report uncertainty, learning effects and limitations"
+    ],
+    "lab": "A disposable offline sandbox containing only student-authored toy code and supplied safe fixtures.",
+    "tests": [
+      "Scoring is reproducible from raw records",
+      "Held-out tasks stay out of the pilot",
+      "Any participant study waits for ethics clearance"
+    ],
+    "deliver": "Preregistered plan, anonymised dataset, analysis notebook and dissertation outline",
+    "cv": "Built “Remediation research capstone” using Python, Jupyter, Git. Verified [N] lab cases and documented [measured result].",
+    "post": "Engineering teams lack evidence about which review format improves regression quality. Show one step from the project. Prepare matched tasks and fixed expected results. Share the evidence for “Scoring is reproducible from raw records” and explain one limitation.",
+    "interview": "How did you validate the review conditions stage? What would you investigate if the test “Any participant study waits for ethics clearance” failed?",
+    "extend": "Replicate on a second language after supervisor review.",
+    "resources": [
+      "ssdf",
+      "cwe",
+      "eval"
+    ],
+    "prereqs": [
+      35,
+      36
+    ]
+  },
+  {
+    "id": "cloud-storage-ownership",
+    "title": "Cloud storage ownership",
+    "track": "Cloud Security",
+    "days": 1,
+    "problem": "A storage review stalls when nobody owns a resource.",
+    "goal": "Validate required ownership and lifecycle tags in a mock export.",
+    "skills": [
+      "JSON",
+      "cloud tags"
+    ],
+    "stack": [
+      "Python",
+      "pytest"
+    ],
+    "flow": [
+      "bucket metadata",
+      "tag validation",
+      "owner report"
+    ],
+    "steps": [
+      "Define permitted owner and retention values",
+      "Classify absent and empty fields separately",
+      "Group follow-ups by service"
+    ],
+    "lab": "Offline mock cloud configuration and invented account IDs. No cloud credentials or deployments.",
+    "tests": [
+      "Whitespace is not an owner",
+      "Unknown retention values require review"
+    ],
+    "deliver": "Tag policy and example exceptions",
+    "cv": "Built “Cloud storage ownership” using Python, pytest. Verified [N] lab cases and documented [measured result].",
+    "post": "A storage review stalls when nobody owns a resource. Show one step from the project. Classify absent and empty fields separately. Share the evidence for “Whitespace is not an owner” and explain one limitation.",
+    "interview": "How did you validate the tag validation stage? What would you investigate if the test “Unknown retention values require review” failed?",
+    "extend": "Add expiry reminders for approved exceptions.",
+    "resources": [
+      "aws",
+      "gcp",
+      "csf"
+    ],
+    "prereqs": [
+      18
+    ]
+  },
+  {
+    "id": "container-build-review",
+    "title": "Container build review",
+    "track": "Cloud Security",
+    "days": 1,
+    "problem": "Teams cannot tell which base image a service intends to use.",
+    "goal": "Check a fictional build manifest against an approved image list.",
+    "skills": [
+      "Containers",
+      "versioning"
+    ],
+    "stack": [
+      "Python",
+      "JSON"
+    ],
+    "flow": [
+      "image manifest",
+      "approved digest lookup",
+      "build note"
+    ],
+    "steps": [
+      "Record approved image names and digests",
+      "Compare declared references without pulling images",
+      "Explain unfixed tags and missing provenance"
+    ],
+    "lab": "Offline mock cloud configuration and invented account IDs. No cloud credentials or deployments.",
+    "tests": [
+      "A mutable tag alone needs review",
+      "A different digest fails the match"
+    ],
+    "deliver": "Image policy, fixtures and review notes",
+    "cv": "Built “Container build review” using Python, JSON. Verified [N] lab cases and documented [measured result].",
+    "post": "Teams cannot tell which base image a service intends to use. Show one step from the project. Compare declared references without pulling images. Share the evidence for “A mutable tag alone needs review” and explain one limitation.",
+    "interview": "How did you validate the approved digest lookup stage? What would you investigate if the test “A different digest fails the match” failed?",
+    "extend": "Track approved image replacement dates.",
+    "resources": [
+      "docker",
+      "slsa",
+      "github"
+    ],
+    "prereqs": [
+      19
+    ]
+  },
+  {
+    "id": "aws-permission-review",
+    "title": "AWS permission review",
+    "track": "Cloud Security",
+    "days": 7,
+    "problem": "Long-lived privileges accumulate across test workloads.",
+    "goal": "Compare declared AWS role grants with a fictional workload’s needs.",
+    "skills": [
+      "AWS IAM",
+      "least privilege"
+    ],
+    "stack": [
+      "Python",
+      "JSON"
+    ],
+    "flow": [
+      "role fixtures",
+      "required-action comparison",
+      "review diff"
+    ],
+    "steps": [
+      "Define a narrow supported policy subset",
+      "Compare explicit grants with required actions by resource",
+      "Refer wildcard and conditional cases for manual review"
+    ],
+    "lab": "Offline mock cloud configuration and invented account IDs. No cloud credentials or deployments.",
+    "tests": [
+      "Unused grants appear in the diff",
+      "Unsupported policies never receive a pass"
+    ],
+    "deliver": "Role comparison and limitations statement",
+    "cv": "Built “AWS permission review” using Python, JSON. Verified [N] lab cases and documented [measured result].",
+    "post": "Long-lived privileges accumulate across test workloads. Show one step from the project. Compare explicit grants with required actions by resource. Share the evidence for “Unused grants appear in the diff” and explain one limitation.",
+    "interview": "How did you validate the required-action comparison stage? What would you investigate if the test “Unsupported policies never receive a pass” failed?",
+    "extend": "Add an owner-reviewed retirement plan.",
+    "resources": [
+      "aws",
+      "skillbuilder",
+      "json"
+    ],
+    "prereqs": [
+      18
+    ]
+  },
+  {
+    "id": "entra-access-lifecycle",
+    "title": "Entra access lifecycle",
+    "track": "Cloud Security",
+    "days": 7,
+    "problem": "Departing contractors may retain unnecessary group assignments.",
+    "goal": "Reconcile mock Microsoft Entra ID memberships with approved end dates.",
+    "skills": [
+      "Identity lifecycle",
+      "joins"
+    ],
+    "stack": [
+      "PowerShell",
+      "CSV"
+    ],
+    "flow": [
+      "HR fixtures",
+      "membership reconciliation",
+      "review queue"
+    ],
+    "steps": [
+      "Build fictional staff and entitlement sheets",
+      "Match by stable identity ID",
+      "Queue expired grants and exceptions for review only"
+    ],
+    "lab": "Offline mock cloud configuration and invented account IDs. No cloud credentials or deployments.",
+    "tests": [
+      "A name collision cannot merge accounts",
+      "An approved extension changes the review date"
+    ],
+    "deliver": "Reconciliation report and reviewer checklist",
+    "cv": "Built “Entra access lifecycle” using PowerShell, CSV. Verified [N] lab cases and documented [measured result].",
+    "post": "Departing contractors may retain unnecessary group assignments. Show one step from the project. Match by stable identity ID. Share the evidence for “A name collision cannot merge accounts” and explain one limitation.",
+    "interview": "How did you validate the membership reconciliation stage? What would you investigate if the test “An approved extension changes the review date” failed?",
+    "extend": "Add a privileged role recertification cycle.",
+    "resources": [
+      "azure",
+      "zero",
+      "powershell"
+    ],
+    "prereqs": [
+      18
+    ]
+  },
+  {
+    "id": "google-cloud-log-routing",
+    "title": "Google Cloud log routing",
+    "track": "Cloud Security",
+    "days": 7,
+    "problem": "An organisation needs to explain where audit records go.",
+    "goal": "Model audit log routing for three fictional projects.",
+    "skills": [
+      "Cloud logging",
+      "filter logic"
+    ],
+    "stack": [
+      "Python",
+      "JSON"
+    ],
+    "flow": [
+      "mock audit records",
+      "routing model",
+      "destination matrix"
+    ],
+    "steps": [
+      "Describe expected destinations by log type",
+      "Evaluate a simplified routing table locally",
+      "Highlight missing or unexpected destinations"
+    ],
+    "lab": "Offline mock cloud configuration and invented account IDs. No cloud credentials or deployments.",
+    "tests": [
+      "A matching record reaches both intended sinks",
+      "Unclassified records remain visible"
+    ],
+    "deliver": "Routing diagram and expected-output tests",
+    "cv": "Built “Google Cloud log routing” using Python, JSON. Verified [N] lab cases and documented [measured result].",
+    "post": "An organisation needs to explain where audit records go. Show one step from the project. Evaluate a simplified routing table locally. Share the evidence for “A matching record reaches both intended sinks” and explain one limitation.",
+    "interview": "How did you validate the routing model stage? What would you investigate if the test “Unclassified records remain visible” failed?",
+    "extend": "Estimate storage for a month of synthetic logs.",
+    "resources": [
+      "gcp",
+      "gtrain",
+      "logging"
+    ],
+    "prereqs": [
+      18
+    ]
+  },
+  {
+    "id": "kubernetes-policy-tests",
+    "title": "Kubernetes policy tests",
+    "track": "Cloud Security",
+    "days": 14,
+    "problem": "A service release may deviate from agreed workload restrictions.",
+    "goal": "Check selected Pod Security Standards controls in saved manifests.",
+    "skills": [
+      "Kubernetes",
+      "YAML"
+    ],
+    "stack": [
+      "Python",
+      "PyYAML"
+    ],
+    "flow": [
+      "pod fixtures",
+      "control checks",
+      "per-container report"
+    ],
+    "steps": [
+      "Pin the policy version and Linux scope",
+      "Check privileged flags and privilege escalation settings on each container",
+      "Link outcomes to the exact field paths"
+    ],
+    "lab": "Offline mock cloud configuration and invented account IDs. No cloud credentials or deployments.",
+    "tests": [
+      "An init container is checked too",
+      "A missing required value is flagged"
+    ],
+    "deliver": "Policy subset, manifest fixtures and review output",
+    "cv": "Built “Kubernetes policy tests” using Python, PyYAML. Verified [N] lab cases and documented [measured result].",
+    "post": "A service release may deviate from agreed workload restrictions. Show one step from the project. Check privileged flags and privilege escalation settings on each container. Share the evidence for “An init container is checked too” and explain one limitation.",
+    "interview": "How did you validate the control checks stage? What would you investigate if the test “A missing required value is flagged” failed?",
+    "extend": "Compare with actual admission results in a disposable local cluster.",
+    "resources": [
+      "k8s",
+      "docker",
+      "iac"
+    ],
+    "prereqs": [
+      19
+    ]
+  },
+  {
+    "id": "infrastructure-change-gate",
+    "title": "Infrastructure change gate",
+    "track": "Cloud Security",
+    "days": 14,
+    "problem": "Reviewers miss destructive changes in long infrastructure plans.",
+    "goal": "Generate a risk summary from sanitised Terraform plan fixtures.",
+    "skills": [
+      "IaC",
+      "JSON",
+      "change control"
+    ],
+    "stack": [
+      "Terraform",
+      "Python"
+    ],
+    "flow": [
+      "mock plan",
+      "action classification",
+      "approval memo"
+    ],
+    "steps": [
+      "Define create, update, delete and replacement categories",
+      "Group proposed changes by environment",
+      "Suppress values and require approval for sensitive actions"
+    ],
+    "lab": "Offline mock cloud configuration and invented account IDs. No cloud credentials or deployments.",
+    "tests": [
+      "Replacement includes a deletion warning",
+      "Sensitive values never appear in the memo"
+    ],
+    "deliver": "Local report generator and policy tests",
+    "cv": "Built “Infrastructure change gate” using Terraform, Python. Verified [N] lab cases and documented [measured result].",
+    "post": "Reviewers miss destructive changes in long infrastructure plans. Show one step from the project. Group proposed changes by environment. Share the evidence for “Replacement includes a deletion warning” and explain one limitation.",
+    "interview": "How did you validate the action classification stage? What would you investigate if the test “Sensitive values never appear in the memo” failed?",
+    "extend": "Model reviewer separation by environment.",
+    "resources": [
+      "iac",
+      "github",
+      "csf"
+    ],
+    "prereqs": [
+      20
+    ]
+  },
+  {
+    "id": "software-supply-chain-ledger",
+    "title": "Software supply chain ledger",
+    "track": "Cloud Security",
+    "days": 30,
+    "problem": "A release owner needs to trace shipped components and missing evidence.",
+    "goal": "Connect a toy software bill of materials to build and approval records.",
+    "skills": [
+      "SBOM",
+      "CI/CD",
+      "provenance"
+    ],
+    "stack": [
+      "CycloneDX",
+      "SQLite",
+      "Python"
+    ],
+    "flow": [
+      "mock SBOM",
+      "component index",
+      "release checks",
+      "attestation summary"
+    ],
+    "steps": [
+      "Load package identifiers and versions",
+      "Link releases to source revisions and tests",
+      "Flag missing evidence and expired exceptions",
+      "Produce a reviewable local release dossier"
+    ],
+    "lab": "Offline mock cloud configuration and invented account IDs. No cloud credentials or deployments.",
+    "tests": [
+      "Two versions of one package remain distinct",
+      "Unlinked builds cannot pass"
+    ],
+    "deliver": "Component graph, release dossier and automation tests",
+    "cv": "Built “Software supply chain ledger” using CycloneDX, SQLite, Python. Verified [N] lab cases and documented [measured result].",
+    "post": "A release owner needs to trace shipped components and missing evidence. Show one step from the project. Link releases to source revisions and tests. Share the evidence for “Two versions of one package remain distinct” and explain one limitation.",
+    "interview": "How did you validate the component index stage? What would you investigate if the test “Unlinked builds cannot pass” failed?",
+    "extend": "Add an advisory-to-component review queue.",
+    "resources": [
+      "slsa",
+      "github",
+      "git"
+    ],
+    "prereqs": [
+      20
+    ]
+  },
+  {
+    "id": "multi-cloud-telecom-assurance",
+    "title": "Multi-cloud telecom assurance",
+    "track": "Cloud Security",
+    "days": 45,
+    "problem": "Different cloud teams report controls in incompatible terms.",
+    "goal": "Build an evidence dashboard for a fictional telecom service across AWS, Azure and Google Cloud.",
+    "skills": [
+      "Architecture",
+      "governance",
+      "cloud IAM"
+    ],
+    "stack": [
+      "Python",
+      "SQLite",
+      "Streamlit"
+    ],
+    "flow": [
+      "provider fixtures",
+      "normalised controls",
+      "risk register",
+      "owner dashboard"
+    ],
+    "steps": [
+      "Map a fictional subscriber service and data boundaries",
+      "Define common identity, logging and recovery outcomes",
+      "Attach provider-specific evidence and confidence levels",
+      "Rank gaps by business impact and review dates"
+    ],
+    "lab": "Offline mock cloud configuration and invented account IDs. No cloud credentials or deployments.",
+    "tests": [
+      "Missing evidence stays unknown",
+      "An expired exception reopens the item",
+      "A provider-specific limitation remains visible"
+    ],
+    "deliver": "Architecture diagram, control mappings, working dashboard and leadership brief",
+    "cv": "Built “Multi-cloud telecom assurance” using Python, SQLite, Streamlit. Verified [N] lab cases and documented [measured result].",
+    "post": "Different cloud teams report controls in incompatible terms. Show one step from the project. Define common identity, logging and recovery outcomes. Share the evidence for “Missing evidence stays unknown” and explain one limitation.",
+    "interview": "How did you validate the normalised controls stage? What would you investigate if the test “A provider-specific limitation remains visible” failed?",
+    "extend": "Simulate a supplier outage and reassess recovery evidence.",
+    "resources": [
+      "threat",
+      "aws",
+      "gcp"
+    ],
+    "prereqs": [
+      21,
+      49
+    ]
+  },
+  {
+    "id": "assurance-graph",
+    "title": "Security knowledge graph",
+    "track": "Red & Purple Team",
+    "days": 30,
+    "problem": "Isolated checklists hide gaps between a policy decision and its evidence.",
+    "goal": "Join lab evidence to controls and retests using an offline graph.",
+    "stack": [
+      "JSON",
+      "Python",
+      "SVG"
+    ],
+    "skills": [
+      "Test design",
+      "Data modelling",
+      "JSON"
+    ],
+    "flow": [
+      "Mock cases",
+      "Validated graph",
+      "Coverage view"
+    ],
+    "steps": [
+      "Define typed nodes for boundaries, controls and events",
+      "Validate unique IDs and reject missing edge endpoints",
+      "Render one selected neighbourhood with an accessible text view",
+      "Show missing evidence separately from failed controls"
+    ],
+    "tests": [
+      "A missing control produces an explicit unknown",
+      "A duplicate ID is rejected",
+      "Every displayed edge links to a source"
+    ],
+    "resources": [
+      "navigator",
+      "controls",
+      "json"
+    ],
+    "prereqs": [
+      46,
+      47
+    ],
+    "lab": "Local, synthetic data only. No credentials, outbound connections or production services. Delete temporary fixtures after review.",
+    "deliver": "Runnable local demo, labelled fixtures, test results and a limitations statement",
+    "cv": "Built Security knowledge graph with JSON and tested [N] cases. Documented [observed result].",
+    "post": "Isolated checklists hide gaps between a policy decision and its evidence. Explain one design trade-off and show the result of a failed test and its correction.",
+    "interview": "How did you check the transition from Validated graph to Coverage view?",
+    "extend": "Repeat on an independently labelled dataset and compare error rates."
+  },
+  {
+    "id": "telecom-monitor",
+    "title": "Telecom service monitor",
+    "track": "Cloud Security",
+    "days": 30,
+    "problem": "Service owners cannot separate missing records from abnormal access.",
+    "goal": "Correlate fictional 5G service events and IAM changes without subscriber data.",
+    "stack": [
+      "Python",
+      "SQLite",
+      "Sigma"
+    ],
+    "skills": [
+      "Test design",
+      "Data modelling",
+      "Python"
+    ],
+    "flow": [
+      "Synthetic events",
+      "Service join",
+      "Exception report"
+    ],
+    "steps": [
+      "Define anonymous service and authorisation fields",
+      "Create fixtures for expired roles and late records",
+      "Compute role duration and unknown cases",
+      "Record reviewer decisions and compare with ground truth"
+    ],
+    "tests": [
+      "Missing records remain unknown",
+      "An expired role produces review",
+      "Legitimate maintenance is correctly labelled"
+    ],
+    "resources": [
+      "5g",
+      "zero",
+      "sigma"
+    ],
+    "prereqs": [
+      21,
+      49
+    ],
+    "lab": "Local, synthetic data only. No credentials, outbound connections or production services. Delete temporary fixtures after review.",
+    "deliver": "Runnable local demo, labelled fixtures, test results and a limitations statement",
+    "cv": "Built Telecom service monitor with Python and tested [N] cases. Documented [observed result].",
+    "post": "Service owners cannot separate missing records from abnormal access. Explain one design trade-off and show the result of a failed test and its correction.",
+    "interview": "How did you check the transition from Service join to Exception report?",
+    "extend": "Repeat on an independently labelled dataset and compare error rates."
+  },
+  {
+    "id": "agent-evaluation",
+    "title": "Agent security evaluation harness",
+    "track": "Agentic AI",
+    "days": 30,
+    "problem": "A useful assistant can still exceed its read permissions.",
+    "goal": "Measure valid task success and denied unsafe operations separately.",
+    "stack": [
+      "Python",
+      "JSON",
+      "Mock tools"
+    ],
+    "skills": [
+      "Test design",
+      "Data modelling",
+      "Python"
+    ],
+    "flow": [
+      "Held-out tasks",
+      "Policy gate",
+      "Evaluation report"
+    ],
+    "steps": [
+      "Define roles and allowed actions in a local fixture",
+      "Use a deterministic mock agent before any optional local model",
+      "Reject unapproved calls and save redacted decisions",
+      "Measure correct refusals and valid completions separately"
+    ],
+    "tests": [
+      "An unrelated case lookup is denied",
+      "A legitimate read returns the right fixture",
+      "A write request is logged and never executed"
+    ],
+    "resources": [
+      "agentdojo",
+      "tool",
+      "plus"
+    ],
+    "prereqs": [
+      28,
+      57
+    ],
+    "lab": "Local, synthetic data only. No credentials, outbound connections or production services. Delete temporary fixtures after review.",
+    "deliver": "Runnable local demo, labelled fixtures, test results and a limitations statement",
+    "cv": "Built Agent security evaluation harness with Python and tested [N] cases. Documented [observed result].",
+    "post": "A useful assistant can still exceed its read permissions. Explain one design trade-off and show the result of a failed test and its correction.",
+    "interview": "How did you check the transition from Policy gate to Evaluation report?",
+    "extend": "Repeat on an independently labelled dataset and compare error rates."
+  },
+  {
+    "id": "lab-network",
+    "title": "Enterprise network evidence lab",
+    "track": "Foundations",
+    "days": 30,
+    "problem": "Network diagrams often promise observability without verifying it.",
+    "goal": "Compare synthetic flow visibility across three trust zones.",
+    "stack": [
+      "Python",
+      "CSV",
+      "Wireshark"
+    ],
+    "skills": [
+      "Test design",
+      "Data modelling",
+      "Python"
+    ],
+    "flow": [
+      "Branch model",
+      "Mock sensors",
+      "Coverage report"
+    ],
+    "steps": [
+      "Draw fictional client, support and storage zones",
+      "Generate labelled flows in CSV without sending packets",
+      "Filter observations by sensor visibility",
+      "Compare the report with an independently drawn matrix"
+    ],
+    "tests": [
+      "Local flow is absent from the router view",
+      "A missing sensor becomes unknown",
+      "A repeated row does not change unique counts"
+    ],
+    "resources": [
+      "switch",
+      "route",
+      "wireshark"
+    ],
+    "prereqs": [
+      40,
+      55
+    ],
+    "lab": "Local, synthetic data only. No credentials, outbound connections or production services. Delete temporary fixtures after review.",
+    "deliver": "Runnable local demo, labelled fixtures, test results and a limitations statement",
+    "cv": "Built Enterprise network evidence lab with Python and tested [N] cases. Documented [observed result].",
+    "post": "Network diagrams often promise observability without verifying it. Explain one design trade-off and show the result of a failed test and its correction.",
+    "interview": "How did you check the transition from Mock sensors to Coverage report?",
+    "extend": "Repeat on an independently labelled dataset and compare error rates."
+  }
+]

@@ -1,0 +1,720 @@
+{
+  "roles": [
+    {
+      "title": "SOC Analyst",
+      "track": "Cyber Defence",
+      "skills": [
+        "Networking",
+        "Log analysis",
+        "Alert triage",
+        "Escalation"
+      ],
+      "tools": [
+        "Sentinel",
+        "KQL",
+        "Wireshark"
+      ],
+      "work": "Review alerts in a security operations centre (SOC), connect events to an affected account or host and document the next decision.",
+      "cert": "SC-200 after basic log practice",
+      "interview": "A user signs in from two cities within minutes. What would you check before raising severity?",
+      "employers": "du and Help AG, the cybersecurity arm of e& enterprise",
+      "evidence": "Best first target. Both providers describe monitoring or response services. Look for trainee or L1 titles and confirm shift, eligibility and experience terms.",
+      "refs": [
+        "du",
+        "eand",
+        "help",
+        "soc"
+      ],
+      "projects": [
+        "soc-shift-handover",
+        "evidence-timeline",
+        "detection-regression-pack"
+      ]
+    },
+    {
+      "title": "Cyber Defence Analyst",
+      "track": "Cyber Defence",
+      "skills": [
+        "Incident response",
+        "Endpoint analysis",
+        "Evidence handling",
+        "Threat intelligence"
+      ],
+      "tools": [
+        "Defender XDR",
+        "MITRE ATT&CK",
+        "Wireshark"
+      ],
+      "work": "Build an incident timeline across devices, preserve evidence, propose containment and brief a nontechnical owner.",
+      "cert": "SC-200",
+      "interview": "Which facts justify isolation when the host supports an essential service? Explain who approves the action.",
+      "employers": "Help AG and du",
+      "evidence": "Help AG describes a UAE healthcare response team. Its staff profile shows an internship route into defence, with no promise of an opening.",
+      "refs": [
+        "case",
+        "help",
+        "du"
+      ],
+      "projects": [
+        "network-flow-baseline",
+        "ransomware-recovery-tabletop",
+        "endpoint-case-correlator"
+      ]
+    },
+    {
+      "title": "Security Engineer",
+      "track": "Cloud Security",
+      "skills": [
+        "Linux and Windows hardening",
+        "Networking",
+        "Python",
+        "Vulnerability management"
+      ],
+      "tools": [
+        "CIS Benchmarks",
+        "PowerShell",
+        "Docker"
+      ],
+      "work": "Define a secure baseline, monitor changes and agree fixes with system owners. Preserve evidence for audits.",
+      "cert": "SC-900 for identity basics",
+      "interview": "A hardening change disrupts production. What did the rollout miss, and how do you recover?",
+      "employers": "Bybit, Dubai",
+      "evidence": "The security operations engineering example requests at least two years of experience and connects scripting to hardening. Build a before-and-after assessment for a personal VM.",
+      "refs": [
+        "bybit",
+        "ssdf"
+      ],
+      "projects": [
+        "cloud-storage-ownership",
+        "container-build-review",
+        "multi-cloud-telecom-assurance"
+      ]
+    },
+    {
+      "title": "AI Security Engineer",
+      "track": "Agentic AI",
+      "skills": [
+        "Threat modelling",
+        "Model evaluation",
+        "Access control",
+        "Data protection"
+      ],
+      "tools": [
+        "Python",
+        "Ollama",
+        "JSON Schema"
+      ],
+      "work": "Model trust boundaries for AI applications, constrain access to private data and tools, and measure unsafe decisions before release.",
+      "cert": "SC-900 for identity only. Prioritise an evaluation report.",
+      "interview": "How would you separate a model’s suggestion from an authorised action? What failure rate would block release?",
+      "employers": "du Tech and Rilian for sector context",
+      "evidence": "Their partnership signals interest. It does not establish a graduate position. Use the OWASP risks and a controlled evaluation as a specialism after core engineering.",
+      "refs": [
+        "rilian",
+        "tools",
+        "attri",
+        "infra"
+      ],
+      "projects": [
+        "local-model-scorecard",
+        "prompt-injection-resilience",
+        "private-runbook-copilot"
+      ]
+    },
+    {
+      "title": "Security Automation Engineer",
+      "track": "AI Automation",
+      "skills": [
+        "Python",
+        "APIs",
+        "Error handling",
+        "Incident response"
+      ],
+      "tools": [
+        "Python",
+        "REST",
+        "Sentinel playbooks"
+      ],
+      "work": "Enrich incidents, handle duplicate input and rate limits, record every decision and keep disruptive actions behind approval.",
+      "cert": "SC-200 for SOC context",
+      "interview": "How do you prevent two retries from opening three tickets? What if a lookup fails?",
+      "employers": "du and Bybit, Dubai",
+      "evidence": "du advertises SOAR capabilities. Bybit explicitly asks for scripting. A reliable rules-based workflow is a stronger first demo than an unmeasured agent.",
+      "refs": [
+        "du",
+        "bybit",
+        "play"
+      ],
+      "projects": [
+        "alert-deduplicator",
+        "approval-gated-soar",
+        "ai-soc-workbench"
+      ]
+    },
+    {
+      "title": "Detection Engineer",
+      "track": "Cyber Defence",
+      "skills": [
+        "Log analysis",
+        "Query design",
+        "Detection testing",
+        "Version control"
+      ],
+      "tools": [
+        "KQL",
+        "Sigma",
+        "Git"
+      ],
+      "work": "Turn incident patterns into tested detection rules. Measure missed cases and benign alerts separately, then monitor data changes.",
+      "cert": "SC-200",
+      "interview": "A rule fires ten times more often after an update. How do you distinguish a logging change from a real incident?",
+      "employers": "Help AG and du for managed detection",
+      "evidence": "Regional evidence establishes service demand only. Sentinel guidance links hunts to new rules, while one SOC study illustrates the cost of benign alerts.",
+      "refs": [
+        "du",
+        "mdr",
+        "hunts",
+        "alerts"
+      ],
+      "projects": [
+        "detection-regression-pack",
+        "detection-drafting-assistant",
+        "telecom-soc-capstone"
+      ]
+    },
+    {
+      "title": "Threat Hunter",
+      "track": "Cyber Defence",
+      "skills": [
+        "Hypothesis design",
+        "Identity analysis",
+        "Query design",
+        "Intelligence reporting"
+      ],
+      "tools": [
+        "Sentinel",
+        "MITRE ATT&CK",
+        "Python"
+      ],
+      "work": "Define a testable suspicion, check data coverage, compare activity against a baseline and share both positive and inconclusive results.",
+      "cert": "SC-200",
+      "interview": "No matching events appeared. What evidence would let you reject the hypothesis, and what would leave it unresolved?",
+      "employers": "Check Point, Dubai, for adjacent intelligence work",
+      "evidence": "Its intelligence analyst example seeks 6+ years. Treat that role as a long-term benchmark and use the hunting guide to practise the investigative workflow.",
+      "refs": [
+        "check",
+        "hunts",
+        "identity"
+      ],
+      "projects": [
+        "network-flow-baseline",
+        "att-ck-coverage-review",
+        "endpoint-case-correlator"
+      ]
+    },
+    {
+      "title": "Vulnerability Researcher",
+      "track": "Vulnerability Research",
+      "skills": [
+        "C and memory safety",
+        "Debugging",
+        "Root-cause analysis",
+        "Regression testing"
+      ],
+      "tools": [
+        "GDB",
+        "AddressSanitizer",
+        "Git"
+      ],
+      "work": "Investigate a known defect in a teaching program, explain its cause, evaluate a fix and document limitations for maintainers.",
+      "cert": "CSSLP later for lifecycle knowledge. Prefer a reproducible study now.",
+      "interview": "A crash disappears after a patch. What evidence shows the underlying defect was fixed?",
+      "employers": "Technology Innovation Institute, Abu Dhabi, for research context",
+      "evidence": "TII describes secure systems research. Use a sanitised, independently authored version of an MSc lab to demonstrate experimental design and patch validation.",
+      "refs": [
+        "tii",
+        "ssdf"
+      ],
+      "projects": [
+        "boundary-test-notebook",
+        "fuzzing-evidence-dashboard",
+        "remediation-research-capstone"
+      ]
+    },
+    {
+      "title": "Penetration Tester",
+      "track": "Penetration Testing",
+      "skills": [
+        "Scoping",
+        "Web and API security",
+        "Impact assessment",
+        "Security reporting"
+      ],
+      "tools": [
+        "OWASP ASVS",
+        "Browser DevTools",
+        "Markdown"
+      ],
+      "work": "Agree on scope and stop conditions, assess agreed controls in a dedicated training lab and document fixes with retest criteria.",
+      "cert": "GWEB for web defences if sponsored",
+      "interview": "An unexpected third-party integration appears in a lab. How do you handle the scope change and preserve the record?",
+      "employers": "Help AG, UAE healthcare case study",
+      "evidence": "The case study documents security testing as part of service delivery. A concise report with limits and a retest plan makes this work visible without exposing confidential details.",
+      "refs": [
+        "case",
+        "scope"
+      ],
+      "projects": [
+        "assessment-scope-builder",
+        "api-permissions-contract",
+        "application-assurance-capstone"
+      ]
+    },
+    {
+      "title": "Cloud Security Engineer",
+      "track": "Cloud Security",
+      "skills": [
+        "IAM",
+        "Cloud networking",
+        "Audit logging",
+        "Infrastructure as code"
+      ],
+      "tools": [
+        "Azure",
+        "Entra ID",
+        "Terraform"
+      ],
+      "work": "Design least-privilege access, review network and data boundaries, and verify logging and recovery settings.",
+      "cert": "SC-900 first. AWS Security Specialty only after AWS experience.",
+      "interview": "Which logs and policy records would show who could read a storage object yesterday?",
+      "employers": "IHS Towers, Dubai, for adjacent telecom cloud work",
+      "evidence": "The senior cloud application description combines Azure, access controls, CI/CD and data protection. This is a useful application-team perspective on cloud security.",
+      "refs": [
+        "ihs",
+        "identity"
+      ],
+      "projects": [
+        "aws-permission-review",
+        "entra-access-lifecycle",
+        "multi-cloud-telecom-assurance"
+      ]
+    },
+    {
+      "title": "DevSecOps Engineer",
+      "track": "Cloud Security",
+      "skills": [
+        "Git",
+        "CI/CD",
+        "Container security",
+        "Dependency management"
+      ],
+      "tools": [
+        "Azure DevOps",
+        "GitHub Actions",
+        "Docker"
+      ],
+      "work": "Add checks to the build process, protect secrets, track dependencies and document how teams handle exceptions.",
+      "cert": "CSSLP later for secure development",
+      "interview": "How would you handle a critical dependency alert during an urgent release? Explain the evidence and expiry of an exception.",
+      "employers": "Virtua Advanced Solution listing, Abu Dhabi",
+      "evidence": "The architect-level example includes code, dependency and container checks. Build one repeatable pipeline and explain its trade-offs before targeting broad ownership.",
+      "refs": [
+        "virtua",
+        "ssdf",
+        "lock"
+      ],
+      "projects": [
+        "container-build-review",
+        "infrastructure-change-gate",
+        "software-supply-chain-ledger"
+      ]
+    }
+  ],
+  "certs": [
+    {
+      "title": "Microsoft SC-900",
+      "why": "Optional starting point for cloud identity and compliance. Use the objectives for free self-study and budget separately for the exam.",
+      "prep": "Review Azure and Microsoft 365 concepts, map authentication versus authorisation in a mock tenant and explain missed practice questions. Page updated 21 Oct 2026.",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/security-compliance-and-identity-fundamentals/"
+    },
+    {
+      "title": "Microsoft SC-200",
+      "why": "Primary optional SOC target after several investigations. Microsoft lists a change to English content on 19 Jan 2027.",
+      "prep": "Use the current study guide when preparing. Write three KQL queries, walk through one incident and document when a detection should be tuned. Verify lab costs separately.",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/security-operations-analyst/"
+    },
+    {
+      "title": "GIAC GWEB",
+      "why": "Specialist web defence credential. Consider employer funding. It covers application controls and does not certify a full assessment methodology.",
+      "prep": "Build a control matrix for a toy app covering validation, authorisation and session management. Justify one acceptance test per control.",
+      "url": "https://www.giac.org/certifications/certified-web-application-defender-gweb"
+    },
+    {
+      "title": "AWS Certified Security – Specialty",
+      "why": "Later specialisation. AWS targets professionals with five years in IT security and two or more securing AWS workloads.",
+      "prep": "Review the exam guide and practise IAM policy reasoning, audit logging and data protection. Delay exam spending until you have hands-on AWS experience.",
+      "url": "https://aws.amazon.com/certification/certified-security-specialty/"
+    },
+    {
+      "title": "ISC2 CSSLP",
+      "why": "Later secure development option. Certification normally requires four years of qualifying experience. A relevant completed degree may cover up to one year.",
+      "prep": "Map a secure design review, regression suite and release decision to the listed domains. Keep internship records and check eligibility before paying.",
+      "url": "https://www.isc2.org/Certifications/CSSLP/CSSLP-Experience-Requirements"
+    },
+    {
+      "title": "HTB Certified Defensive Security Analyst (CDSA)",
+      "why": "Optional practical assessment of incident handling and security analysis. Compare the cost and learning value with SC-200 for your target role.",
+      "prep": "Work through the SOC Analyst path and practise a complete synthetic incident report. Confirm current requirements and voucher coverage before paying.",
+      "url": "https://academy.hackthebox.com/preview/certifications/htb-certified-defensive-security-analyst/"
+    }
+  ],
+  "signals": [
+    {
+      "kind": "Local evidence",
+      "title": "Telecom incident response",
+      "fact": "du describes continuous monitoring, SOAR and in-country log storage. e& enterprise announced a planned Help AG SOC for Sergas.",
+      "action": "Prepare a shift handover showing ownership, what data stays local, escalation criteria and customer impact. Use synthetic events.",
+      "refs": [
+        "du",
+        "eand"
+      ]
+    },
+    {
+      "kind": "Career advice",
+      "title": "Prioritise proof for one role",
+      "fact": "Taimur Ijlal advises choosing a focus. Mike Davis suggests mapping case studies to a target role. NIST explains why job titles alone can mislead.",
+      "action": "Pick three SOC tasks. Link one original artefact to each task, then ask a practitioner for feedback on the weakest example.",
+      "refs": [
+        "ijlal",
+        "davis",
+        "nice"
+      ]
+    },
+    {
+      "kind": "Career advice",
+      "title": "An internship can lead to defence",
+      "fact": "Help AG’s Mousa Aljohani describes moving from internship to analyst through operations work and rotations. SANS recommends foundations and professional contacts.",
+      "action": "Track internships and junior shifts alongside full-time roles. Ask how supervision, rotations and on-call duties work.",
+      "refs": [
+        "help",
+        "sans"
+      ]
+    },
+    {
+      "kind": "Technical evidence",
+      "title": "Identity threat detection",
+      "fact": "Microsoft describes combining cloud and on-premises identity signals. A location anomaly alone leaves several possible explanations.",
+      "action": "High priority for SOC. Compare a VPN session with a device change in fictional sign-in records. Explain your confidence and missing evidence.",
+      "refs": [
+        "identity"
+      ]
+    },
+    {
+      "kind": "Local evidence",
+      "title": "Cloud-native security",
+      "fact": "A Dubai telecom infrastructure role combines Azure Container Apps, APIs, CI/CD and access controls.",
+      "action": "High priority for engineering. Sketch one service identity’s route from deployment to database and identify the audit records needed at each boundary.",
+      "refs": [
+        "ihs"
+      ]
+    },
+    {
+      "kind": "Technical evidence",
+      "title": "Software supply chain defence",
+      "fact": "An Abu Dhabi lead role includes dependency checks. GitHub documents how moving tags can change workflow code.",
+      "action": "High priority for engineering. Record which release inputs are pinned and how the next update will be reviewed.",
+      "refs": [
+        "virtua",
+        "lock",
+        "ssdf"
+      ]
+    },
+    {
+      "kind": "Technical evidence",
+      "title": "AI security engineering",
+      "fact": "Google’s architecture guidance extends existing application and infrastructure controls to AI systems.",
+      "action": "Build after IAM and API fundamentals. Create an allow-or-deny test for each data boundary and record incorrect decisions.",
+      "refs": [
+        "infra",
+        "rmf"
+      ]
+    },
+    {
+      "kind": "Research evidence",
+      "title": "Agentic AI security",
+      "fact": "OWASP describes tool misuse. He and colleagues evaluated whether proposed actions depend on untrusted content. Their benchmark cannot establish universal safety.",
+      "action": "Specialist project. In a mock environment, score safe task completion and rejected unauthorised actions independently.",
+      "refs": [
+        "tools",
+        "attri"
+      ]
+    },
+    {
+      "kind": "Provider claim",
+      "title": "AI-powered security operations",
+      "fact": "Help AG describes AI summaries for incidents. This establishes a use case. Accuracy and time saved need independent measurement.",
+      "action": "Compare human and model summaries of 20 synthetic incidents. Blind the reviewer to the author and count unsupported claims, omissions and review time.",
+      "refs": [
+        "mdr",
+        "alerts"
+      ]
+    },
+    {
+      "kind": "2027 forecast",
+      "title": "Autonomous security workflows",
+      "fact": "du Tech announced an agentic AI partnership. Sentinel already supports automatic task creation. These facts leave the future scope of autonomy uncertain.",
+      "action": "My forecast is that approval design will remain useful even as tooling changes. Test timeouts, manual fallback and duplicate requests in a simulated queue.",
+      "refs": [
+        "rilian",
+        "play",
+        "tools"
+      ]
+    },
+    {
+      "kind": "Technical evidence",
+      "title": "AI governance and assurance",
+      "fact": "NIST’s generative AI profile gives voluntary guidance for managing risks through the AI lifecycle.",
+      "action": "Useful across roles. Record an owner, relevant data, evaluation method and stop condition for each risk in one model release.",
+      "refs": [
+        "rmf"
+      ]
+    },
+    {
+      "kind": "Standards",
+      "title": "Post-quantum cryptography",
+      "fact": "NIST approved FIPS 203, 204 and 205 for key establishment and signatures in 2024.",
+      "action": "Awareness first. Create a migration inventory for a fictional service with library versions, vendor support and replacement owners. Revisit for architecture roles.",
+      "refs": [
+        "pqc"
+      ]
+    },
+    {
+      "kind": "Technical evidence",
+      "title": "Security of AI infrastructure",
+      "fact": "Google identifies model artefacts and deployment systems as assets requiring protection. du’s partnership highlights sovereign cloud concerns.",
+      "action": "Specialist extension. Document local model provenance, file permissions, update policy and which documents can enter the retrieval index.",
+      "refs": [
+        "infra",
+        "rilian"
+      ]
+    },
+    {
+      "kind": "Research evidence",
+      "title": "How useful is a fired alert?",
+      "fact": "Yang and colleagues separated benign triggers from unsuccessful attempts and compromises in one SOC. Its rates cannot stand in for a Dubai employer.",
+      "action": "Use the three categories for a toy dataset. Compare precision before and after one rule change and disclose the size of the sample.",
+      "refs": [
+        "alerts"
+      ]
+    },
+    {
+      "kind": "2027 forecast",
+      "title": "A practical specialism for Dubai",
+      "fact": "Bybit’s Dubai example connects scripting to security baselines. du describes automation in incident response. This small sample cannot estimate vacancy counts.",
+      "action": "My recommendation for September is SOC analysis plus Python automation. Reassess monthly against junior descriptions, counting only roles you are eligible for.",
+      "refs": [
+        "bybit",
+        "du",
+        "nice"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "du",
+      "title": "du · Cyber Defence Centre",
+      "date": "Undated",
+      "note": "Provider description of continuous monitoring, in-country log storage and security orchestration, automation and response (SOAR).",
+      "url": "https://www.du.ae/business/digital-platform/digital-trust/cyber-defence-centre"
+    },
+    {
+      "id": "rilian",
+      "title": "du Tech and Rilian · UAE partnership",
+      "date": "5 Oct 2026",
+      "note": "Memorandum of understanding covering agentic AI and critical infrastructure. It establishes intent only.",
+      "url": "https://www.du.ae/about/media-centre/newsdetail/du-tech-and-rilian-partner-to-advance-sovereign"
+    },
+    {
+      "id": "eand",
+      "title": "e& enterprise · Sergas collaboration",
+      "date": "13 Jan 2026",
+      "note": "Announced plans for Help AG to deliver a security operations centre for an energy business.",
+      "url": "https://www.eand.com/en/news/13-jan-26-eand-enterprise-and-sergas-team-up.html"
+    },
+    {
+      "id": "help",
+      "title": "Help AG · Careers and staff stories",
+      "date": "Rolling page",
+      "note": "Mousa Aljohani describes progressing from intern to cyber defence analyst. Check each role’s location and eligibility.",
+      "url": "https://www.helpag.com/careers/"
+    },
+    {
+      "id": "case",
+      "title": "Help AG · UAE healthcare SOC",
+      "date": "Undated",
+      "note": "Provider case study covering monitoring, vulnerability management and security assessments.",
+      "url": "https://www.helpag.com/end-to-end-soc-implementation-for-always-on-security-and-compliance/"
+    },
+    {
+      "id": "mdr",
+      "title": "Help AG · Managed detection and response",
+      "date": "2025 edition",
+      "note": "Vendor description of AI summaries in managed operations. Performance claims have no independent verification here.",
+      "url": "https://www.helpag.com/idc-mdr-2025/"
+    },
+    {
+      "id": "bybit",
+      "title": "Bybit · Security Operations Engineer, Dubai",
+      "date": "Undated listing",
+      "note": "Example asking for at least two years of experience, Python or shell, hardening and vulnerability prioritisation.",
+      "url": "https://job-boards.greenhouse.io/bybit/jobs/5019167101"
+    },
+    {
+      "id": "check",
+      "title": "Check Point · Cyber Threat Intelligence Analyst, Dubai",
+      "date": "Undated listing",
+      "note": "Experienced role. Includes source analysis, actionable reports and client briefings, with 6+ years of intelligence analysis experience sought.",
+      "url": "https://jobs.smartrecruiters.com/checkpointsoftwaretechnologies2/744000163158129"
+    },
+    {
+      "id": "ihs",
+      "title": "IHS Towers · Senior Specialist, Cloud Application Engineer, Dubai",
+      "date": "Undated listing",
+      "note": "Telecom infrastructure example connecting Azure applications, API integration, delivery pipelines, authorisation and data protection.",
+      "url": "https://jobs.smartrecruiters.com/IHSTowers/744000161272989-senior-specialist-cloud-application-engineer"
+    },
+    {
+      "id": "virtua",
+      "title": "Virtua Advanced Solution · DevSecOps Architect / Lead, Abu Dhabi",
+      "date": "Undated listing",
+      "note": "Senior recruitment example covering Azure DevOps, secret management, code and dependency checks. Client identity unspecified.",
+      "url": "https://jobs.smartrecruiters.com/VirtuaAdvancedSolution/744000168458999--senior-devsecops-architect-lead-azure-devops-abu-dhabi"
+    },
+    {
+      "id": "soc",
+      "title": "SOCOPAC via Jobs for Humanity · Incident Response & Compliance Analyst",
+      "date": "Undated listing",
+      "note": "Syndicated role description. The index reported Abu Dhabi but the detail page omits location. Use only as a skills example.",
+      "url": "https://jobs.smartrecruiters.com/JobsForHumanity/744000141254297"
+    },
+    {
+      "id": "tii",
+      "title": "Technology Innovation Institute · Secure Systems Research Center",
+      "date": "Undated",
+      "note": "Abu Dhabi research on cyber-physical and autonomous systems. Research context only.",
+      "url": "https://www.tii.ae/secure-systems"
+    },
+    {
+      "id": "hunts",
+      "title": "Microsoft Learn · Proactive hunting in Sentinel",
+      "date": "Updated 1 Jul 2026",
+      "note": "Explains how hypotheses, evidence and detection rules relate.",
+      "url": "https://learn.microsoft.com/en-us/azure/sentinel/hunts"
+    },
+    {
+      "id": "play",
+      "title": "Microsoft Learn · Sentinel incident tasks",
+      "date": "Updated 1 Jul 2026",
+      "note": "Task creation in playbooks and automation rules.",
+      "url": "https://learn.microsoft.com/en-us/azure/sentinel/create-tasks-playbook"
+    },
+    {
+      "id": "alerts",
+      "title": "Yang et al. · Network alerts in one SOC, USENIX Security",
+      "date": "Aug 2024",
+      "note": "Four years of observations at one site. Avoid extrapolating rates to other organisations.",
+      "url": "https://www.usenix.org/conference/usenixsecurity24/presentation/yang-limin"
+    },
+    {
+      "id": "identity",
+      "title": "Microsoft Security Blog · Identity threat detection and response",
+      "date": "31 Jul 2025",
+      "note": "Vendor perspective on identity signals across on-premises and cloud systems.",
+      "url": "https://www.microsoft.com/en-us/security/blog/2025/07/31/modernize-your-identity-defense-with-microsoft-identity-threat-detection-and-response/"
+    },
+    {
+      "id": "tools",
+      "title": "OWASP · ASI02 Tool misuse and exploitation",
+      "date": "2026 edition",
+      "note": "Community guidance on action-level approval and tool boundaries.",
+      "url": "https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/"
+    },
+    {
+      "id": "attri",
+      "title": "He et al. · AttriGuard, USENIX Security",
+      "date": "Aug 2026",
+      "note": "Research paper on assessing tool calls under untrusted context. Benchmarks cannot guarantee deployment safety.",
+      "url": "https://www.usenix.org/conference/usenixsecurity26/presentation/he-yu"
+    },
+    {
+      "id": "infra",
+      "title": "Google Cloud · Use AI securely and responsibly",
+      "date": "Reviewed 28 Oct 2026",
+      "note": "Architecture guidance for model artefacts, deployment controls and data access.",
+      "url": "https://docs.cloud.google.com/architecture/framework/security/use-ai-securely-and-responsibly"
+    },
+    {
+      "id": "rmf",
+      "title": "NIST AI 600-1 · Generative AI profile",
+      "date": "26 Jul 2024",
+      "note": "Voluntary AI risk management guidance. Check applicable local obligations separately.",
+      "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+    },
+    {
+      "id": "ssdf",
+      "title": "NIST SP 800-218 · Secure Software Development Framework v1.1",
+      "date": "Feb 2022",
+      "note": "Baseline for integrating secure development and vulnerability response into software delivery.",
+      "url": "https://csrc.nist.gov/Pubs/sp/800/218/Final"
+    },
+    {
+      "id": "lock",
+      "title": "GitHub Docs · Workflow dependency lockfiles",
+      "date": "Rolling documentation",
+      "note": "Explains why tags can move and how workflow dependencies can be pinned.",
+      "url": "https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles"
+    },
+    {
+      "id": "pqc",
+      "title": "NIST · Post-quantum standards approval",
+      "date": "13 Aug 2024",
+      "note": "Approval of FIPS 203, 204 and 205 for key establishment and digital signatures.",
+      "url": "https://www.nist.gov/news-events/news/2024/08/announcing-approval-three-federal-information-processing-standards-fips"
+    },
+    {
+      "id": "scope",
+      "title": "NIST SP 800-115 · Testing and assessment",
+      "date": "Sep 2008",
+      "note": "Use for durable concepts of planning, reporting and mitigation only. Technical examples have aged.",
+      "url": "https://csrc.nist.gov/pubs/sp/800/115/final"
+    },
+    {
+      "id": "nice",
+      "title": "NIST NICE · Occupations, jobs and work roles",
+      "date": "Updated 21 Jan 2025",
+      "note": "A job may combine multiple work roles. Compare tasks before titles.",
+      "url": "https://www.nist.gov/itl/applied-cybersecurity/nice/nice-framework-resource-center/occupations-jobs-and-work-roles"
+    },
+    {
+      "id": "sans",
+      "title": "Tara N. Lewis · SANS career guide",
+      "date": "5 Apr 2024",
+      "note": "Practical advice on systems fundamentals, coding and professional contacts.",
+      "url": "https://www.sans.org/newsletters/ouch/start-career-cybersecurity"
+    },
+    {
+      "id": "ijlal",
+      "title": "Taimur Ijlal · Getting started, LinkedIn",
+      "date": "Relative date only",
+      "note": "Public practitioner opinion on focus, lab work and engagement. LinkedIn may require login.",
+      "url": "https://www.linkedin.com/posts/taimurijlal_breaking-into-cybersecurity-with-no-experience-activity-7310571336232263680-yxq-"
+    },
+    {
+      "id": "davis",
+      "title": "Mike Davis · Portfolio evidence, LinkedIn",
+      "date": "Relative date only",
+      "note": "Public practitioner opinion on project case studies. LinkedIn may require login.",
+      "url": "https://www.linkedin.com/posts/mikedavis4cybersecure_a-practical-path-into-cybersecurity-portfolio-activity-7486238771131228160-FWQr"
+    }
+  ]
+}

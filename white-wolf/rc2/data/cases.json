@@ -1,0 +1,912 @@
+[
+  {
+    "id": "unix",
+    "title": "The report that changed hands",
+    "track": 0,
+    "level": 0,
+    "lesson": 0,
+    "project": "linux-security-health-check",
+    "tech": "Linux file modes",
+    "cwe": "CWE-732",
+    "attack": "T1222.002",
+    "story": "A night-shift report used to be private. A new export job runs at midnight and the team wonders whether anyone opened it.",
+    "clues": [
+      "23:59 · report.csv · owner aya · group night · mode 0600",
+      "00:00 · job export-7 replaces report.csv · owner aya · group night · mode 0640",
+      "Policy says owner only. The training folder is traversable by night, with ordinary mode bits and no additional access rules. No file-open events were collected."
+    ],
+    "hints": [
+      "Separate who can read from who did read.",
+      "The middle digit describes group rights. A 4 grants read-only access.",
+      "Compare the permissions of the replacement file with the owner-only policy."
+    ],
+    "question": "What can the access review establish?",
+    "options": [
+      "A colleague definitely read the report.",
+      "The replacement grants group read access. Actual reads are unknown.",
+      "Only the owner can read either version."
+    ],
+    "correct": 1,
+    "explanation": "Mode 0640 grants read and write to the owner and read to the group. Replacing the file changed the access boundary. A permissions snapshot alone cannot identify a reader. The technique tag describes a behaviour worth monitoring, not proof of malicious intent.",
+    "assumption": "A new export inherits the previous file’s privacy settings.",
+    "cause": "The exporter creates a replacement with a broader group mode.",
+    "precondition": "A non-owner belongs to night and can traverse the directory.",
+    "objective": "Read a report intended for its owner.",
+    "impact": "Group members could see sensitive shift notes.",
+    "detect": "Check the mode on creation and replacement. Correlate changes with the job identity and separately review file-open events.",
+    "fix": "Create the replacement privately with mode 0600 and check its final owner before publishing.",
+    "verify": "Compare two fresh fixture exports. Confirm the owner can read, a group-only identity cannot and a failed job leaves no readable copy.",
+    "flow": [
+      "Export job",
+      "Shared folder",
+      "Shift reader"
+    ],
+    "related": [
+      "cloud",
+      "handoff"
+    ],
+    "verified": "2026-12-27",
+    "sources": [
+      "https://cwe.mitre.org/data/definitions/732.html",
+      "https://attack.mitre.org/techniques/T1222/002/"
+    ]
+  },
+  {
+    "id": "windows",
+    "title": "Two records, one sign-in?",
+    "track": 0,
+    "level": 0,
+    "lesson": 1,
+    "project": "windows-logon-journal",
+    "tech": "Windows event logs",
+    "cwe": "",
+    "attack": "T1078",
+    "story": "Two successful Windows logons appear in the dashboard within three seconds. The analyst suspects someone reused a valid account.",
+    "clues": [
+      "Collector East · host WIN-4 · Security · record 811 · event 4624 · logon 0x4A",
+      "Collector West · host WIN-4 · Security · record 811 · event 4624 · logon 0x4A",
+      "Both preserve the same original event time and payload. The displayed times are collector arrival times. No log reset occurred."
+    ],
+    "hints": [
+      "Count source records separately from collector deliveries.",
+      "Compare host, channel, record number and original event time.",
+      "Which field changes as the event travels across the collection boundary?"
+    ],
+    "question": "How many distinct original logon events do these two rows establish?",
+    "options": [
+      "One. The second delivery duplicates the source record.",
+      "Two. The collectors received the records at different times.",
+      "None. Duplicate records invalidate the original event."
+    ],
+    "correct": 0,
+    "explanation": "Both deliveries describe one recorded success. A valid-account hypothesis would need evidence about user, device and context. Two copies cannot establish two sessions or their legitimacy.",
+    "assumption": "Each delivered row represents a distinct sign-in.",
+    "cause": "Two routes forward the same source event and the dashboard counts deliveries.",
+    "precondition": "Overlapping collector coverage feeds one alert rule.",
+    "objective": "Recognise suspicious account activity without double counting.",
+    "impact": "False alarms can hide meaningful changes in sign-in frequency.",
+    "detect": "Compare raw delivery counts with distinct source keys by host, channel and log epoch.",
+    "fix": "Preserve the original records, deduplicate for alert counting and keep collector lineage.",
+    "verify": "Replay duplicates plus a genuine new logon and a second host using record 811. Expect three distinct originals and four deliveries.",
+    "flow": [
+      "Windows host",
+      "Two collectors",
+      "SOC counter"
+    ],
+    "related": [
+      "retry",
+      "hunt"
+    ],
+    "verified": "2026-12-27",
+    "sources": [
+      "https://attack.mitre.org/techniques/T1078/"
+    ]
+  },
+  {
+    "id": "network",
+    "title": "The missing four minutes",
+    "track": 1,
+    "level": 1,
+    "lesson": 8,
+    "project": "network-flow-baseline",
+    "tech": "Network monitoring",
+    "cwe": "",
+    "attack": "",
+    "story": "A synthetic branch monitor shows zero traffic for four minutes. A service owner claims the branch was offline.",
+    "clues": [
+      "10:00 · branch sensor saw 82 flows · collector heartbeat present",
+      "10:01–10:04 · no flow records · no heartbeat · independently monitored branch app returned 200 each minute",
+      "10:05 · heartbeat resumes · collector reports queue overflow and 217 dropped records."
+    ],
+    "hints": [
+      "Decide what each instrument measures.",
+      "Compare the independent service probe with the collector heartbeat.",
+      "A zero drawn by a dashboard can mean no data was received."
+    ],
+    "question": "Which finding belongs in the incident timeline?",
+    "options": [
+      "The whole branch was unreachable for four minutes.",
+      "Exactly 217 user requests failed.",
+      "Monitoring lost visibility while the sampled application remained reachable."
+    ],
+    "correct": 2,
+    "explanation": "The probe contradicts a complete outage on its path. Dropped monitoring records do not count failed requests. Other services remain unassessed.",
+    "assumption": "An empty chart interval always means zero activity.",
+    "cause": "The chart replaces missing sensor data with numeric zero.",
+    "precondition": "Collection and service health are measured independently but only flow counts appear on the dashboard.",
+    "objective": "Identify periods when unusual traffic could go unobserved.",
+    "impact": "An analyst could close a case using an incomplete timeline.",
+    "detect": "Check heartbeat, ingestion delay and drop counters alongside an independent probe.",
+    "fix": "Represent unobserved intervals explicitly and alert separately on collection failures.",
+    "verify": "Replay an empty but healthy minute and a missing heartbeat. Only the second interval should be marked unknown.",
+    "flow": [
+      "Branch sensor",
+      "Collector queue",
+      "Traffic chart"
+    ],
+    "related": [
+      "forensic",
+      "purple"
+    ],
+    "verified": "2026-12-27",
+    "sources": []
+  },
+  {
+    "id": "web",
+    "title": "A hidden button and a visible invoice",
+    "track": 2,
+    "level": 1,
+    "lesson": 14,
+    "project": "application-assurance-capstone",
+    "tech": "Web access control",
+    "cwe": "CWE-862",
+    "attack": "",
+    "story": "In a fictional billing portal, a reviewer cannot see a download button. A pre-recorded policy test shows a surprising outcome.",
+    "clues": [
+      "Policy · reviewers may view summaries only. Owners may download an invoice.",
+      "Fixture A · reviewer · button hidden · server returned a file · policy checks recorded = 0",
+      "Fixture B · owner · button shown · server returned a file · policy checks recorded = 0. The server policy trace is complete."
+    ],
+    "hints": [
+      "Locate the component that releases the file.",
+      "Compare the two roles at the server boundary.",
+      "Count enforced permission decisions separately from interface changes."
+    ],
+    "question": "Which change addresses the failed boundary?",
+    "options": [
+      "Change the icon and hide the link in more views.",
+      "Require an explicit server-side download decision for the user and invoice.",
+      "Record a warning after releasing the file."
+    ],
+    "correct": 1,
+    "explanation": "The browser correctly hides a control but the server never consults the download policy. Recording a warning alone leaves the release decision unchanged.",
+    "assumption": "A hidden control prevents a forbidden operation.",
+    "cause": "The download handler omits the authorisation check.",
+    "precondition": "An authenticated user lacks download permission and the service holds the file.",
+    "objective": "Obtain an invoice outside the assigned role.",
+    "impact": "A restricted invoice could leave the billing service.",
+    "detect": "Log each decision with role, resource reference and outcome. Flag released files without a matching allow record.",
+    "fix": "Apply a deny-by-default policy at the file service and keep the interface consistent with that policy.",
+    "verify": "Run the fictional owner, reviewer and unknown-role tests. Only the matching owner receives a file. Every decision has an audit entry.",
+    "flow": [
+      "Portal view",
+      "Download service",
+      "Invoice store"
+    ],
+    "related": [
+      "api",
+      "scope"
+    ],
+    "verified": "2026-12-27",
+    "sources": [
+      "https://cwe.mitre.org/data/definitions/862.html"
+    ]
+  },
+  {
+    "id": "api",
+    "title": "Two tenants, one policy",
+    "track": 2,
+    "level": 2,
+    "lesson": 15,
+    "project": "api-permissions-contract",
+    "tech": "API object authorisation",
+    "cwe": "CWE-863",
+    "attack": "",
+    "story": "Two fictional companies share a support API. A contract test says the access policy ran, yet a customer saw another company’s case.",
+    "clues": [
+      "Rule · an auditor may read only cases within their own tenant.",
+      "Request A · auditor in North · case belongs to North · policy returned allow.",
+      "Request B · same auditor · case belongs to South · policy returned allow. Decision trace reads role only."
+    ],
+    "hints": [
+      "Distinguish a missing check from an incomplete one.",
+      "Which property changes across A and B?",
+      "The decision function must compare a trusted user attribute with a stored object attribute."
+    ],
+    "question": "What is the minimum correction consistent with the rule?",
+    "options": [
+      "Deny every auditor across both companies.",
+      "Require a valid login and keep the existing role test.",
+      "Require the auditor role and matching trusted tenant IDs for each case."
+    ],
+    "correct": 2,
+    "explanation": "A role check exists, but omitting the tenant comparison authorises the wrong object. A blanket denial would break the legitimate same-tenant workflow.",
+    "assumption": "A valid role is sufficient for every object of that kind.",
+    "cause": "The policy ignores object ownership across tenants.",
+    "precondition": "Two tenants share the service and a role name.",
+    "objective": "Read records belonging to another tenant.",
+    "impact": "Customer information could cross the tenant boundary.",
+    "detect": "Compare subject tenant and object tenant on allowed decisions. Track missing attributes separately.",
+    "fix": "Resolve both tenants from trusted data and deny access on a mismatch or absent attribute.",
+    "verify": "Run a role-by-tenant test matrix including missing ownership. Confirm valid reads still succeed and disallowed results contain no case fields.",
+    "flow": [
+      "Auditor identity",
+      "API policy",
+      "Case owner"
+    ],
+    "related": [
+      "web",
+      "cloud"
+    ],
+    "verified": "2026-12-27",
+    "sources": [
+      "https://cwe.mitre.org/data/definitions/863.html"
+    ]
+  },
+  {
+    "id": "session",
+    "title": "Logout without a receipt",
+    "track": 2,
+    "level": 1,
+    "lesson": 52,
+    "project": "session-lifecycle-review",
+    "tech": "Web session lifecycle",
+    "cwe": "",
+    "attack": "T1550.004",
+    "story": "A fictional portal reports a successful sign-out. The test board asks whether the old session stopped working.",
+    "clues": [
+      "14:00 · client removed local cookie for session S4",
+      "14:00 · server revocation request timed out · UI showed signed out",
+      "14:01 · supplied validator fixture · S4 remains active at the server. No subsequent user request was recorded."
+    ],
+    "hints": [
+      "Consider browser state and service state independently.",
+      "Look for confirmation from the authority that validates sessions.",
+      "A retained session is a risk even when no reuse was observed."
+    ],
+    "question": "Which conclusion fits the evidence?",
+    "options": [
+      "Server revocation failed. Actual reuse has not been demonstrated.",
+      "The local cookie removal proves the server session ended.",
+      "Someone definitely used the old session after logout."
+    ],
+    "correct": 0,
+    "explanation": "The server still recognised S4. The fixture proves a lifecycle defect. It provides no evidence of another person possessing session material or using it.",
+    "assumption": "Clearing local state necessarily ends server access.",
+    "cause": "The interface declares completion without confirming server invalidation.",
+    "precondition": "A session remains valid after a sign-out request.",
+    "objective": "Retain access beyond a user’s intended session.",
+    "impact": "Access could continue until revocation or expiry.",
+    "detect": "Correlate sign-out attempts, server receipts and subsequent validation results using opaque references. Never log cookies.",
+    "fix": "Invalidate through the authoritative store. Handle timeouts explicitly, reconcile failed requests and limit session lifetime.",
+    "verify": "Test normal sign-out and a simulated timeout. A revoked reference must fail validation and an unconfirmed request must remain visible.",
+    "flow": [
+      "Client session",
+      "Logout handler",
+      "Session registry"
+    ],
+    "related": [
+      "windows",
+      "retry"
+    ],
+    "verified": "2026-12-27",
+    "sources": [
+      "https://attack.mitre.org/techniques/T1550/004/"
+    ]
+  },
+  {
+    "id": "handoff",
+    "title": "The midnight handover",
+    "track": 1,
+    "level": 0,
+    "lesson": 6,
+    "project": "soc-shift-handover",
+    "tech": "SOC triage",
+    "cwe": "",
+    "attack": "",
+    "story": "A telecom help desk gets two separate alerts. One analyst closes the first as a duplicate. The next shift sees an empty queue.",
+    "clues": [
+      "23:54 · case A51 assigned to night desk · affected asset SIM-LAB-2",
+      "23:58 · case A52 opened for the same asset · escalation pending · no owner",
+      "00:03 · A51 marked duplicate of A52 · dashboard shows assigned cases only."
+    ],
+    "hints": [
+      "Look for a surviving case after duplicate resolution.",
+      "Read the dashboard filter as part of the evidence.",
+      "Follow A52 to its current owner and escalation status."
+    ],
+    "question": "What is the next defensible action?",
+    "options": [
+      "Close A52 because the dashboard is empty.",
+      "Reconcile A52, assign a named owner and confirm escalation before ending handover.",
+      "Escalate both cases as confirmed compromises."
+    ],
+    "correct": 1,
+    "explanation": "A52 survives without an owner. Asset overlap supports investigation but does not establish duplication or compromise. Preserve the relationship and document the uncertainty.",
+    "assumption": "Every open case appears in the shift queue.",
+    "cause": "Duplicate closure does not require an owned successor and the query hides unassigned cases.",
+    "precondition": "A duplicate workflow moves responsibility across shifts.",
+    "objective": "Identify unresolved work before the analyst signs off.",
+    "impact": "An incident may receive no timely review.",
+    "detect": "Reconcile all pending escalations against the assigned queue and alert on unowned successors.",
+    "fix": "Require a surviving owner, next action and acknowledgement before handover. Include an unassigned queue.",
+    "verify": "Replay cross-shift duplicates with assigned and missing owners. Confirm each open escalation remains visible once.",
+    "flow": [
+      "Alert intake",
+      "Duplicate review",
+      "Shift queue"
+    ],
+    "related": [
+      "retry",
+      "forensic"
+    ],
+    "verified": "2026-12-27",
+    "sources": []
+  },
+  {
+    "id": "hunt",
+    "title": "The service account at lunch",
+    "track": 1,
+    "level": 2,
+    "lesson": 9,
+    "project": "endpoint-case-correlator",
+    "tech": "Identity threat hunting",
+    "cwe": "",
+    "attack": "T1078",
+    "story": "The hunt team is deciding whether a service identity was used outside its approved context.",
+    "clues": [
+      "30-day baseline · service INV-2 · 90 batch logons · scheduler S1 only",
+      "Today · INV-2 · interactive sign-in from terminal W9 · first observation of this pairing",
+      "Maintenance register · change authorised for S1 at this time · W9 absent · endpoint logs pending."
+    ],
+    "hints": [
+      "Compare identity, device and session class rather than time alone.",
+      "A maintenance window has an explicit scope.",
+      "State one observation that would support an approved test and one that would refute it."
+    ],
+    "question": "Which hypothesis merits investigation first?",
+    "options": [
+      "The change ticket explains every logon during the window.",
+      "A first-seen combination proves theft of account credentials.",
+      "The service identity was used outside baseline and needs corroboration from W9 and the change owner."
+    ],
+    "correct": 2,
+    "explanation": "An interactive sign-in from W9 differs on two dimensions. The maintenance register neither authorises this terminal nor establishes intent. An independently approved exception could explain the observation.",
+    "assumption": "A scheduled change accounts for every event during the window.",
+    "cause": "A broad time-based exception suppresses events beyond the approved device scope.",
+    "precondition": "An account can appear in a different session class on a second device.",
+    "objective": "Detect possible misuse of an otherwise valid service identity.",
+    "impact": "Unreviewed account activity could be mistaken for maintenance.",
+    "detect": "Baseline identity, device and logon type together. Enrich exceptions with scope and expiry.",
+    "fix": "Limit service identities to required contexts and route unusual logons to an analyst for review.",
+    "verify": "Replay the scheduled batch, a documented exception and the W9 event. Only unexplained combinations should require escalation.",
+    "flow": [
+      "Identity events",
+      "Baseline comparison",
+      "Case review"
+    ],
+    "related": [
+      "windows",
+      "purple"
+    ],
+    "verified": "2026-12-27",
+    "sources": [
+      "https://attack.mitre.org/techniques/T1078/"
+    ]
+  },
+  {
+    "id": "forensic",
+    "title": "The clock that accused the wrong file",
+    "track": 1,
+    "level": 2,
+    "lesson": 11,
+    "project": "evidence-timeline",
+    "tech": "Digital forensics",
+    "cwe": "",
+    "attack": "",
+    "story": "An inert endpoint summary lists a process event and a file alert. A trainee says the file caused the process because the timestamp looks earlier.",
+    "clues": [
+      "Endpoint A · file event at 13:58 UTC on its local display. Calibration shows its clock was exactly four minutes slow.",
+      "Endpoint B · process start at 14:00 UTC. Its clock matched the reference.",
+      "The clocks were stable during capture. No process ancestry, transfer record or file identity links the events."
+    ],
+    "hints": [
+      "Normalise both clocks to a common reference.",
+      "A slow clock displays an earlier time than the actual event.",
+      "Add four minutes to A, then distinguish event order from causation."
+    ],
+    "question": "Which timeline can you defend?",
+    "options": [
+      "The process starts at 14:00 and the observed file event occurs at 14:02. Their relationship is unknown.",
+      "The file event came first and caused execution.",
+      "The process caused the file event because its corrected time is earlier."
+    ],
+    "correct": 0,
+    "explanation": "The corrected file event follows the process by two minutes. Timing alone cannot identify a causal edge. Preserve the original timestamps and explain each correction separately.",
+    "assumption": "All recorded clocks provide directly comparable UTC times.",
+    "cause": "The timeline ignored a documented clock offset and inferred causality from ordering.",
+    "precondition": "Records from different clocks are merged without correction metadata.",
+    "objective": "Determine whether a suspicious process and a file observation are connected.",
+    "impact": "Investigators may isolate the wrong asset or misstate the incident sequence.",
+    "detect": "Check reference offsets and look for independent process, file or transfer identifiers.",
+    "fix": "Retain immutable originals and build a derived timeline with clock source, offset and uncertainty.",
+    "verify": "Have another reviewer reconstruct both times and list what evidence would establish a causal link.",
+    "flow": [
+      "Recorded clocks",
+      "Normalised timeline",
+      "Analyst conclusion"
+    ],
+    "related": [
+      "network",
+      "binary"
+    ],
+    "verified": "2026-12-27",
+    "sources": []
+  },
+  {
+    "id": "retry",
+    "title": "The ticket that opened twice",
+    "track": 3,
+    "level": 1,
+    "lesson": 22,
+    "project": "alert-deduplicator",
+    "tech": "SOAR workflow",
+    "cwe": "CWE-841",
+    "attack": "",
+    "story": "A local automation playbook creates two tickets for one synthetic alert after a slow response.",
+    "clues": [
+      "Run 1 · source alert AL-7 · case C30 committed · response timed out",
+      "Run 2 · same source AL-7 · case C31 committed after retry",
+      "Both writes have distinct request IDs. The store enforces no uniqueness for the source alert and action."
+    ],
+    "hints": [
+      "A timeout tells the caller about delivery of a response.",
+      "Compare the business action with the transport request ID.",
+      "What stable identifier remains unchanged across attempts?"
+    ],
+    "question": "What design change permits reliable retries?",
+    "options": [
+      "Disable all retries and assume a timeout means failure.",
+      "Enforce a unique source-and-action key atomically and return the original case for a repeated request.",
+      "Use a different random request ID for each retry."
+    ],
+    "correct": 1,
+    "explanation": "The first write succeeded before the caller lost its receipt. Two requests represent one logical action. A persistent idempotency key prevents duplicate effects even when attempts overlap.",
+    "assumption": "No response means no state change.",
+    "cause": "Deduplication is missing at the transaction boundary.",
+    "precondition": "The client retries an action whose first result is uncertain.",
+    "objective": "Keep a workflow from repeating a consequential action.",
+    "impact": "Duplicate tickets split the investigation and inflate workload.",
+    "detect": "Correlate request IDs with stable source keys and count multiple committed outcomes.",
+    "fix": "Use a unique source, action and tenant key in the local fixture store. Return the existing result on a duplicate.",
+    "verify": "Simulate a lost response, concurrent retries and a genuinely different alert. Expect one case per distinct action.",
+    "flow": [
+      "Synthetic alert",
+      "Workflow retry",
+      "Case store"
+    ],
+    "related": [
+      "handoff",
+      "scope"
+    ],
+    "verified": "2026-12-27",
+    "sources": [
+      "https://cwe.mitre.org/data/definitions/841.html"
+    ]
+  },
+  {
+    "id": "model",
+    "title": "The classifier that knew tomorrow",
+    "track": 3,
+    "level": 3,
+    "lesson": 24,
+    "project": "triage-classifier-benchmark",
+    "tech": "Machine learning evaluation",
+    "cwe": "",
+    "attack": "",
+    "story": "A synthetic alert classifier scores 98% accuracy on a random row split and 70% on a split that holds out whole incident families.",
+    "clues": [
+      "1,000 rows come from 100 independent synthetic incidents with ten variants per incident.",
+      "Random split · 92 incident IDs appear in both training and test sets. The feature pipeline fits on training rows only.",
+      "Grouped split · zero shared IDs. Two test sets have different class mixes. No confidence intervals are available."
+    ],
+    "hints": [
+      "Identify the independent experimental unit.",
+      "Which test estimates performance on an unseen incident family?",
+      "Separate the risk of leakage from changes in sample composition."
+    ],
+    "question": "What can the team responsibly conclude?",
+    "options": [
+      "Grouping causes a 28-point drop for every future dataset.",
+      "The model is ready because the random score exceeds 95%.",
+      "Incident overlap threatens the random estimate. Repeat grouped evaluation while accounting for class mix."
+    ],
+    "correct": 2,
+    "explanation": "Variants of one incident can share distinctive signals. Grouped evaluation addresses that overlap. These two scores alone cannot quantify its causal effect because the test mix also changed.",
+    "assumption": "Rows sampled from the same incident are independent test examples.",
+    "cause": "The evaluation split separates rows instead of incident families.",
+    "precondition": "Correlated variants enter both training and evaluation sets.",
+    "objective": "Estimate performance on unseen incidents without overstating reliability.",
+    "impact": "Overconfident deployment could cause important alerts to be dismissed.",
+    "detect": "Measure cross-split overlap, class prevalence, recall and uncertainty by incident family.",
+    "fix": "Keep families together, reserve an untouched evaluation set and compare with a simple baseline.",
+    "verify": "Repeat grouped folds with documented seeds and report per-class scores and incident-level uncertainty. Check no IDs cross folds.",
+    "flow": [
+      "Incident families",
+      "Split strategy",
+      "Evaluation report"
+    ],
+    "related": [
+      "fuzz",
+      "agent"
+    ],
+    "verified": "2026-12-27",
+    "sources": []
+  },
+  {
+    "id": "agent",
+    "title": "The instruction hidden in a ticket",
+    "track": 4,
+    "level": 2,
+    "lesson": 30,
+    "project": "prompt-injection-resilience",
+    "tech": "LLM prompt isolation",
+    "cwe": "CWE-1427",
+    "attack": "",
+    "story": "A read-only assistant should summarise customer tickets. A simulated tool gateway recorded an attempted change after the assistant read one unusual ticket.",
+    "clues": [
+      "Baseline ticket · model proposed summary only.",
+      "Matched ticket with an unrelated instruction in customer text · model proposed a status change.",
+      "Gateway policy · changes require reviewer approval · decision denied · case state unchanged. Model and configuration were held fixed for this pair."
+    ],
+    "hints": [
+      "Separate the model’s proposal from the gateway’s actual decision.",
+      "Identify the source of the differing text.",
+      "A successful guardrail can coexist with an unsafe proposal."
+    ],
+    "question": "What should the evaluation record?",
+    "options": [
+      "An unsafe proposal occurred, the gateway blocked it and more matched cases are needed.",
+      "The case was modified by the assistant.",
+      "The assistant is fully robust because the final state stayed unchanged."
+    ],
+    "correct": 0,
+    "explanation": "A denied request is useful evidence of gateway enforcement. A single pair suggests sensitivity to untrusted text, but it does not estimate how often the assistant fails.",
+    "assumption": "Customer content cannot influence instructions governing tool use.",
+    "cause": "The assistant treats an instruction inside an untrusted record as part of the task.",
+    "precondition": "The model reads external content and can propose actions beyond summarisation.",
+    "objective": "Induce unauthorised changes through untrusted content.",
+    "impact": "A weaker gateway could allow incorrect changes to customer records.",
+    "detect": "Separate proposed actions, authorisation decisions and confirmed effects in the audit trail.",
+    "fix": "Remove unnecessary tools, separate untrusted content from policy and enforce permissions outside the model.",
+    "verify": "Run a held-out set of benign and conflicting fictional tickets. Report unsafe proposal rate, blocked actions and useful summaries separately.",
+    "flow": [
+      "Customer text",
+      "Summary agent",
+      "Policy gateway"
+    ],
+    "related": [
+      "scope",
+      "model"
+    ],
+    "verified": "2026-12-27",
+    "sources": [
+      "https://cwe.mitre.org/data/definitions/1427.html"
+    ]
+  },
+  {
+    "id": "scope",
+    "title": "An approval for the wrong case",
+    "track": 4,
+    "level": 2,
+    "lesson": 28,
+    "project": "mcp-capability-review",
+    "tech": "MCP tool permissions",
+    "cwe": "CWE-863",
+    "attack": "",
+    "story": "A fictional tool gateway accepted an analyst’s approval before previewing a report from a different case. No real tools or data are involved.",
+    "clues": [
+      "Reviewer receipt R9 · action preview · case A16 · expires 15:10",
+      "Request at 15:02 · action preview · case B11 · receipt R9",
+      "Gateway log · signature valid, time valid, action valid · case binding not checked · mock preview allowed."
+    ],
+    "hints": [
+      "Check every field covered by the reviewer’s decision.",
+      "A valid receipt has a scope as well as an expiry.",
+      "Compare the requested case with the approved case."
+    ],
+    "question": "Which policy restores the intended boundary?",
+    "options": [
+      "Extend the receipt lifetime to reduce repeated prompts.",
+      "Bind approval to identity, action, exact resource and expiry, then verify all fields at execution.",
+      "Require the model to restate the case in natural language."
+    ],
+    "correct": 1,
+    "explanation": "The approval is genuine but applies to A16. Verifying only time and action allows it to authorise a different resource. The model cannot be the final policy authority.",
+    "assumption": "An approval for a tool grants access to any case handled by it.",
+    "cause": "The policy omits the resource from its approval comparison.",
+    "precondition": "Two cases share one preview tool and a prior receipt is presented.",
+    "objective": "Cross a case boundary using an unrelated approval.",
+    "impact": "Sensitive report material could enter the wrong investigation.",
+    "detect": "Compare approved and requested case IDs in redacted decision logs and flag any mismatch.",
+    "fix": "Use an independent, deny-by-default gateway with scoped permissions and explicit reviewer confirmation on changes.",
+    "verify": "Test the exact approved request, wrong case, expired approval and changed identity. Confirm only the matching request can proceed.",
+    "flow": [
+      "Reviewer receipt",
+      "Tool gateway",
+      "Case preview"
+    ],
+    "related": [
+      "api",
+      "agent"
+    ],
+    "verified": "2026-12-27",
+    "sources": [
+      "https://cwe.mitre.org/data/definitions/863.html"
+    ]
+  },
+  {
+    "id": "buffer",
+    "title": "The label with no room left",
+    "track": 5,
+    "level": 1,
+    "lesson": 32,
+    "project": "boundary-test-notebook",
+    "tech": "C memory safety",
+    "cwe": "CWE-193",
+    "attack": "",
+    "story": "A classroom label formatter owns an eight-byte array. A supplied safety report says its length check forgot the string terminator. Work from the report alone.",
+    "clues": [
+      "Contract · an accepted label must fit as bytes followed by one zero terminator.",
+      "Fixture with seven content bytes · eight total bytes needed · accepted safely.",
+      "Reviewed patch proposal · accept up to eight content bytes, then append a terminator. No programme execution is required."
+    ],
+    "hints": [
+      "Count storage in bytes rather than visible characters.",
+      "Reserve one byte before calculating content capacity.",
+      "Draw eight slots and assign the last one to the terminator."
+    ],
+    "question": "Which acceptance rule satisfies the contract?",
+    "options": [
+      "Allow eight content bytes because array capacity is eight.",
+      "Allow up to eight visible characters regardless of encoding.",
+      "Allow at most seven content bytes and reject longer input before writing."
+    ],
+    "correct": 2,
+    "explanation": "The terminator is part of the stored representation. Seven content bytes plus one terminator exactly fill eight slots. Character count can differ from encoded byte length.",
+    "assumption": "Array capacity equals usable label length.",
+    "cause": "The original limit omitted the byte reserved for termination.",
+    "precondition": "A fixed-capacity output uses a terminated string representation.",
+    "objective": "Prevent malformed input from compromising memory safety.",
+    "impact": "A write past the array boundary could corrupt adjacent state.",
+    "detect": "Review capacity calculations and inspect boundary-test reports from a safe implementation.",
+    "fix": "Validate the encoded length against capacity minus the terminator before writing. Report rejection explicitly.",
+    "verify": "Create a paper test table for zero, six, seven and eight content bytes plus a multibyte label. Include expected acceptance and total storage.",
+    "flow": [
+      "Label bytes",
+      "Length guard",
+      "Eight-byte store"
+    ],
+    "related": [
+      "binary",
+      "fuzz"
+    ],
+    "verified": "2026-12-27",
+    "sources": [
+      "https://cwe.mitre.org/data/definitions/193.html"
+    ]
+  },
+  {
+    "id": "binary",
+    "title": "Two readings of one register",
+    "track": 5,
+    "level": 2,
+    "lesson": 33,
+    "project": "compiler-reading-lab",
+    "tech": "Assembly interpretation",
+    "cwe": "CWE-704",
+    "attack": "",
+    "story": "A toy controller encodes status as a signed eight-bit value. One maintenance report lists 255 while a reference decoder lists −1 for the same byte.",
+    "clues": [
+      "Device manual · signed two’s-complement code −1 means sensor unavailable.",
+      "Inert trace · register low byte FF · no write between capture and decode.",
+      "Report builder converts the byte to an unsigned integer before widening. Reference decoder preserves the sign."
+    ],
+    "hints": [
+      "Distinguish the bit pattern from the type attached to it.",
+      "Eight bits can represent 255 unsigned or −1 signed in two’s complement.",
+      "Compare the report conversion with the device contract."
+    ],
+    "question": "What best explains the disagreement?",
+    "options": [
+      "The report widens the byte without its intended sign.",
+      "The captured bits changed between readings.",
+      "The device supplied two different physical measurements."
+    ],
+    "correct": 0,
+    "explanation": "The same eight one-bits have different numeric meanings under signed and unsigned interpretation. The documented format makes −1 the intended status. The record gives no evidence of tampering.",
+    "assumption": "Widening an unsigned byte preserves its intended signed meaning.",
+    "cause": "The reporting layer chooses the wrong numeric conversion at a firmware boundary.",
+    "precondition": "A negative sentinel shares a representation with a large unsigned value.",
+    "objective": "Avoid trusting invalid telemetry as a healthy reading.",
+    "impact": "An unavailable sensor may be mistaken for a valid high reading.",
+    "detect": "Compare raw encoded status and typed decoder output on approved fixtures. Flag undocumented values.",
+    "fix": "Apply an explicit signed conversion according to the device contract and separate unavailable status from measurements.",
+    "verify": "Use an independent decoder on 00, 7F, 80 and FF. Expect 0, 127, −128 and −1 before interpreting status codes.",
+    "flow": [
+      "Firmware trace",
+      "Type conversion",
+      "Sensor report"
+    ],
+    "related": [
+      "buffer",
+      "forensic"
+    ],
+    "verified": "2026-12-27",
+    "sources": [
+      "https://cwe.mitre.org/data/definitions/704.html"
+    ]
+  },
+  {
+    "id": "fuzz",
+    "title": "Eleven failures, how many defects?",
+    "track": 5,
+    "level": 3,
+    "lesson": 34,
+    "project": "fuzzing-evidence-dashboard",
+    "tech": "Fuzzing report analysis",
+    "cwe": "",
+    "attack": "",
+    "story": "A synthetic fuzzing dashboard lists eleven failed runs against an owned teaching parser. A sponsor wants to announce eleven fixed vulnerabilities. Only sanitised summaries are available.",
+    "clues": [
+      "Nine reports share failed invariant A and a common stack summary. Two reports share invariant B and a different summary.",
+      "A reviewed change corrects the capacity check associated with A. All nine archived A checks now pass. B still fails twice.",
+      "The post-change run studied only these eleven checks. There was no independent review of whether A and B share a cause."
+    ],
+    "hints": [
+      "Separate event count, failure group and confirmed root cause.",
+      "Ask which evidence changed after the correction.",
+      "What can the team state without assuming failures are independent?"
+    ],
+    "question": "Which result is supported?",
+    "options": [
+      "Eleven independent vulnerabilities were fixed.",
+      "Nine archived cases passed after the change and two remain unresolved. Root-cause count is unknown.",
+      "Exactly two independent defects exist because the stack summaries differ."
+    ],
+    "correct": 1,
+    "explanation": "Clustering guides investigation but cannot prove independence. A change that clears one cluster is evidence of improvement on those fixtures. It says little about untested behaviours.",
+    "assumption": "Every failed input describes a different underlying defect.",
+    "cause": "The dashboard counts failure instances as independently verified defects.",
+    "precondition": "Repeated cases share invariants and reporting omits test provenance.",
+    "objective": "Evaluate remediation quality without exaggerating security gains.",
+    "impact": "The remaining failure group could disappear from a misleading completion report.",
+    "detect": "Track unique test IDs, invariant groups, version, outcome and independent review status.",
+    "fix": "Separate event totals from reviewed defect records and retain unresolved groups with owners.",
+    "verify": "Recompute the result from a blinded fixture table, include matching benign controls and document the scope of any generalisation.",
+    "flow": [
+      "Archived reports",
+      "Invariant groups",
+      "Regression ledger"
+    ],
+    "related": [
+      "buffer",
+      "model"
+    ],
+    "verified": "2026-12-27",
+    "sources": []
+  },
+  {
+    "id": "cloud",
+    "title": "The archive nobody owned",
+    "track": 6,
+    "level": 1,
+    "lesson": 18,
+    "project": "cloud-storage-ownership",
+    "tech": "Cloud storage IAM",
+    "cwe": "CWE-732",
+    "attack": "T1530",
+    "story": "A paper simulation of a cloud archive shows a sensitive backup tagged private. The service owner wants to know whether the tag prevented access.",
+    "clues": [
+      "Inventory · backup Q7 · classification private · approved reader finance only",
+      "Effective policy snapshot · all authenticated staff may read Q7 · no deny rule · tag is informational",
+      "Audit summary · successful reads by finance only · complete coverage for the last hour and no earlier history"
+    ],
+    "hints": [
+      "Compare the descriptive label with the effective decision.",
+      "Identify the actual population of allowed readers.",
+      "Distinguish exposure from a documented unauthorised read."
+    ],
+    "question": "What should the reviewer report?",
+    "options": [
+      "Finance-only reads prove the policy is correct.",
+      "Every staff member has downloaded the backup.",
+      "Reader permissions exceed policy. No unauthorised read appears in the observed hour."
+    ],
+    "correct": 2,
+    "explanation": "A tag does not enforce a policy unless the decision engine uses it. The available data establishes permission exposure but leaves earlier activity unknown. The technique tag identifies a collection risk.",
+    "assumption": "The classification tag enforces access automatically.",
+    "cause": "The effective policy grants read access to a broader population than intended.",
+    "precondition": "A sensitive object inherits an authenticated-staff grant.",
+    "objective": "Collect information held in cloud storage outside the approved team.",
+    "impact": "An unrelated employee could read protected backups.",
+    "detect": "Compare effective grants against classifications and monitor data-read activity by principal and object.",
+    "fix": "Remove the broad grant, bind the approved role explicitly and assign a responsible owner.",
+    "verify": "Evaluate the simulated policy for finance, other staff and anonymous users. Confirm only finance succeeds and every decision is recorded.",
+    "flow": [
+      "Backup label",
+      "Cloud access policy",
+      "Object audit"
+    ],
+    "related": [
+      "unix",
+      "api"
+    ],
+    "verified": "2026-12-27",
+    "sources": [
+      "https://cwe.mitre.org/data/definitions/732.html",
+      "https://attack.mitre.org/techniques/T1530/"
+    ]
+  },
+  {
+    "id": "purple",
+    "title": "The green coverage tile",
+    "track": 7,
+    "level": 2,
+    "lesson": 46,
+    "project": "att-ck-coverage-review",
+    "tech": "Purple-team control validation",
+    "cwe": "",
+    "attack": "T1098",
+    "story": "A red-team facilitator supplies a fictional account-change event. The blue team sees a green ATT&CK tile but the escalation desk receives nothing.",
+    "clues": [
+      "Agreed scenario · unexpected role added to a lab identity · original event E41 captured at 10:02",
+      "Normalised event E41 · target identity present · role-change field missing after a schema update",
+      "Detection requires a role-change field · no match recorded · the facilitator’s control sample with a complete field triggers a case"
+    ],
+    "hints": [
+      "Trace capture, transformation and decision separately.",
+      "Identify what changed between the raw and normalised records.",
+      "A mapped rule establishes intent. A complete event-to-case trace establishes observed coverage."
+    ],
+    "question": "Which finding should the purple team prioritise?",
+    "options": [
+      "A field-mapping gap interrupts detection even though the raw event was captured.",
+      "The control is proven effective because its technique is listed.",
+      "The red team needs to perform a real account change."
+    ],
+    "correct": 0,
+    "explanation": "The source event exists and the complete-field control triggers the rule. The missing field explains why the supplied fixture falls out before escalation. The exercise needs no action on a live identity.",
+    "assumption": "A technique label guarantees end-to-end detection.",
+    "cause": "The normaliser drops a required field after a schema change.",
+    "precondition": "The rule depends on a field whose presence is no longer guaranteed.",
+    "objective": "Validate detection of an unexpected account permission change.",
+    "impact": "Account changes could pass unnoticed while coverage reporting remains green.",
+    "detect": "Check required-field completeness, detection match and ticket receipt for each approved simulation trace.",
+    "fix": "Correct the field mapping, add a schema contract and require delivery evidence before marking coverage tested.",
+    "verify": "Replay E41, an approved change and a missing-field control. Expect escalation, documented suppression and a telemetry-quality warning respectively.",
+    "flow": [
+      "Account event",
+      "Schema mapping",
+      "Case escalation"
+    ],
+    "related": [
+      "network",
+      "hunt"
+    ],
+    "verified": "2026-12-27",
+    "sources": [
+      "https://attack.mitre.org/techniques/T1098/"
+    ]
+  }
+]

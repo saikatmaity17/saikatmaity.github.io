@@ -1,0 +1,1109 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "White Wolf Community 8.0.0-rc.2",
+  "documentNamespace": "https://example.invalid/whitewolf/c111f9887d4f8c2ee275157b6bb0ef3d1f7df963f94f3fe8de2e2e2cf2ac2c98",
+  "creationInfo": {
+    "created": "2027-01-01T00:00:00Z",
+    "creators": [
+      "Tool: WhiteWolf-Inventory-8.0.0-rc.2"
+    ]
+  },
+  "files": [
+    {
+      "fileName": "./commercial.js",
+      "SPDXID": "SPDXRef-File-0",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "90a0ceb9cf221f50e314e5b940ba0e5eab1e0c0021bda1d6eb6c3055513d08e3"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./campus.js",
+      "SPDXID": "SPDXRef-File-1",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "e2cac1dfff6b0d3b74ed11c312a7d5c1ee99650b186f8f019f7c376878cf1c31"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./sync72.js",
+      "SPDXID": "SPDXRef-File-2",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "5d5adb59ebf548f8a9005eb098b843c58c5494ebdb17fd9689ba3ed7a639fd35"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./pulse71.js",
+      "SPDXID": "SPDXRef-File-3",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "d8a0a9ad8b35062c8f709f69195130e9dfd008e9e75cb531354512dc0381a660"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./collect71.mjs",
+      "SPDXID": "SPDXRef-File-4",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "165753c99183b355009bf158ac37ad35169ff7fb10813b1e6ee96a55df753f98"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./data/pulse.json",
+      "SPDXID": "SPDXRef-File-5",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "6e6d9ab9f02b5a9c0dc5ce6b2553fcbfd505cc777e2da36aebdcccaee06c96c6"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./LICENSE.txt",
+      "SPDXID": "SPDXRef-File-6",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f0ba64368bab398b1ab494aa5f1809f38a28989ac742bbce971c740a98e526cc"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./home70.js",
+      "SPDXID": "SPDXRef-File-7",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "2501e1281346d2056636c10d9078e0df5a15d57087b3272fc9cf8d74636eccb7"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./icon-192.png",
+      "SPDXID": "SPDXRef-File-8",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "078e15b632a339f6b0245d59f129534e0714bd58894fd002f5b57480eeb81dfe"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./icon-512.png",
+      "SPDXID": "SPDXRef-File-9",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "63567618b9a567e0040d928e415b587a302d0847c1137ce67050b850678592dc"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./accounts.js",
+      "SPDXID": "SPDXRef-File-10",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "b2e6fbb96aa107372d938b4ed622b5222a3c871f1f2265aaa5dbb1b50a9c4e02"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./tenant.js",
+      "SPDXID": "SPDXRef-File-11",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "41e46e73775d7876f7f36fe5392f02c92d9894ab9761af63c7ce8814c972c4b6"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./engine68.js",
+      "SPDXID": "SPDXRef-File-12",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "37dc70dc0ac8afe52fba18347a4794e444ac0594a53da9bccbcba85975eb0139"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./engine-source68.js",
+      "SPDXID": "SPDXRef-File-13",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "03c2b3a359c7daa9c053431aa3005be2d999677c2eea910ad4851e6ac71b647b"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./laboratory.js",
+      "SPDXID": "SPDXRef-File-14",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f07d4f488f91896c7b5f1964b9fb066141431012c34b4e1db1103e576c921ede"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./assessment.js",
+      "SPDXID": "SPDXRef-File-15",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "2e902f382ee50f52ea2c5a02882e04522693788713ff98a8e069a719db638bae"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./operations.js",
+      "SPDXID": "SPDXRef-File-16",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "c92bd6b4eff14ce5da4a190ca903ce2d467f8daaaf54ff579add4ee4dcb3762b"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./snapshot66.js",
+      "SPDXID": "SPDXRef-File-17",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "d40e13b234b0eccffc3a96c8c0cd977f9181a5ab69d66f08536f84deebc28eae"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./weekly65.js",
+      "SPDXID": "SPDXRef-File-18",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "402f3ecf9b2f852f28847fb64eef83e3bf82fe664030c6edac58178fa11d512c"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./research65.js",
+      "SPDXID": "SPDXRef-File-19",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "0fc3f7a5bbbc823de2c3dd200e647954ea3a23b7f03efcf64f090fd7df715c7d"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./mentor.js",
+      "SPDXID": "SPDXRef-File-20",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "885c3b154faba9b0b0d68271c8d111c5e1a7e3b52d0292674342057657b6eb24"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./mentor-runner.js",
+      "SPDXID": "SPDXRef-File-21",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "08de257933e164c1622d5e487922eb7f9624aba9d3ef288a86b63b24e75393f9"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./certifications.js",
+      "SPDXID": "SPDXRef-File-22",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "b8a948ae5e8107bc466402d0e58fa4a37612eff6819e375d40c5e01afc179b6a"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./data/reading-pack.json",
+      "SPDXID": "SPDXRef-File-23",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "7b9c7b7e0bda65e0bf40e7b97dd7cea47fb70eab6026380e2fdb772ffbc84d7e"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./shelf.js",
+      "SPDXID": "SPDXRef-File-24",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "28220d6350b5d7558f212aefefcf4b1cbc28d665e82ad266e44f2cfd3c0e5be2"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./approved.js",
+      "SPDXID": "SPDXRef-File-25",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "8a147eb71b560664fc4b1ec6df9533c7cd8f1f71bed73f00fce78002de05a5aa"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./_headers",
+      "SPDXID": "SPDXRef-File-26",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "7493712e534b3c93d068013d54e313d386295191246bfdd7b7089977a8820b11"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./NOTICE.txt",
+      "SPDXID": "SPDXRef-File-27",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "8b06242101923617529201a731406cdf7bc8d9c35826271ec22c5b1f2f56314f"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./data/registry.json",
+      "SPDXID": "SPDXRef-File-28",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "c324f044d71d41cea438ab00cf7ba85ead9a16b68c8001f60b1e3e8b7ae29c2b"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./White-Wolf-Offline.html",
+      "SPDXID": "SPDXRef-File-29",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "43457c4e36cfbd8cd6f740679185244ab67be08182d86c68c03c27d07c101248"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./data/archive.json",
+      "SPDXID": "SPDXRef-File-30",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "12a0ccecf4b2e0f138580e46e58febab1edd0b47724af8dd49056c2e9693ea95"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./index.html",
+      "SPDXID": "SPDXRef-File-31",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "c61c40de90484f14ccb7df62d49df3f5c60ed598046715cfe9f5a7231998b851"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./style.css",
+      "SPDXID": "SPDXRef-File-32",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "222c9c03a2e1ef2728bf28c5a37836d5de62c596416a329c0839691d5aa0de1b"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./summit.webp",
+      "SPDXID": "SPDXRef-File-33",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "9d020ff2ac4e5740c423b03ef54a435461ea9aedc89aa936512d67ea088a24c2"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./Apache.txt",
+      "SPDXID": "SPDXRef-File-34",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./FontLicense.txt",
+      "SPDXID": "SPDXRef-File-35",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "94d4b78643f99d7cfa872145b38da578299f401405ca5cba66a5c95bf13933b0"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./OpenSans-Semibold.ttf",
+      "SPDXID": "SPDXRef-File-36",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "aa3b0ef53db12e3d45094030cac0e69d384e44cc5978643dd4390041cad546e2"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./OpenSans-Regular.ttf",
+      "SPDXID": "SPDXRef-File-37",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "e64e508b2aa2880f907e470c4550980ec4c0694d103a43f36150ac3f93189bee"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./OpenSans-Bold.ttf",
+      "SPDXID": "SPDXRef-File-38",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "5894a3649b213cf5b2d673b6e7a871815fd1d120fa68a463592f27db14eae323"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./directory.js",
+      "SPDXID": "SPDXRef-File-39",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "5c2a0086f4a34d024186752727ce715c4dbdcc88fe57c8032b029f1d93f0c520"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./discovery.js",
+      "SPDXID": "SPDXRef-File-40",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "e0a98dcf17ec5c7d944796aa60b382574fd8fdd93c01e054acd0363cd9f85793"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./foundation.js",
+      "SPDXID": "SPDXRef-File-41",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "14ac87960052bb265e359ff9307e037e5344c96788a9bd85dba7f73bf0d3ddb5"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./app.js",
+      "SPDXID": "SPDXRef-File-42",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "df28f2ff10babab2bf2d32b5884c8ae2f79cea5581d3842bbc163484bf057faf"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./intel.js",
+      "SPDXID": "SPDXRef-File-43",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "5e185df73ad96ce5a1ed32836460f0cdae98139f4363b06876b5528e02e1e23c"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./coach.js",
+      "SPDXID": "SPDXRef-File-44",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "1711d4621ae118777038f25744a40d2f29464299fc0229a047aaea9b74c2b005"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./kit.js",
+      "SPDXID": "SPDXRef-File-45",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "7b8b062f0684659c2e676dfa3320a8adce06f5078f0d880da6f852f81036a60f"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./workbench.js",
+      "SPDXID": "SPDXRef-File-46",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "95ddf0cf2e9904e1ab36a305d14dc69683812b56b453b388b6b7e825b203577b"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./scholar.js",
+      "SPDXID": "SPDXRef-File-47",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "6117451074f72e3653b3ea5a2a058bebfda0a8f94582d992292a164ceffb7fb9"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./career.js",
+      "SPDXID": "SPDXRef-File-48",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "0d814d34235d376feee330268be8497bc1dd25bbf43799110984d890341d2510"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./career-ui.js",
+      "SPDXID": "SPDXRef-File-49",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "66b2b43bd9ff4956ef468ed847f93310c3e3a1f02e30bde50b1093fe7a4d7349"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./paired-kit.js",
+      "SPDXID": "SPDXRef-File-50",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "7ee9bd333ec1452dc05e9c820c79dc440b551df673d28fbe437d284611061b21"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./paired.js",
+      "SPDXID": "SPDXRef-File-51",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "3b6c1683b8b404254458bae4e7cca064abbcee19de55921beb0e74c1ca40981d"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./paired-ui.js",
+      "SPDXID": "SPDXRef-File-52",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "219941521249a0246177548b379f0910c8a3cafb67601b2a117677e1dda69dc1"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./hf-kit.js",
+      "SPDXID": "SPDXRef-File-53",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "c839f09c419b4730ee007346d83e76c20abdd18ab25ec47a1bd3107167814977"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./hf.js",
+      "SPDXID": "SPDXRef-File-54",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ef343fdf3891868d50cdad77df5752221ea31fce79498547cba139e4ab296acf"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./planner.js",
+      "SPDXID": "SPDXRef-File-55",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "c2d7a37d1f52fac6a7e270dba754812b0ef7220896916d4e9c02ef6e8d7331eb"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./runner57.js",
+      "SPDXID": "SPDXRef-File-56",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "03c88ca0a4d178243ec43657c2f763e57b0f1e59497e69e8bcd1352b91c7d5b5"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./center.js",
+      "SPDXID": "SPDXRef-File-57",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "5053ccd458e3c466dd61967218f5320fedbebf65e933afd4f71efe9e9c81c64b"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./digest.js",
+      "SPDXID": "SPDXRef-File-58",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "65038f5fbc75645caedf322b87299391ede8c58ad8e3e1d40f50f9b7e4a54764"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./rules59.js",
+      "SPDXID": "SPDXRef-File-59",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f1c0bd0c647dc3e80573e8c5494507057ae87c5fc312bd2c13af4a6b483e40f1"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./practice.js",
+      "SPDXID": "SPDXRef-File-60",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "8130c63f244d7ace30afddca880a904f98cd8133dbcab2abc20d432b9b46bfae"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./netlab.js",
+      "SPDXID": "SPDXRef-File-61",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "fb1acd0652c30037ed07fa7b04dca10f05c7c6471151cbff8a125ba71da7dabf"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./network.js",
+      "SPDXID": "SPDXRef-File-62",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "b03b8d2f5c4a73868ee79b224a86d5d774e9b2fae9c7bbcd1aaa1e64d391c211"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./catalog.js",
+      "SPDXID": "SPDXRef-File-63",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "190cfcb2bf5f058dd3c3120f2e6471e1e94b1fa59c602b5eb78ebbce4ef14a51"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./agents.js",
+      "SPDXID": "SPDXRef-File-64",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "afe15696d3bdbd32e726b76397299dbe5bf81a06d9dcaff96137d3c15219ff5a"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./enterprise.js",
+      "SPDXID": "SPDXRef-File-65",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "e7aa8cf04a60ab5af53090e3a1ccff2851900fc0c783e1eef1e2bb4f845bcfc4"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./curriculum.js",
+      "SPDXID": "SPDXRef-File-66",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "b09a5dfb21c60dee53975d739db8cbbe358159778defa06d8ec437807738f36f"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./feed.js",
+      "SPDXID": "SPDXRef-File-67",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "bcbddc3eba4b6188f89a49b3d614ae75455d78bf6265c690145d48d0a4c20fed"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./graph.js",
+      "SPDXID": "SPDXRef-File-68",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "c4be3107cd736f379796dc570f0982512b95bd4af61074f905a5dda72646fce0"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./icons.js",
+      "SPDXID": "SPDXRef-File-69",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "8a909607f4cb43a99020f833573c0b641f6200869ee3ca73dde96b4c132309cd"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./model.js",
+      "SPDXID": "SPDXRef-File-70",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "9ae0a86d1410a71e00f3bd9cc1e9c4793202ff2c18df131dfa813a78ae4bec1b"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./plan.js",
+      "SPDXID": "SPDXRef-File-71",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "25230f8087599b833c671b7d2024360ac116fbc6bbfb7d458bc642b0ddef0195"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./data/cases.json",
+      "SPDXID": "SPDXRef-File-72",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "553ac92b2476e4f3a2a635bab6cafe15904d79e341c259f755b5a3bd7e5b19a8"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./data/papers.json",
+      "SPDXID": "SPDXRef-File-73",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "4f878ef363b044fb9c648ed23f54dcbb2b04959b61e476848a27885797fe5904"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./data/intel.json",
+      "SPDXID": "SPDXRef-File-74",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "b5bfb49242cda52f025edb9371ba63cc4245a0cf49e0bcbd451ef85320a616ce"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./data/career.json",
+      "SPDXID": "SPDXRef-File-75",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "9bdebf4f0f913927fdcaec5a3946d976277821bf52195ec279d5178054c41918"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./data/kev-schema.json",
+      "SPDXID": "SPDXRef-File-76",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "b7f4f3d52a7f80d513a784b01cca4a2ed2d91b607ff8eacea06d94ba1d525917"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./data/projects.json",
+      "SPDXID": "SPDXRef-File-77",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "a4aafb92d4d4f4bae8a7b2c998696b482e39a43a9e4e7fae56db74f3c0faa18b"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./data/resources.json",
+      "SPDXID": "SPDXRef-File-78",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "faaeb244b73d52b3f2d0b86ca9447d97ecff2c0e64899af0e92b529752c150b3"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./manifest.webmanifest",
+      "SPDXID": "SPDXRef-File-79",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "4aace327c1f29dd5c717cbc8e053ffe98fb1b9bddcebab0b643982228656dcc3"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./register.js",
+      "SPDXID": "SPDXRef-File-80",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "aaee01e0f454b638f70026aa8e9fa04b30b4fc628bb64e0515e1e6a7f0276f5c"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./sw.js",
+      "SPDXID": "SPDXRef-File-81",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f7544487120d8fa0c85fbaca54fff1ad80ebc5cbcf1dbd8b72b6382a402bc657"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./profile.js",
+      "SPDXID": "SPDXRef-File-82",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "cddb896f705129a60501df80f3035a464ab728927b0a6615c06c9ec8f228d6bf"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./.nojekyll",
+      "SPDXID": "SPDXRef-File-83",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "copyrightText": "NOASSERTION"
+    }
+  ],
+  "documentDescribes": [
+    "SPDXRef-File-0",
+    "SPDXRef-File-1",
+    "SPDXRef-File-2",
+    "SPDXRef-File-3",
+    "SPDXRef-File-4",
+    "SPDXRef-File-5",
+    "SPDXRef-File-6",
+    "SPDXRef-File-7",
+    "SPDXRef-File-8",
+    "SPDXRef-File-9",
+    "SPDXRef-File-10",
+    "SPDXRef-File-11",
+    "SPDXRef-File-12",
+    "SPDXRef-File-13",
+    "SPDXRef-File-14",
+    "SPDXRef-File-15",
+    "SPDXRef-File-16",
+    "SPDXRef-File-17",
+    "SPDXRef-File-18",
+    "SPDXRef-File-19",
+    "SPDXRef-File-20",
+    "SPDXRef-File-21",
+    "SPDXRef-File-22",
+    "SPDXRef-File-23",
+    "SPDXRef-File-24",
+    "SPDXRef-File-25",
+    "SPDXRef-File-26",
+    "SPDXRef-File-27",
+    "SPDXRef-File-28",
+    "SPDXRef-File-29",
+    "SPDXRef-File-30",
+    "SPDXRef-File-31",
+    "SPDXRef-File-32",
+    "SPDXRef-File-33",
+    "SPDXRef-File-34",
+    "SPDXRef-File-35",
+    "SPDXRef-File-36",
+    "SPDXRef-File-37",
+    "SPDXRef-File-38",
+    "SPDXRef-File-39",
+    "SPDXRef-File-40",
+    "SPDXRef-File-41",
+    "SPDXRef-File-42",
+    "SPDXRef-File-43",
+    "SPDXRef-File-44",
+    "SPDXRef-File-45",
+    "SPDXRef-File-46",
+    "SPDXRef-File-47",
+    "SPDXRef-File-48",
+    "SPDXRef-File-49",
+    "SPDXRef-File-50",
+    "SPDXRef-File-51",
+    "SPDXRef-File-52",
+    "SPDXRef-File-53",
+    "SPDXRef-File-54",
+    "SPDXRef-File-55",
+    "SPDXRef-File-56",
+    "SPDXRef-File-57",
+    "SPDXRef-File-58",
+    "SPDXRef-File-59",
+    "SPDXRef-File-60",
+    "SPDXRef-File-61",
+    "SPDXRef-File-62",
+    "SPDXRef-File-63",
+    "SPDXRef-File-64",
+    "SPDXRef-File-65",
+    "SPDXRef-File-66",
+    "SPDXRef-File-67",
+    "SPDXRef-File-68",
+    "SPDXRef-File-69",
+    "SPDXRef-File-70",
+    "SPDXRef-File-71",
+    "SPDXRef-File-72",
+    "SPDXRef-File-73",
+    "SPDXRef-File-74",
+    "SPDXRef-File-75",
+    "SPDXRef-File-76",
+    "SPDXRef-File-77",
+    "SPDXRef-File-78",
+    "SPDXRef-File-79",
+    "SPDXRef-File-80",
+    "SPDXRef-File-81",
+    "SPDXRef-File-82",
+    "SPDXRef-File-83"
+  ]
+}
